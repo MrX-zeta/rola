@@ -5,7 +5,6 @@ import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -30,6 +29,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -87,7 +87,16 @@ internal fun RolaLogo() {
         horizontalArrangement = Arrangement.spacedBy(RolaSpacing.xs),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Image(painterResource(R.drawable.ic_rola_simbolo), null)
+        // docs/marca: en oscuro «r» clara y disco lima; en claro «r» y disco tinta con centro lima (Figma 51:2090).
+        val oscuro = MaterialTheme.colorScheme.background.luminance() < 0.5f
+        Box {
+            Icon(painterResource(R.drawable.ic_rola_simbolo_r), null, tint = MaterialTheme.colorScheme.onSurface)
+            Icon(
+                painterResource(R.drawable.ic_rola_simbolo_disco), null,
+                tint = if (oscuro) RolaTheme.colors.accent else MaterialTheme.colorScheme.onSurface,
+            )
+            if (!oscuro) Icon(painterResource(R.drawable.ic_rola_simbolo_punto), null, tint = RolaTheme.colors.accent)
+        }
         Text(stringResource(R.string.marca_palabra), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.onSurface)
     }
 }
