@@ -10,7 +10,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** v1 → v2 (FR-046): las sentencias son las de `schemas/1.json`. Room valida el esquema al abrir. */
+/** v1 → v2 → v3 (FR-046; letras, tarea 09): las sentencias son las de `schemas/1.json`. Room valida el esquema al abrir. */
 class MigrationTest {
 
     private val context = ApplicationProvider.getApplicationContext<Context>()
@@ -37,6 +37,7 @@ class MigrationTest {
             assertEquals(listOf(10L, 20L), db.playlists().songs(5).first().map { it.mediaId })
             assertTrue(db.history().stats().first().isEmpty())
             assertTrue(db.queue().rows().isEmpty())
+            assertTrue(db.lyrics().saved().first().isEmpty())
         } finally {
             db.close()
         }

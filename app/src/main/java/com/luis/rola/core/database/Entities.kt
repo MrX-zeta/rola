@@ -58,3 +58,16 @@ data class QueueEntity(
     @ColumnInfo(name = "media_id") val mediaId: Long,
     @ColumnInfo(name = "play_order") val playOrder: Int,
 )
+
+/** TBL-LYRICS: una letra guardada por canción. [source]: `local` o `lrclib` (sin `tags`, PEND-04). */
+@Entity(tableName = "lyrics")
+data class LyricsEntity(
+    @PrimaryKey @ColumnInfo(name = "media_id") val mediaId: Long,
+    val source: String,
+    val synced: Boolean,
+    val content: String,
+    @ColumnInfo(name = "offset_ms") val offsetMs: Int = 0,
+    @ColumnInfo(name = "lrclib_id") val lrclibId: Long? = null,
+    @ColumnInfo(name = "duration_s") val durationS: Double? = null,
+    @ColumnInfo(name = "saved_at") val savedAt: Long,
+)
