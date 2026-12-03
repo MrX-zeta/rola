@@ -8,6 +8,10 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.getOrNull
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
@@ -90,5 +94,24 @@ class NowPlayingTest {
         compose.onNodeWithContentDescription("Añadir a una lista").performClick()
         assertEquals(1, anadir)
         compose.onNodeWithContentDescription("Opciones", substring = true).assertDoesNotExist()
+    }
+
+    @Test
+    fun laPortadaYElChipAbrenLaLetra() {
+        var abiertas = 0
+        compose.setContent {
+            RolaTheme {
+                NowPlayingScreen(
+                    PlayerState(current = Song(1, "Madrugada", "Ana Vela", null, 222_000)), coloresDePrueba(), remember { mutableLongStateOf(0) },
+                    onClose = {}, onToggle = {}, onPrevious = {}, onNext = {}, onSeek = {},
+                    onShuffle = {}, onRepeat = {}, onOpenQueue = {}, onOpenTimer = {},
+                    onOpenLyrics = { abiertas++ },
+                )
+            }
+        }
+        compose.onNodeWithText("Letra").performClick()
+        val verLetra = SemanticsMatcher("toque «Ver letra»") { it.config.getOrNull(SemanticsActions.OnClick)?.label == "Ver letra" }
+        compose.onNode(verLetra and !hasText("Letra")).performClick() // la portada
+        assertEquals(2, abiertas)
     }
 }

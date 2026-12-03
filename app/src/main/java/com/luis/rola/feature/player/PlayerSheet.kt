@@ -53,13 +53,17 @@ import kotlinx.coroutines.launch
  * Se guarda si estaba abierta (y la cola) para sobrevivir a rotar o cambiar de tema.
  */
 @Stable
-class PlayerSheetState(abierto: Boolean, colaAbierta: Boolean) {
+class PlayerSheetState(abierto: Boolean, colaAbierta: Boolean, letraAbierta: Boolean = false) {
     val expansion = Animatable(if (abierto) 1f else 0f).apply { updateBounds(0f, 1f) }
 
     /** Límites de la mini tarjeta en la raíz: de ahí nace la capa. */
     var cardBounds by mutableStateOf(Rect.Zero)
 
     var queueOpen by mutableStateOf(colaAbierta)
+    var lyricsOpen by mutableStateOf(letraAbierta)
+
+    /** Cola o Letras encima: la capa no se arrastra ni cierra con Atrás. */
+    val covered get() = queueOpen || lyricsOpen
 
     /** La capa existe mientras crece, está abierta o se pidió abrirla. */
     val visible by derivedStateOf { expansion.value > 0f || opening }
@@ -102,12 +106,13 @@ class PlayerSheetState(abierto: Boolean, colaAbierta: Boolean) {
         }
         expansion.animateTo(0f, spec, velocity)
         queueOpen = false
+        lyricsOpen = false
     }
 
     companion object {
         val Saver = listSaver<PlayerSheetState, Boolean>(
-            save = { listOf(it.expansion.targetValue > 0.5f, it.queueOpen) },
-            restore = { PlayerSheetState(it[0], it[1]) },
+            save = { listOf(it.expansion.targetValue > 0.5f, it.queueOpen, it.lyricsOpen) },
+            restore = { PlayerSheetState(it[0], it[1], it[2]) },
         )
     }
 }
@@ -138,7 +143,7 @@ fun PlayerSheet(
             sheet.open(reduce)
         }
     }
-    BackHandler(enabled = !sheet.queueOpen) { scope.launch { sheet.close(reduce) } }
+    BackHandler(enabled = !sheet.covered) { scope.launch { sheet.close(reduce) } }
     var arrastre by remember { mutableFloatStateOf(0f) }
     var desde by remember { mutableFloatStateOf(1f) } // si se toma a medio camino, sigue desde ahí sin saltar
     val travel = sheet.cardBounds.top.coerceAtLeast(1f)
@@ -162,7 +167,7 @@ fun PlayerSheet(
                     if (!reduce) sheet.follow(scope, (desde - arrastre / travel).coerceIn(0f, 1f))
                 },
                 Orientation.Vertical,
-                enabled = !sheet.queueOpen,
+                enabled = !sheet.covered,
                 onDragStarted = {
                     arrastre = 0f
                     desde = sheet.expansion.value

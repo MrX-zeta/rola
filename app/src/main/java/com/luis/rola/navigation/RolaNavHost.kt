@@ -1,5 +1,8 @@
 package com.luis.rola.navigation
 
+import com.luis.rola.feature.lyrics.LyricsScreen
+import com.luis.rola.feature.lyrics.LyricsUiState
+import com.luis.rola.feature.lyrics.LyricsViewModel
 import androidx.activity.compose.BackHandler
 import android.app.Activity
 import android.net.Uri
@@ -140,6 +143,7 @@ fun RolaNavHost(container: AppContainer) {
         if (playerState.current == null) {
             sheet.expansion.snapTo(0f)
             sheet.queueOpen = false
+            sheet.lyricsOpen = false
         }
     }
 
@@ -156,6 +160,7 @@ fun RolaNavHost(container: AppContainer) {
     val resolver = LocalContext.current.contentResolver
 
     val vm: LibraryViewModel = viewModel(factory = LibraryViewModel.factory(container.songs, container.library, container.preferences))
+    val letras: LyricsViewModel = viewModel(factory = LyricsViewModel.factory(container.lyrics))
     val songs by vm.songs.collectAsStateWithLifecycle()
     val ordenadas by vm.sortedSongs.collectAsStateWithLifecycle()
     val orden by vm.sort.collectAsStateWithLifecycle()
@@ -520,7 +525,7 @@ fun RolaNavHost(container: AppContainer) {
         val song = playerState.current
         if (sheet.visible && song != null) {
             val favorita = song.id in favoriteIds
-            PlayerOverlay(sheet, playerState, song, queue, player, snackbar, avisos, favorita, onAddToPlaylist = { elegirLista(song) }) {
+            PlayerOverlay(sheet, playerState, song, queue, player, letras, snackbar, avisos, favorita, onAddToPlaylist = { elegirLista(song) }) {
                 vm.setFavorite(song.id, !favorita)
             }
         }
@@ -605,6 +610,7 @@ private fun PlayerOverlay(
     song: Song,
     queue: QueueState,
     player: PlayerConnection,
+    lyrics: LyricsViewModel,
     snackbar: SnackbarHostState,
     avisos: CoroutineScope,
     favorite: Boolean,
@@ -617,6 +623,13 @@ private fun PlayerOverlay(
     val colores = rememberCoverColors(song)
     val posicion = rememberPosition(state)
     var temporizador by rememberSaveable { mutableStateOf(false) }
+    val estadoLetra by lyrics.state.collectAsStateWithLifecycle()
+    // Sin restos de la canción anterior mientras se resuelve la nueva.
+    val letra = estadoLetra.takeIf { it.mediaId == song.id } ?: LyricsUiState.Loading(song.id)
+    // Se resuelve al abrir y con cada canción mientras está abierta (FR-006).
+    LaunchedEffect(song.id, sheet.lyricsOpen) { if (sheet.lyricsOpen) lyrics.load(song) }
+    // Nada guardado: Letras no se queda abierta sin nada que mostrar (la hoja SCR-61 sale de aquí).
+    LaunchedEffect(letra, sheet.lyricsOpen) { if (letra is LyricsUiState.Options) sheet.lyricsOpen = false }
     fun aviso(texto: String, accion: String? = null, alAccion: () -> Unit = {}) {
         avisos.launch {
             snackbar.currentSnackbarData?.dismiss() // el aviso nuevo reemplaza al anterior
@@ -644,19 +657,29 @@ private fun PlayerOverlay(
             favorite = favorite,
             onToggleFavorite = onToggleFavorite,
             onAddToPlaylist = onAddToPlaylist,
+            onOpenLyrics = { sheet.lyricsOpen = true },
         )
+        // Sin nada guardado se ofrece la hoja de opciones (SCR-61) en vez de la pantalla.
+        AnimatedVisibility(
+            sheet.lyricsOpen && letra !is LyricsUiState.Options,
+            enter = entradaCapa(reduce),
+            exit = salidaCapa(reduce),
+        ) {
+            BackHandler { sheet.lyricsOpen = false }
+            LyricsScreen(
+                state,
+                colores,
+                posicion,
+                letra,
+                onClose = { sheet.lyricsOpen = false },
+                onToggle = player::togglePlayPause,
+                onSeek = player::seekTo,
+            )
+        }
         AnimatedVisibility(
             sheet.queueOpen,
-            enter = if (reduce) {
-                fadeIn(tween(RolaMotion.MEDIA))
-            } else {
-                slideInVertically(tween(RolaMotion.LENTA, easing = RolaMotion.EaseOut)) { it } + fadeIn(tween(RolaMotion.MEDIA))
-            },
-            exit = if (reduce) {
-                fadeOut(tween(RolaMotion.RAPIDA))
-            } else {
-                slideOutVertically(tween(200, easing = RolaMotion.EaseOut)) { it } + fadeOut(tween(RolaMotion.RAPIDA))
-            },
+            enter = entradaCapa(reduce),
+            exit = salidaCapa(reduce),
         ) {
             BackHandler { sheet.queueOpen = false }
             QueueScreen(
@@ -693,6 +716,19 @@ private fun PlayerOverlay(
             )
         }
     }
+}
+
+/** Cola y Letras suben sobre Reproduciendo; con reducir movimiento, solo fundido (DEC-28). */
+private fun entradaCapa(reduce: Boolean) = if (reduce) {
+    fadeIn(tween(RolaMotion.MEDIA))
+} else {
+    slideInVertically(tween(RolaMotion.LENTA, easing = RolaMotion.EaseOut)) { it } + fadeIn(tween(RolaMotion.MEDIA))
+}
+
+private fun salidaCapa(reduce: Boolean) = if (reduce) {
+    fadeOut(tween(RolaMotion.RAPIDA))
+} else {
+    slideOutVertically(tween(200, easing = RolaMotion.EaseOut)) { it } + fadeOut(tween(RolaMotion.RAPIDA))
 }
 
 /** Lo que se va a añadir a una lista; [detalle] va debajo del título de SCR-55. [grupo]: álbum o artista (el aviso cuenta). */

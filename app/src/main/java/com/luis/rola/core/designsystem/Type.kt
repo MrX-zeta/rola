@@ -73,3 +73,16 @@ private val EstiloSubtitulo = TextStyle(
 
 /** Encabezados dentro de un texto largo (legales, Figma 41:1802): Space Grotesk Bold 18/24. */
 val Typography.subhead: TextStyle get() = EstiloSubtitulo
+
+private val EstiloLinea = TextStyle(
+    fontFamily = SpaceGrotesk,
+    fontWeight = FontWeight.Bold,
+    fontSize = 24.sp,
+    lineHeight = 30.sp,
+    letterSpacing = (-0.36).sp,
+)
+private val EstiloLineaActiva = EstiloLinea.copy(fontSize = 30.sp, lineHeight = 36.sp)
+
+/** Líneas de Letras (SCR-60): Space Grotesk Bold 24/30; la activa, 30/36. */
+val Typography.lyricLine: TextStyle get() = EstiloLinea
+val Typography.lyricLineActive: TextStyle get() = EstiloLineaActiva

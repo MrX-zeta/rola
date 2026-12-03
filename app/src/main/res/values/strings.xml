@@ -65,6 +65,14 @@
     <!-- Reproduciendo (SCR-51) -->
     <string name="abrir_reproductor">Abrir reproductor</string>
     <string name="cerrar_reproductor">Cerrar reproductor</string>
+    <!-- Letras (SCR-60) -->
+    <string name="letra">Letra</string>
+    <string name="ver_letra">Ver letra</string>
+    <string name="cerrar_letra">Cerrar letra</string>
+    <string name="fuente_telefono">Teléfono</string>
+    <string name="fuente_lrclib">LRCLIB</string>
+    <string name="letra_solo_texto">Solo texto</string>
+    <string name="letra_instrumental">Instrumental: esta canción no tiene letra.</string>
     <string name="reproduciendo_desde">REPRODUCIENDO DESDE</string>
     <string name="anterior">Anterior</string>
     <string name="aleatorio_encendido">Aleatorio encendido</string>

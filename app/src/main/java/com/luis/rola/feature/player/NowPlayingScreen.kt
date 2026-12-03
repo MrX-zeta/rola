@@ -8,6 +8,8 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -51,7 +53,10 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.semantics.Role
+import com.luis.rola.core.designsystem.RolaTheme
 import com.luis.rola.R
 import com.luis.rola.core.designsystem.LocalReduceMotion
 import com.luis.rola.core.designsystem.RolaMotion
@@ -68,7 +73,7 @@ import kotlin.math.sign
 
 /**
  * Reproduciendo (SCR-51, nodos 36:1465 y 51:4482). Plana (DEC-27): la portada no lleva sombra.
- * Corazón de favoritas sobre la portada (DEC-29). «Añadir a una lista» junto al título; sin letra ni ⋮ todavía.
+ * Corazón de favoritas sobre la portada (DEC-29). «Añadir a una lista» junto al título. La portada y el chip «Letra» abren Letras (FR-001); sin ⋮ (FR-016).
  */
 @Composable
 fun NowPlayingScreen(
@@ -88,6 +93,7 @@ fun NowPlayingScreen(
     favorite: Boolean = false,
     onToggleFavorite: () -> Unit = {},
     onAddToPlaylist: () -> Unit = {},
+    onOpenLyrics: () -> Unit = {},
 ) {
     val song = state.current ?: return
     val c = colors
@@ -115,7 +121,7 @@ fun NowPlayingScreen(
                         overflow = TextOverflow.Ellipsis,
                     )
                 }
-                Spacer(Modifier.size(48.dp)) // lugar del ⋮ (Letras, tarea 09): mantiene el origen centrado
+                Spacer(Modifier.size(48.dp)) // lugar del ⋮ sin menú todavía (FR-016): mantiene el origen centrado
             }
             // La portada toma el alto que sobra (cuadrada, lo más grande que quepa): los controles quedan abajo (FR-007).
             Box(
@@ -126,8 +132,15 @@ fun NowPlayingScreen(
                 contentAlignment = Alignment.Center,
             ) {
                 Box(Modifier.aspectRatio(1f)) {
-                    SwipeableCover(song, state.hasNext, onNext, onPrevious, Modifier.fillMaxSize())
+                    SwipeableCover(
+                        song,
+                        state.hasNext,
+                        onNext,
+                        onPrevious,
+                        Modifier.fillMaxSize().clickable(onClickLabel = stringResource(R.string.ver_letra), onClick = onOpenLyrics),
+                    )
                     FavoriteButton(favorite, onToggleFavorite, Modifier.align(Alignment.BottomStart).padding(14.dp))
+                    LyricsChip(onOpenLyrics, Modifier.align(Alignment.BottomEnd).padding(14.dp))
                 }
             }
             // Título y «Añadir a una lista» a la derecha (36:1465, FR-041).
@@ -270,11 +283,32 @@ private fun ModeButton(icon: Int, description: String, activo: Boolean, c: Cover
     }
 }
 
+/** Chip «Letra» sobre la portada (36:1465), con el mismo fondo que el corazón. */
 @Composable
-private fun PlayButton(isPlaying: Boolean, c: CoverColors, onToggle: () -> Unit) {
+private fun LyricsChip(onClick: () -> Unit, modifier: Modifier) {
+    val colors = RolaTheme.colors
+    Row(
+        modifier
+            .defaultMinSize(minHeight = 48.dp) // objetivo táctil (INV-06); la píldora dibujada es más baja
+            .clickable(role = Role.Button, onClickLabel = stringResource(R.string.ver_letra), onClick = onClick),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Row(
+            Modifier.clip(MaterialTheme.shapes.extraLarge).background(colors.overCover).padding(horizontal = RolaSpacing.sm, vertical = 6.dp),
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Icon(painterResource(R.drawable.ic_lyrics), null, Modifier.size(16.dp), tint = colors.onOverCover)
+            Text(stringResource(R.string.letra), style = MaterialTheme.typography.labelLarge, color = colors.onOverCover)
+        }
+    }
+}
+
+@Composable
+internal fun PlayButton(isPlaying: Boolean, c: CoverColors, onToggle: () -> Unit, size: Dp = 80.dp) {
     val reduce = LocalReduceMotion.current
-    IconButton(onToggle, Modifier.size(80.dp)) {
-        Box(Modifier.size(80.dp).clip(CircleShape).background(c.play), Alignment.Center) {
+    IconButton(onToggle, Modifier.size(size)) {
+        Box(Modifier.size(size).clip(CircleShape).background(c.play), Alignment.Center) {
             AnimatedContent(
                 isPlaying,
                 transitionSpec = {
@@ -287,7 +321,7 @@ private fun PlayButton(isPlaying: Boolean, c: CoverColors, onToggle: () -> Unit)
                 Icon(
                     painterResource(if (sonando) R.drawable.ic_pause else R.drawable.ic_play),
                     stringResource(if (sonando) R.string.pausar else R.string.reproducir),
-                    Modifier.size(36.dp),
+                    Modifier.size(size * 0.45f),
                     tint = c.onPlay,
                 )
             }

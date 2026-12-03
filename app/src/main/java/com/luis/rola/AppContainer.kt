@@ -1,6 +1,8 @@
 package com.luis.rola
 
 import android.content.Context
+import android.content.ContentUris
+import android.provider.MediaStore
 import androidx.annotation.VisibleForTesting
 import androidx.datastore.core.handlers.ReplaceFileCorruptionHandler
 import androidx.datastore.preferences.core.emptyPreferences
@@ -15,6 +17,9 @@ import com.luis.rola.core.data.PreferencesRepository
 import com.luis.rola.core.data.Song
 import com.luis.rola.core.data.SongRepository
 import com.luis.rola.core.database.RolaDatabase
+import com.luis.rola.core.lyrics.HttpLrclibClient
+import com.luis.rola.core.lyrics.LyricsRepository
+import com.luis.rola.core.lyrics.SafLyricsFolder
 import com.luis.rola.core.media.PlaybackStore
 import com.luis.rola.core.media.PlayerConnection
 import kotlinx.coroutines.CoroutineScope
@@ -49,4 +54,18 @@ class AppContainer(context: Context) {
     val scanner = LibraryScanner(songRepository, preferences)
     val library = LibraryRepository(db, songs)
     val history = HistoryRepository(db.history(), songs)
+    val lyrics = LyricsRepository(
+        db.lyrics(),
+        HttpLrclibClient("Rola/${BuildConfig.VERSION_NAME}"),
+        SafLyricsFolder(context),
+        preferences,
+        songs,
+        fileName = { id ->
+            val uri = ContentUris.withAppendedId(MediaStore.Audio.Media.EXTERNAL_CONTENT_URI, id)
+            runCatching {
+                context.contentResolver.query(uri, arrayOf(MediaStore.Audio.Media.DISPLAY_NAME), null, null, null)
+                    ?.use { if (it.moveToFirst()) it.getString(0) else null }
+            }.getOrNull()
+        },
+    )
 }
