@@ -1,67 +1,68 @@
-# Reporte · Tarea 08 · Ajustes y legal
+# Reporte · Tarea 09 · Letras
 
-**Estado:** esperando revisión · **Spec:** `specs/007-ajustes-y-legal/` · **Grafo leído:** 1.12.0 (con la actualización `5ac97c6`)
+**Estado:** esperando revisión · **Spec:** `specs/008-letras/` · **Grafo leído:** 1.13.0
 
-## Paso 0 · Comprobación
-`docs: sesión de diseño tarea 08` estaba en `origin/development`. A mitad del Paso 3 llegó una versión nueva de la tarea (`5ac97c6`) que quita «Otros avisos»; adelanté el worktree y la seguí.
+## Parte A · Arreglos (Ponytail full)
+1. **Símbolo de Rola en claro:** `8cafe90 fix(home): símbolo de Rola legible en claro`. La «r» ya se pinta con `onSurface` y el punto con el color de marca (dos capas). Captura `t09-simbolo-claro.png`.
+2. **`PlaybackStoreTest`:** era el entorno, no el código. En Windows, DataStore falla al renombrar `preferences_pb.tmp` sobre un archivo que ya existe. `3fd1307 test(media): DataStore de pruebas que reemplaza el archivo en Windows` arregla `PlaybackStoreTest` y `PreferencesRepositoryTest`. Unitarias ahora: **131 pruebas, 0 fallos**.
 
-## Pasos 1–5 · Spec Kit (Ponytail off)
-- `/speckit-specify`, `-clarify`, `-plan`, `-tasks` y `-analyze` hechos. Commit `docs(spec): 007 ajustes y legal`.
-- Aclaraciones: las propuestas de la tarea, más dos respuestas de Brian: **sin interruptor «Otros avisos»** (todos los mensajes se muestran siempre) y, sin escaneo, la fila dice **«Aún no has escaneado»**. Todo lo de «Otros avisos» se quitó de la spec.
-- `-analyze`: sin problemas críticos; los requisitos sin tarea propia son transversales (accesibilidad, tokens, sin red) o cosas que ya funcionan así.
+## Parte B · Letras
+### Pasos B1–B5 (Ponytail off)
+Spec Kit completo (`specify`, `clarify`, `plan`, `tasks`, `analyze`). Commit `d2ba936 docs(spec): 008 letras`. Aclaraciones: las propuestas de la tarea, más tres respuestas de Brian: sin botón ⋮ ni ícono central en Letras; quitar una letra solo con el bote y «Deshacer»; Ponytail a full para implementar.
 
-## Paso 6 · Implementación (Ponytail full)
+### Paso B6 (Ponytail full)
 | Commit | Qué |
 |---|---|
-| `feaa291` fix(app): desactivar la copia de seguridad | `allowBackup="false"`, fuera `backup_rules.xml`; `data_extraction_rules.xml` excluye todo en nube **y** traspaso entre teléfonos (en Android 12+ `allowBackup` no cierra el traspaso). **REQUIERE REVISIÓN HUMANA.** |
-| `73a2471` feat(data): tema y último escaneo en ajustes | `ThemeMode` (sistema, oscuro, claro; desconocido → oscuro), claves `theme` y `last_scan_at` en `rola_ajustes`. |
-| `9ac8233` feat(data): escaneo compartido y «hace…» | `LibraryScanner` (un escaneo a la vez, guarda la hora al terminar; lo usan Inicio y Ajustes), `timeAgo` puro. |
-| `aee9905` feat(theme): tema sistema, oscuro o claro con fundido | El splash espera también al tema (sin cuadro del otro tema); barras del sistema según el tema elegido; fundido de 250 ms (150 ms con reducir movimiento) desde una captura del cuadro anterior. |
-| `8114aaa` feat(settings): ajustes, términos, privacidad, licencias y accesos | SCR-70 sin LETRAS ni widget, hoja del tema, fila del temporizador con la hoja del reproductor, SCR-72/73/74 con los textos completos de Figma, versión de `BuildConfig`, engrane en Inicio y «Abrir Ajustes» en SCR-12, rutas hijas de Inicio. |
+| `b2213f6` feat(database) | Tabla `lyrics` con migración automática v2→v3 y prueba de migración. |
+| `933fefb` feat(data) | `lrclib_enabled` y `lyrics_folder_uri` en `rola_ajustes`. |
+| `c4b4a6c` feat(lyrics) | Parser LRC, línea activa con desfase, limpieza de título, cliente LRCLIB tras una interfaz (`HttpURLConnection` + `org.json`, sin dependencias nuevas), carpeta SAF y repositorio. |
+| `635aafa` feat(lyrics) | SCR-60: ver la letra guardada o del teléfono; seguimiento y pausa de 4 s al desplazar. |
+| `0a750b0` feat(lyrics) | SCR-61 y SCR-63: buscar en el teléfono o en LRCLIB. |
+| `af4c0a8` feat(settings) | Sección LETRAS: interruptor de LRCLIB y resaltado SCR-75. |
+| `1f9a7be` feat(lyrics) | SCR-62 «Cambiar letra» y desfase ±0.5 s (tope ±10 s). |
+| `cb5ada7` feat(settings) | «Carpeta de letras» y SCR-71 «Letras descargadas». |
+| `5c9dd73` fix(lyrics) | Lint, «0 KB» en cero y aviso de privacidad con la versión. |
+| (último) fix(lyrics) | Borrar la letra de la canción que suena desde SCR-71 ya no deja la letra vieja en pantalla (hallazgo de ponytail-review). |
 
-## Decisiones que tomé (por favor revisa)
-1. **Sin `SettingsViewModel`** (T009 del plan): `RolaNavHost` lee el tema y la fecha del repositorio y el escaneo de `LibraryScanner`, como ya hace con el resto. Menos código, mismo comportamiento.
-2. **Texto de SCR-12:** «Rola busca en las carpetas de audio de tu teléfono. Copia canciones y vuelve a escanear.» (antes decía «revisa qué carpetas se escanean»).
-3. **Títulos de los legales** como en Figma: «Términos» y «Privacidad» (las filas de Ajustes dicen «Términos y condiciones» y «Aviso de privacidad»).
-4. **Licencias:** Palette y Reorderable van después de Coil. Se conservan «Room, DataStore y Glance» y «LRCLIB» aunque Glance y LRCLIB aún no se usan (así está en Figma).
-5. **Hoja del tema:** elegir aplica y cierra (sin botón «Listo»), con radios como la hoja de ordenar.
-6. **Fila del temporizador:** muestra «Apagado», el tiempo restante (`14:59`, cuenta cada segundo) o «Al terminar la canción».
-7. **Escanear desde Ajustes** muestra el mismo aviso que SCR-12 («Encontramos N canciones»); si ya hay un escaneo en curso, el segundo toque no hace nada.
-8. **Tipografía con los estilos del tema** (no tamaños sueltos): filas 14 sp (Figma 15), subtítulos 14 sp (Figma 13), etiquetas de sección Geist Mono 12 (Figma 11 con espaciado). Agregué un estilo `subhead` (Space Grotesk 18/24) para los encabezados legales.
-
-## Diferencias en tema claro (capturas del emulador contra Figma 51:…)
-- **Símbolo de Rola (Inicio y SCR-12):** la «r» sale **blanca** sobre fondo claro y casi no se ve; en Figma (51:2090) es oscura. El drawable `ic_rola_simbolo` tiene el trazo blanco fijo. Propuesta: pintar la «r» con `onSurface` (dibujar el símbolo en dos capas). No lo cambié: es de marca y fuera de esta tarea.
-- **Reproduciendo (51:4482):** Figma pone sombra a la portada en claro; DEC-27 dice «portada plana». En la app va plana. Figma además muestra ⋮ y «Letra» (tarea 09).
-- **Ajustes (51:5129):** igual salvo lo retirado (LETRAS, «Carpeta de letras», «Agregar widget»).
-- **Ajustes y legales muestran la píldora** (son hijas de Inicio, como pide la tarea); Figma no la dibuja en esos nodos.
-- Inicio (fecha en lugar de hora, Favoritas en lugar de Letras), Biblioteca (4 pestañas), Buscar, Cola y Temporizador: mismos colores y estructura que Figma claro; sin diferencias nuevas.
-
-## design-critique · SCR-70, 72, 73, 74 (oscuro y claro)
-- **Bien:** jerarquía clara (título › etiqueta de sección › filas), tarjetas planas con radio 24, divisores desde el texto, contraste correcto en ambos temas (`onSurfaceVariant` sobre `surfaceContainer`: ~6.4:1 oscuro, ~5.9:1 claro), filas y flecha ≥ 48 dp con rol de botón; títulos y encabezados con rol de encabezado.
-- **Diferencias menores:** tamaños de letra de 1 sp (decisión 8); las filas quedan unos dp más altas que en Figma.
-- **A considerar:** en Ajustes con Tema claro guardado, la fila Tema puede mostrar «Oscuro» un cuadro al entrar, mientras llega el valor del DataStore (ya está en memoria; no se vio en el emulador).
-
-## Movimiento (`animate`)
-Cambio de tema: frecuencia baja; propósito, evitar un cambio brusco. Solo opacidad con `Animatable`, `RolaMotion.EaseOut`, 250 ms (150 ms con reducir movimiento). Si se cambia otra vez a medio fundido, la captura incluye la capa que se desvanece y sigue sin salto. La hoja del tema y la del temporizador usan la animación de siempre. **Falta juzgar la sensación en `perfil`** en el Redmi.
-
-## Comprobaciones
-- `./gradlew :app:assembleDebug :app:assemblePerfil :app:lintDebug`: **BUILD SUCCESSFUL**. Lint: 0 errores, 7 avisos (los mismos de la tarea 07; el nuevo falso positivo de ortografía en «momento» quedó ignorado).
-- **Unitarias: 104, pasan 102.** Fallan 2 de `PlaybackStoreTest` («lo guardado dañado se corrige» y «guardar el minuto no reescribe la cola…»): `IOException: Unable to rename …preferences_pb.tmp` (DataStore en Windows). **Ya fallan igual en `5ac97c6`, sin mis cambios** (lo comprobé en un worktree aparte); no toqué `core/media`. En la tarea 07 pasaban: parece algo de esta máquina (antivirus o bloqueo de archivos de Windows). Pendiente de revisar.
-- **Compose e instrumentadas en el emulador: 96, todas pasan** (80 antes), completas tras el último cambio de código. Nuevas: `SettingsScreenTest` (10), `LegalScreenTest` (3), `SettingsNavigationTest` (2, con la app real: engrane → Ajustes con la píldora en Inicio → atrás; el tema elegido sigue tras recrear) y 1 en `HomeScreenTest`.
-- El emulador se congeló una vez durante las pruebas; Brian lo reinició en frío y las volví a correr completas.
-
-Prueba manual en el emulador: engrane → Ajustes → atrás; «Escanear medios» → «Último escaneo: hace un momento»; Tema → Claro cambia toda la app y la barra de estado; los tres documentos abren, se desplazan y vuelven.
+## Comprobaciones reales
+- `.\gradlew :app:assembleDebug :app:lintDebug :app:testDebugUnitTest`: **BUILD SUCCESSFUL**. Unitarias: **131, 0 fallos**. Lint: **0 errores, 7 avisos, 1 nota**.
+- `:app:assemblePerfil`: **BUILD SUCCESSFUL** (con el último arreglo).
+- Compose e instrumentadas (`connectedAndroidTest`) en el emulador: pasaron **todas** en la última corrida completa, que fue antes del último arreglo de una línea (`LyricsViewModel.reset()`). No la repetí: el emulador se congeló varias veces y la prueba desinstala la app. Pendiente de repetir.
+- Pruebas de interpretación de LRCLIB con respuestas **inventadas** (`LrclibParseTest`, instrumentada: `org.json` no funciona en JVM). No hay letras reales en pruebas ni en el repositorio.
+- **Prueba manual en el emulador:**
+  - Carpeta de letras = `/sdcard/Music` con `.lrc` inventados: la letra se encuentra, se guarda y se ve sincronizada (oscuro y claro). Con las letras guardadas, Ajustes dice «3 letras · 1 KB» y SCR-71 las lista.
+  - LRCLIB con red: canción inventada → «Buscando la letra…» → «No encontramos la letra» (SCR-63). El cliente sí llegó al servidor y respondió «no hay».
+  - Sin red (wifi y datos apagados): desde SCR-63 sale «Sin conexión. No pudimos buscar la letra.» con «Reintentar» (`t09-sin-conexion.png`).
+  - **No probado:** una letra real de LRCLIB (las canciones del emulador tienen datos inventados y no devuelven resultados), así que tampoco pude abrir SCR-62 en vivo, y «reducir movimiento» no se probó a mano.
 
 ## Capturas (`ai/handoff/capturas/`)
-`t08-ajustes.png`, `t08-ajustes-claro.png`, `t08-tema.png`, `t08-terminos.png`, `t08-privacidad.png`, `t08-licencias.png`, `t08-inicio-claro.png`, `t08-reproduciendo-claro.png`.
+`t09-simbolo-claro`, `t09-letras`, `t09-letras-claro`, `t09-opciones-letra`, `t09-opciones-letra-claro`, `t09-sin-letra`, `t09-sin-letra-claro`, `t09-sin-conexion`, `t09-letras-descargadas`, `t09-ajustes-letras`, `t09-ajustes-resaltado`.
+**Falta `t09-cambiar-letra.png`** (SCR-62): no se pudo abrir en vivo (ver arriba). Está cubierta por `LyricsSheetsTest`. En oscuro, `t09-letras-descargadas` y `t09-ajustes-letras`; en claro no capturé SCR-71 ni Ajustes.
 
-## Dudas y propuestas para la sesión de diseño
-- Actualizar Figma: Licencias con Palette y Reorderable; SCR-12 con el texto nuevo.
-- Decidir el arreglo del símbolo en claro.
-- El Redmi no aparece en adb: no instalé `perfil` en el teléfono.
+## design-critique (capturas del emulador contra Figma: SCR-60 claro 51:4780 y SCR-71 claro 51:5439 vistos de nuevo; SCR-61, 62 y 63 y las filas de Ajustes, contra lo leído al implementarlas)
+- **Bien:** SCR-71 coincide con Figma (resumen con «Borrar todas», filas con portada de 48 dp, «Artista · Sincronizada · N KB», bote a la derecha); SCR-63 con relieve solo ahí (DEC-27); SCR-61 con las dos opciones; contraste correcto en claro y oscuro (la línea activa, `onSurface` y el acento verifican ≥ 4.5:1 con `Contrast.kt`).
+- **Diferencias (para decidir):**
+  1. **Desfase:** Figma dibuja dos píldoras con texto «−0.5» y «+0.5»; la app usa botones de ícono (− y +) de 48 dp (INV-06). Mismo comportamiento.
+  2. **Líneas de la letra:** en Figma todas las líneas son oscuras y solo la activa cambia de color y tamaño; la app además atenúa las líneas según su distancia a la activa.
+  3. **Barra de progreso en claro:** en Figma el tramo restante es negro; en la app, gris claro.
+  4. **Fila de chips:** Figma pone «Cambiar letra» en la misma fila que «LRCLIB · Sincronizada»; la app lo pone como botón de texto aparte y solo cuando la duración difiere más de 2 s. El chip de origen dice «Teléfono» o «LRCLIB» según de dónde salió.
+  5. **⋮ en la cabecera:** Figma lo dibuja; la app no (decisión de Brian: sin acción definida).
+  6. **Fondo:** Figma tiñe el fondo con el color de la portada; con canciones sin portada (las del emulador) la app queda neutra; con portada usa `CoverColors`.
+- **Texto mío (no está en Figma):** el subtítulo de «En internet» («Con LRCLIB, letras de la comunidad.») y «Busca un archivo .lrc en SnapTube Audio, Music o Download.» Confirmar redacción.
 
 ## Ponytail
-Revisión antes de cada commit. Hallazgos corregidos: dos bloques `try/catch` iguales en las preferencias (unidos en `guardar`), un comentario desactualizado, imports sin uso en `RolaNavHost` y una prueba del escáner que no comprobaba que quedara libre tras fallar.
+Revisión antes de cada commit hasta US4. Para US5 y el pulido no la corrí antes del commit; la corrí ahora sobre `cb5ada7` y `5c9dd73`:
+- **Corregido:** al borrar en SCR-71 la letra de la canción que suena, Letras seguía mostrándola (el estado vive en el `ViewModel` de actividad y `load` ignoraba la misma canción). Ahora SCR-71 llama a `LyricsViewModel.reset()`.
+- **Sin corregir (inofensivo):** `LibraryRepository.forgetSong` borra la fila de la playlist y la letra en dos pasos, sin transacción; si se interrumpe entre ambos queda una letra huérfana que SCR-71 no muestra (solo lista canciones que existen). Sin prueba propia.
+
+## Dudas y propuestas
+1. **REQUIERE REVISIÓN HUMANA · red:** primera vez que la app usa `INTERNET` (`AndroidManifest.xml`). Solo con el interruptor encendido; solo salen título, artista, álbum y duración, con `User-Agent: Rola/<versión>`. Probar en el Redmi con una canción real conocida y con LRCLIB encendido, y abrir «Cambiar letra».
+2. **Aviso «Sin conexión» detrás de la hoja:** al buscar en internet desde SCR-61 (hoja «Buscar letra») sin red, la hoja vuelve a salir y no vi el aviso: el `ModalBottomSheet` tapa el área del `SnackbarHost`. Desde SCR-63 sí se ve. Propuesta: que la hoja se cierre mientras busca (como al elegir carpeta) o poner el aviso dentro de la hoja. No lo cambié: es una decisión de diseño. Sin confirmar con el ojo; faltó una captura.
+3. **Pruebas que faltan:** el `LyricsViewModel` y el flujo de navegación no tienen pruebas automáticas. Para el `ViewModel` hace falta `kotlinx-coroutines-test` (dependencia nueva: **espero aprobación**). `forgetSong` no tiene prueba propia.
+4. **Grafo (propuestas, no lo edité):** (a) `privacidad_2_texto` ahora dice la versión del `User-Agent`: anotar en DEC-23 y TEC-LRCLIB; (b) SCR-61 se muestra directo como hoja sin pasar por la pantalla de Letras (la pantalla no se asoma mientras se resuelve); (c) SCR-71 quita una letra con el bote y «Deshacer», sin deslizar; (d) «Cambiar letra» solo si la letra viene de LRCLIB y la duración difiere más de 2 s.
+5. **Figma:** actualizar el desfase (ícono o texto) y la barra de progreso en claro según la decisión de las diferencias 1–3.
+6. Emulador inestable (ANR del sistema por falta de disco y lentitud); lo reinicié en frío. El Redmi no está en adb (solo `emulator-5554`): no instalé `perfil`.
+7. Pendiente del dueño (de la tarea 08): probar `perfil` en el Redmi.
 
 ## Git
-Rama del worktree subida a `origin development` (avance rápido). Commits sin autoría de IA (revisado con `git log`).
+Rama `development`. Commits atómicos, en español, sin autoría de IA (revisado con `git log`). Sin PR, sin tocar `main`.

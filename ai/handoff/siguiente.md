@@ -1,6 +1,6 @@
 # Tarea 09 · Letras
 
-**Estado:** lista
+**Estado:** esperando revisión
 **Escrita:** 2026-11-26 · sesión de diseño
 **Rama:** `development`. En worktree: actualízalo con `origin/development` antes de empezar y al final sube tu rama a `origin development`.
 **Grafo:** 1.13.0 · **Spec Kit:** Parte A, arreglos pequeños (sin spec nueva; el símbolo con `/speckit-converge` sobre `specs/006-inicio-y-buscar/`); Parte B, función nueva en `specs/008-letras/`.

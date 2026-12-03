@@ -53,3 +53,10 @@ Lo que necesita una decisión del dueño o revisión humana. Cuando se resuelva,
 - Símbolo de Rola blanco en claro: se arregla en la tarea 09, Parte A.
 - Pendiente del dueño: probar `perfil` en el Redmi (fundido del tema, deslizar la tarea, escaneo con archivo nuevo, fluidez con 2 000 canciones).
 
+
+### Tarea 09 (2026-12-03)
+- **REQUIERE REVISIÓN HUMANA · red:** primera vez que la app usa el permiso `INTERNET` (LRCLIB, solo con el interruptor encendido; salen título, artista, álbum y duración, con `User-Agent: Rola/<versión>`). Falta probar una letra real de LRCLIB y la hoja «Cambiar letra» en el Redmi con una canción conocida.
+- Aviso «Sin conexión» al buscar en internet desde la hoja SCR-61: probablemente queda detrás de la hoja (se ve bien desde SCR-63). Decidir si la hoja se cierra al buscar o si el aviso va dentro de ella.
+- `LyricsViewModel` sin pruebas: necesita `kotlinx-coroutines-test` (dependencia nueva, espera aprobación).
+- Diferencias con Figma por decidir: desfase con ícono vs. píldoras con texto, líneas atenuadas por distancia, barra de progreso en claro, ⋮ en la cabecera (reporte, design-critique).
+- «Reducir movimiento» en Letras y SCR-62 en vivo: sin probar a mano; probar en el Redmi con `perfil`.
