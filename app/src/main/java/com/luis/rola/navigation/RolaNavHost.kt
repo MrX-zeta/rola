@@ -558,6 +558,7 @@ fun RolaNavHost(container: AppContainer) {
                     onRemove = { e ->
                         avisos.launch {
                             val deshacer = container.lyrics.remove(e.song.id)
+                            letras.reset()
                             snackbar.currentSnackbarData?.dismiss()
                             val r = snackbar.showSnackbar(res.getString(R.string.quitaste_letra, e.song.title), res.getString(R.string.deshacer), duration = SnackbarDuration.Short)
                             if (r == SnackbarResult.ActionPerformed) deshacer()
@@ -566,6 +567,7 @@ fun RolaNavHost(container: AppContainer) {
                     onRemoveAll = {
                         val n = guardadas.size
                         avisos.launch { container.lyrics.removeAll() }
+                        letras.reset()
                         avisar(res.getQuantityString(R.plurals.borraste_letras, n, n))
                     },
                     contentPadding = PaddingValues(bottom = abajo),

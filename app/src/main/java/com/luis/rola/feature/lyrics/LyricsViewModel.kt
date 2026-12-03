@@ -80,6 +80,12 @@ class LyricsViewModel(private val repository: LyricsRepository, private val pref
         }
     }
 
+    /** Se borraron letras desde Ajustes (SCR-71): lo que se mostraba ya no existe; la próxima apertura vuelve a resolver. */
+    fun reset() {
+        job?.cancel()
+        _state.value = LyricsUiState.Loading(-1)
+    }
+
     /** Carpeta recién elegida (FR-033): se guarda y se busca enseguida. */
     fun useFolder(uri: String, song: Song) {
         job?.cancel()
