@@ -27,6 +27,7 @@ class LyricsScreenTest {
     @get:Rule
     val compose = createComposeRule()
 
+    private val posicion60 = mutableLongStateOf(60_000)
     private val cancion = Song(1, "Madrugada", "Ana Vela", null, 200_000)
     private val estado = PlayerState(current = cancion, durationMs = 200_000)
 
@@ -54,7 +55,7 @@ class LyricsScreenTest {
         val letra = SavedLyrics(parseLrc("verso sin tiempo\notro verso"), FUENTE_LOCAL, 0, null)
         compose.setContent {
             RolaTheme {
-                LyricsScreen(estado, coloresDePrueba(), mutableLongStateOf(60_000), LyricsUiState.Showing(1, letra), onClose = {}, onToggle = {}, onSeek = {})
+                LyricsScreen(estado, coloresDePrueba(), posicion60, LyricsUiState.Showing(1, letra), onClose = {}, onToggle = {}, onSeek = {})
             }
         }
         compose.onNodeWithText("verso sin tiempo").assertIsDisplayed()

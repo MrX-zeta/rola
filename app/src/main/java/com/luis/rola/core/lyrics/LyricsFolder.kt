@@ -32,7 +32,7 @@ class SafLyricsFolder(private val context: Context) : LyricsFolder {
             readCapped(it, MAX_LETRA_BYTES + 1)
         } ?: return@runCatching null
         // Validación (INV-10): ni enorme ni binario.
-        bytes.takeIf { it.size <= MAX_LETRA_BYTES && 0.toByte() !in it }?.toString(Charsets.UTF_8)?.removePrefix("﻿")
+        bytes.takeIf { it.size <= MAX_LETRA_BYTES && 0.toByte() !in it }?.toString(Charsets.UTF_8)?.removePrefix("\uFEFF")
     }.getOrNull()
 
     override suspend fun name(folderUri: String): String? = runCatching {

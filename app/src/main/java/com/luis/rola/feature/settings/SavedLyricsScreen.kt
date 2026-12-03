@@ -44,7 +44,7 @@ import com.luis.rola.core.lyrics.SavedEntry
 import com.luis.rola.feature.library.Cover
 
 /** Tamaño en KB para mostrar: nunca 0 si hay algo guardado. */
-fun kb(bytes: Long): Int = maxOf(1L, (bytes + 1023) / 1024).toInt()
+fun kb(bytes: Long): Int = if (bytes <= 0) 0 else maxOf(1L, (bytes + 1023) / 1024).toInt()
 
 /**
  * Letras descargadas (SCR-71, Figma 40:1971 / 51:5439): resumen con «Borrar todas», una fila por letra con su bote

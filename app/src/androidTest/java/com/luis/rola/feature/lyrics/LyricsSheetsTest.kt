@@ -26,6 +26,8 @@ class LyricsSheetsTest {
     @get:Rule
     val compose = createComposeRule()
 
+    private val posicion = mutableLongStateOf(0)
+
     @Test
     fun hojaConLasDosOpcionesYApagadoSiLrclibNoEstaEncendido() {
         var toques = ""
@@ -55,7 +57,7 @@ class LyricsSheetsTest {
         compose.setContent {
             RolaTheme {
                 LyricsScreen(
-                    PlayerState(current = cancion, durationMs = 200_000), coloresDePrueba(), mutableLongStateOf(0),
+                    PlayerState(current = cancion, durationMs = 200_000), coloresDePrueba(), posicion,
                     LyricsUiState.NotFound(1), onClose = {}, onToggle = {}, onSeek = {},
                     onPickFolder = { toques += "c" }, onSearchOnline = { toques += "i" },
                 )
@@ -100,7 +102,7 @@ class LyricsSheetsTest {
         compose.setContent {
             RolaTheme {
                 LyricsScreen(
-                    PlayerState(current = cancion, durationMs = 200_000), coloresDePrueba(), mutableLongStateOf(0),
+                    PlayerState(current = cancion, durationMs = 200_000), coloresDePrueba(), posicion,
                     LyricsUiState.Showing(1, letra), onClose = {}, onToggle = {}, onSeek = {},
                     onChange = { cambio = true }, onOffset = { pasos += if (it < 0) "-" else "+" },
                 )
@@ -120,7 +122,7 @@ class LyricsSheetsTest {
         val letra = SavedLyrics(Lyrics(listOf(LrcLine(1_000, "uno")), true), FUENTE_LRCLIB, 0, 200.5, 7)
         compose.setContent {
             RolaTheme {
-                LyricsScreen(PlayerState(current = cancion, durationMs = 200_000), coloresDePrueba(), mutableLongStateOf(0), LyricsUiState.Showing(1, letra), {}, {}, {})
+                LyricsScreen(PlayerState(current = cancion, durationMs = 200_000), coloresDePrueba(), posicion, LyricsUiState.Showing(1, letra), {}, {}, {})
             }
         }
         compose.onNodeWithTag("cambiar_letra").assertDoesNotExist()

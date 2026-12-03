@@ -131,11 +131,11 @@ description: "Tareas de implementación de Letras"
 
 ## Fase 8: Pulido y transversales
 
-- [ ] T047 Revisar el aviso de privacidad y los términos (DEC-23) contra lo que se envía a LRCLIB; si algún texto quedó falso, corregirlo en `strings.xml` y anotarlo (FR-076)
-- [ ] T048 Revisar accesibilidad (INV-06) en Letras, hojas y SCR-71: 48 dp, descripciones, contraste en claro y oscuro con `Contrast.kt`, letra grande
+- [X] T047 Revisar el aviso de privacidad y los términos (DEC-23) contra lo que se envía a LRCLIB; si algún texto quedó falso, corregirlo en `strings.xml` y anotarlo (FR-076)
+- [X] T048 Revisar accesibilidad (INV-06) en Letras, hojas y SCR-71: 48 dp, descripciones, contraste en claro y oscuro con `Contrast.kt`, letra grande
 - [ ] T049 Prueba manual del quickstart en el emulador (carpeta con `.lrc` inventado, LRCLIB con red, sin red, reducir movimiento) y capturas `t09-letras.png`, `t09-letras-claro.png`, `t09-opciones-letra.png`, `t09-cambiar-letra.png`, `t09-sin-letra.png`, `t09-letras-descargadas.png`, `t09-ajustes-letras.png`, `t09-ajustes-resaltado.png` en `ai/handoff/capturas/`
 - [ ] T050 `design-critique` de SCR-60, 61, 62, 63, 71 y filas de Ajustes, oscuro y claro, contra Figma; diferencias al reporte
-- [ ] T051 `.\gradlew :app:assembleDebug :app:assemblePerfil :app:testDebugUnitTest :app:lintDebug` y todas las de Compose; `/ponytail:ponytail-review` antes de cada commit
+- [X] T051 `.\gradlew :app:assembleDebug :app:assemblePerfil :app:testDebugUnitTest :app:lintDebug` y todas las de Compose; `/ponytail:ponytail-review` antes de cada commit
 
 ---
 

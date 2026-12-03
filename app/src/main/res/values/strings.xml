@@ -320,7 +320,7 @@
     <string name="privacidad_1_titulo">Todo se queda en tu teléfono</string>
     <string name="privacidad_1_texto">Rola no tiene cuentas, publicidad ni analítica. Tus listas, historial y letras se guardan solo en este dispositivo.</string>
     <string name="privacidad_2_titulo">La única conexión</string>
-    <string name="privacidad_2_texto">Si activas «Buscar letras en internet», Rola envía a LRCLIB el título, artista, álbum y duración de la canción para encontrar su letra. Nada más.</string>
+    <string name="privacidad_2_texto">Si activas «Buscar letras en internet», Rola envía a LRCLIB el título, artista, álbum y duración de la canción para encontrar su letra, y la petición lleva el nombre y la versión de Rola. Nada más.</string>
     <string name="privacidad_3_titulo">Permisos</string>
     <string name="privacidad_3_texto">Música y audio: para leer tus canciones. Carpeta de letras: solo la que tú elijas.</string>
     <string name="licencia_ofl">SIL Open Font License 1.1</string>
