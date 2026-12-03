@@ -72,4 +72,20 @@ class PreferencesRepositoryTest {
         conRepositorio { it.setLastScanAt(1_700_000_000_000) }
         conRepositorio { assertEquals(1_700_000_000_000, it.lastScanAt.first()) }
     }
+
+    @Test
+    fun `letras en internet empieza apagado y la carpeta vacia, y ambas se recuerdan`() {
+        conRepositorio {
+            assertFalse(it.lrclibEnabled.first())
+            assertEquals(null, it.lyricsFolderUri.first())
+        }
+        conRepositorio {
+            it.setLrclibEnabled(true)
+            it.setLyricsFolderUri("content://arbol/letras")
+        }
+        conRepositorio {
+            assertTrue(it.lrclibEnabled.first())
+            assertEquals("content://arbol/letras", it.lyricsFolderUri.first())
+        }
+    }
 }

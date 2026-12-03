@@ -13,7 +13,7 @@ import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.map
 import java.io.IOException
 
-/** Ajustes del usuario (KV-DATASTORE): la bienvenida (DEC-18), el orden de Canciones, el tema y el último escaneo. */
+/** Ajustes del usuario (KV-DATASTORE): la bienvenida (DEC-18), el orden de Canciones, el tema, el último escaneo y las letras. */
 interface PreferencesRepository {
     /** `false` hasta que se toque «Empezar» u «Omitir». */
     val onboardingCompleted: Flow<Boolean>
@@ -34,6 +34,16 @@ interface PreferencesRepository {
     val lastScanAt: Flow<Long?>
 
     suspend fun setLastScanAt(epochMs: Long)
+
+    /** Búsqueda de letras en LRCLIB (DEC-12); apagada si no hay nada guardado o no se puede leer. */
+    val lrclibEnabled: Flow<Boolean>
+
+    suspend fun setLrclibEnabled(enabled: Boolean)
+
+    /** URI del árbol SAF de la carpeta de letras (DEC-10); `null` si no se eligió. */
+    val lyricsFolderUri: Flow<String?>
+
+    suspend fun setLyricsFolderUri(uri: String)
 }
 
 class DataStorePreferencesRepository(private val store: DataStore<Preferences>) : PreferencesRepository {
@@ -55,6 +65,14 @@ class DataStorePreferencesRepository(private val store: DataStore<Preferences>) 
 
     override suspend fun setLastScanAt(epochMs: Long) = guardar { it[LAST_SCAN_AT] = epochMs }
 
+    override val lrclibEnabled: Flow<Boolean> = datos.map { it[LRCLIB_ENABLED] ?: false }
+
+    override suspend fun setLrclibEnabled(enabled: Boolean) = guardar { it[LRCLIB_ENABLED] = enabled }
+
+    override val lyricsFolderUri: Flow<String?> = datos.map { it[LYRICS_FOLDER_URI] }
+
+    override suspend fun setLyricsFolderUri(uri: String) = guardar { it[LYRICS_FOLDER_URI] = uri }
+
     // Disco lleno o ilegible: el valor se aplica igual en pantalla, solo no se recuerda (FR-075).
     private suspend fun guardar(cambio: (MutablePreferences) -> Unit) {
         try {
@@ -71,5 +89,7 @@ class DataStorePreferencesRepository(private val store: DataStore<Preferences>) 
         val SORT_ORDER = stringPreferencesKey("sort_order")
         val THEME = stringPreferencesKey("theme")
         val LAST_SCAN_AT = longPreferencesKey("last_scan_at")
+        val LRCLIB_ENABLED = booleanPreferencesKey("lrclib_enabled")
+        val LYRICS_FOLDER_URI = stringPreferencesKey("lyrics_folder_uri")
     }
 }

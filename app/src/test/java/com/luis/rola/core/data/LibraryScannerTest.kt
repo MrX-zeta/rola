@@ -33,6 +33,10 @@ class LibraryScannerTest {
         override suspend fun setTheme(mode: ThemeMode) {}
         override val lastScanAt = MutableStateFlow<Long?>(null)
         override suspend fun setLastScanAt(epochMs: Long) { lastScanAt.value = epochMs }
+        override val lrclibEnabled = MutableStateFlow(false)
+        override suspend fun setLrclibEnabled(enabled: Boolean) { lrclibEnabled.value = enabled }
+        override val lyricsFolderUri = MutableStateFlow<String?>(null)
+        override suspend fun setLyricsFolderUri(uri: String) { lyricsFolderUri.value = uri }
     }
 
     @Test
