@@ -1,12 +1,16 @@
 package com.luis.rola.core.data
 
+import androidx.datastore.core.okio.OkioStorage
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
+import androidx.datastore.preferences.core.PreferencesSerializer
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
+import okio.FileSystem
+import okio.Path.Companion.toOkioPath
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -22,7 +26,9 @@ class PreferencesRepositoryTest {
     /** DataStore real sobre un archivo temporal; [bloque] recibe el repositorio y luego se cierra el DataStore. */
     private fun conRepositorio(bloque: suspend (PreferencesRepository) -> Unit) = runBlocking {
         val scope = CoroutineScope(Dispatchers.IO + SupervisorJob())
-        val store = PreferenceDataStoreFactory.create(scope = scope) { carpeta.root.resolve("rola_ajustes.preferences_pb") }
+        // Okio y no File: en JVM SDK_INT es 0 y FileStorage usa File.renameTo, que en Windows no reemplaza el archivo.
+        val archivo = OkioStorage(FileSystem.SYSTEM, PreferencesSerializer) { carpeta.root.resolve("rola_ajustes.preferences_pb").toOkioPath() }
+        val store = PreferenceDataStoreFactory.create(archivo, scope = scope)
         try {
             bloque(DataStorePreferencesRepository(store))
         } finally {

@@ -1,7 +1,9 @@
 package com.luis.rola.core.media
 
 import androidx.datastore.core.DataStore
+import androidx.datastore.core.okio.OkioStorage
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
+import androidx.datastore.preferences.core.PreferencesSerializer
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.core.edit
@@ -14,6 +16,8 @@ import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.runBlocking
+import okio.FileSystem
+import okio.Path.Companion.toOkioPath
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Rule
@@ -44,7 +48,9 @@ class PlaybackStoreTest {
     /** Cada llamada abre el DataStore de nuevo, como al reabrir la app. */
     private fun <T> abrir(bloque: suspend (PlaybackStore, DataStore<Preferences>) -> T): T = runBlocking {
         val scope = CoroutineScope(Dispatchers.IO + SupervisorJob())
-        val store = PreferenceDataStoreFactory.create(scope = scope) { carpeta.root.resolve("rola_reproduccion.preferences_pb") }
+        // Okio y no File: en JVM SDK_INT es 0 y FileStorage usa File.renameTo, que en Windows no reemplaza el archivo.
+        val archivo = OkioStorage(FileSystem.SYSTEM, PreferencesSerializer) { carpeta.root.resolve("rola_reproduccion.preferences_pb").toOkioPath() }
+        val store = PreferenceDataStoreFactory.create(archivo, scope = scope)
         try {
             bloque(PlaybackStore(dao, store), store)
         } finally {
