@@ -7,7 +7,9 @@
     <uses-permission
         android:name="android.permission.READ_EXTERNAL_STORAGE"
         android:maxSdkVersion="32" />
-    <!-- Reproducción en segundo plano con Media3. Sin INTERNET (INV-01). -->
+    <!-- Única red: LRCLIB para letras, solo con el interruptor encendido (INV-01). -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Reproducción en segundo plano con Media3. -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
     <uses-permission android:name="android.permission.WAKE_LOCK" />
