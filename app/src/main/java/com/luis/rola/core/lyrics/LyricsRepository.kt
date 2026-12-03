@@ -100,6 +100,9 @@ class LyricsRepository(
     }
 
     suspend fun removeAll() = dao.deleteAll()
+
+    /** Nombre de la carpeta elegida; `null` si no hay o ya no hay acceso. */
+    suspend fun folderName(folderUri: String): String? = withContext(Dispatchers.IO) { folder.name(folderUri) }
 }
 
 private fun LyricsEntity.toSaved() = SavedLyrics(

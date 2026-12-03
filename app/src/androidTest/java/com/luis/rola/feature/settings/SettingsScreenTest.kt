@@ -37,6 +37,7 @@ class SettingsScreenTest {
         timer: SleepTimerOption = SleepTimerOption.OFF,
         endsAt: Long? = null,
         resaltar: Boolean = false,
+        carpeta: String? = null,
     ) = compose.setContent {
         val tema by prefs.theme.collectAsState()
         val lrclib by prefs.lrclibEnabled.collectAsState(false)
@@ -55,17 +56,21 @@ class SettingsScreenTest {
                 lrclibEnabled = lrclib,
                 onLrclib = { runBlocking { prefs.setLrclibEnabled(it) } },
                 highlightLrclib = resaltar,
+                lyricsFolder = carpeta,
+                onLyricsFolder = { toques += "carpeta" },
+                savedLyrics = 34,
+                savedLyricsKb = 156,
+                onSavedLyrics = { toques += "guardadas" },
             )
         }
     }
 
-    // «Carpeta de letras» y «Letras descargadas» llegan con la historia 5.
     @Test
     fun soloLasFilasQueYaExisten() {
         montar()
-        listOf("Temporizador de apagado", "Escanear medios", "Buscar letras en internet", "Tema", "Términos y condiciones", "Aviso de privacidad", "Licencias", "Versión")
+        listOf("Temporizador de apagado", "Escanear medios", "Carpeta de letras", "Buscar letras en internet", "Letras descargadas", "Tema", "Términos y condiciones", "Aviso de privacidad", "Licencias", "Versión")
             .forEach { compose.onNodeWithText(it).assertExists() }
-        listOf("Otros avisos", "Carpeta de letras", "Letras descargadas", "Agregar widget")
+        listOf("Otros avisos", "Agregar widget")
             .forEach { compose.onNodeWithText(it).assertDoesNotExist() }
         compose.onNodeWithText("Rola ${BuildConfig.VERSION_NAME}").assertExists()
     }
@@ -155,5 +160,21 @@ class SettingsScreenTest {
     fun resaltadaSeDesplazaALaVistaYSigueSiendoUnInterruptor() {
         montar(resaltar = true)
         compose.onNodeWithTag("lrclib").assertIsDisplayed().assertIsOff()
+    }
+
+    @Test
+    fun carpetaYLetrasDescargadas() {
+        montar(carpeta = "Letras")
+        compose.onNodeWithText("Letras", substring = false).assertExists()
+        compose.onNodeWithText("34 letras · 156 KB").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Carpeta de letras").performClick()
+        compose.onNodeWithText("Letras descargadas").performClick()
+        assertEquals(listOf("carpeta", "guardadas"), toques)
+    }
+
+    @Test
+    fun sinCarpetaLoDice() {
+        montar()
+        compose.onNodeWithText("Sin carpeta").assertIsDisplayed()
     }
 }

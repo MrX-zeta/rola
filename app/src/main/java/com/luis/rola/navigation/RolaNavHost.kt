@@ -3,6 +3,8 @@ package com.luis.rola.navigation
 import com.luis.rola.feature.lyrics.ChangeLyricsSheet
 import com.luis.rola.feature.lyrics.ChangeUi
 import com.luis.rola.feature.lyrics.LyricsScreen
+import com.luis.rola.feature.settings.SavedLyricsScreen
+import com.luis.rola.feature.settings.kb
 import androidx.compose.runtime.rememberUpdatedState
 import kotlinx.coroutines.flow.first
 import com.luis.rola.feature.lyrics.LyricsEvent
@@ -82,6 +84,7 @@ import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
@@ -518,6 +521,10 @@ fun RolaNavHost(container: AppContainer) {
                 val tema by container.preferences.theme.collectAsStateWithLifecycle(ThemeMode.DARK)
                 val lrclib by container.preferences.lrclibEnabled.collectAsStateWithLifecycle(false)
                 val ultimo by container.preferences.lastScanAt.collectAsStateWithLifecycle(null)
+                val carpetaUri by container.preferences.lyricsFolderUri.collectAsStateWithLifecycle(null)
+                val carpeta by produceState<String?>(null, carpetaUri) { value = carpetaUri?.let { container.lyrics.folderName(it) } }
+                val guardadas by container.lyrics.saved().collectAsStateWithLifecycle(emptyList())
+                val elegirCarpeta = rememberLyricsFolderPicker { uri -> avisos.launch { container.preferences.setLyricsFolderUri(uri) } }
                 SettingsScreen(
                     theme = tema,
                     lastScanAt = ultimo,
@@ -536,6 +543,32 @@ fun RolaNavHost(container: AppContainer) {
                     lrclibEnabled = lrclib,
                     onLrclib = { avisos.launch { container.preferences.setLrclibEnabled(it) } },
                     highlightLrclib = entrada.arguments?.getString("resaltar") == "lrclib",
+                    lyricsFolder = carpeta,
+                    onLyricsFolder = elegirCarpeta,
+                    savedLyrics = guardadas.size,
+                    savedLyricsKb = kb(guardadas.sumOf { it.bytes }),
+                    onSavedLyrics = { nav.navigate("$RUTA_AJUSTES/$RUTA_LETRAS") },
+                )
+            }
+            composable("$RUTA_AJUSTES/$RUTA_LETRAS") {
+                val guardadas by container.lyrics.saved().collectAsStateWithLifecycle(emptyList())
+                SavedLyricsScreen(
+                    guardadas,
+                    onBack = { nav.popBackStack() },
+                    onRemove = { e ->
+                        avisos.launch {
+                            val deshacer = container.lyrics.remove(e.song.id)
+                            snackbar.currentSnackbarData?.dismiss()
+                            val r = snackbar.showSnackbar(res.getString(R.string.quitaste_letra, e.song.title), res.getString(R.string.deshacer), duration = SnackbarDuration.Short)
+                            if (r == SnackbarResult.ActionPerformed) deshacer()
+                        }
+                    },
+                    onRemoveAll = {
+                        val n = guardadas.size
+                        avisos.launch { container.lyrics.removeAll() }
+                        avisar(res.getQuantityString(R.plurals.borraste_letras, n, n))
+                    },
+                    contentPadding = PaddingValues(bottom = abajo),
                 )
             }
             composable("$RUTA_AJUSTES/{doc}") { entrada ->
@@ -819,6 +852,7 @@ private class ParaLista(val ids: List<Long>, val detalle: String, val grupo: Boo
 
 private const val RUTA_LISTA = "lista"
 private const val RUTA_AJUSTES = "ajustes"
+private const val RUTA_LETRAS = "letras"
 private const val RUTA_ALBUM = "album"
 private const val RUTA_ARTISTA = "artista"
 

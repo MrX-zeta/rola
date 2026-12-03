@@ -98,6 +98,12 @@ fun SettingsScreen(
     onLrclib: (Boolean) -> Unit = {},
     /** Viene de «Buscar en internet» con LRCLIB apagado (FR-047): el interruptor pulsa y queda marcado. */
     highlightLrclib: Boolean = false,
+    /** Nombre de la carpeta de letras; `null` si no hay (FR-031). */
+    lyricsFolder: String? = null,
+    onLyricsFolder: () -> Unit = {},
+    savedLyrics: Int = 0,
+    savedLyricsKb: Int = 0,
+    onSavedLyrics: () -> Unit = {},
 ) {
     var hojaTema by rememberSaveable { mutableStateOf(false) }
     var hojaTemporizador by rememberSaveable { mutableStateOf(false) }
@@ -115,10 +121,19 @@ fun SettingsScreen(
         Seccion(R.string.seccion_biblioteca)
         Tarjeta {
             Fila(R.drawable.ic_refresh, R.string.escanear_medios, lastScanText(lastScanAt), ocupado = scanning, onClick = onScan)
+            Divisor()
+            Fila(R.drawable.ic_folder, R.string.carpeta_de_letras, lyricsFolder ?: stringResource(R.string.sin_carpeta), onClick = onLyricsFolder)
         }
         Seccion(R.string.seccion_letras)
         Tarjeta {
             FilaLrclib(lrclibEnabled, onLrclib, highlightLrclib)
+            Divisor()
+            Fila(
+                R.drawable.ic_download,
+                R.string.letras_descargadas,
+                stringResource(R.string.letras_resumen_fila, pluralStringResource(R.plurals.n_letras, savedLyrics, savedLyrics), savedLyricsKb),
+                onClick = onSavedLyrics,
+            )
         }
         Seccion(R.string.seccion_apariencia)
         Tarjeta {

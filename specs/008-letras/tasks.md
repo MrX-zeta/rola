@@ -27,7 +27,7 @@ description: "Tareas de implementación de Letras"
 ## Fase 1: Preparación
 
 - [X] T001 Declarar `<uses-permission android:name="android.permission.INTERNET" />` en `app/src/main/AndroidManifest.xml` (única red: LRCLIB, INV-01)
-- [ ] T002 [P] Agregar los íconos de Figma como vectores de 24 dp (letra/«Letra» de 36:1465, carpeta, globo, descarga de SCR-75 40:1829, bote de SCR-71 40:1971) en `app/src/main/res/drawable/` (`ic_lyrics.xml`, `ic_folder.xml`, `ic_globe.xml`, `ic_download.xml`, `ic_delete.xml`), reutilizando los que ya existan
+- [X] T002 [P] Agregar los íconos de Figma como vectores de 24 dp (letra/«Letra» de 36:1465, carpeta, globo, descarga de SCR-75 40:1829, bote de SCR-71 40:1971) en `app/src/main/res/drawable/` (`ic_lyrics.xml`, `ic_folder.xml`, `ic_globe.xml`, `ic_download.xml`, `ic_delete.xml`), reutilizando los que ya existan
 - [X] T003 Comprobar si `org.json` real está en el classpath de pruebas JVM (una prueba mínima que construya `JSONObject("{\"a\":1}")`); si no, el análisis de LRCLIB se prueba en `androidTest` y se anota en el reporte (no se agrega dependencia sin aprobación)
 
 ---
@@ -120,12 +120,12 @@ description: "Tareas de implementación de Letras"
 
 **Prueba independiente**: quitar una y deshacer; borrar todas con diálogo; estado vacío.
 
-- [ ] T041 [P] [US5] Pruebas JUnit: `saved()` cruza con la biblioteca, ordena A–Z por título y omite canciones que ya no existen; `remove` devuelve un deshacer que la restaura igual; `removeAll` en `test/core/lyrics/LyricsRepositoryTest.kt`
-- [ ] T042 [US5] Implementar `saved`, `remove`, `removeAll` en `rola/core/lyrics/LyricsRepository.kt`; `LibraryRepository.forgetSong` borra la letra (DEC-08) en `rola/core/data/LibraryRepository.kt`
-- [ ] T043 [US5] En `rola/feature/settings/SettingsScreen.kt`: «Carpeta de letras» en BIBLIOTECA (Figma 40:1829) con el nombre de la carpeta o «Sin carpeta» y el selector (T015); «Letras descargadas» en LETRAS con «N letras · X KB»
-- [ ] T044 [US5] Leer SCR-71 (40:1971 / 51:5439) e implementar `SavedLyricsScreen` (resumen «N letras · X KB en tu teléfono» con «Borrar todas», filas con portada, título, «artista · tipo · KB» y bote con descripción; diálogo de confirmación; estado vacío) en `rola/feature/settings/SavedLyricsScreen.kt`
-- [ ] T045 [US5] Ruta `ajustes/letras` y avisos («Quitaste la letra de X» con «Deshacer», «Borraste N letras») en `rola/navigation/RolaNavHost.kt`
-- [ ] T046 [P] [US5] Pruebas Compose de SCR-71 (orden, bote y deshacer, diálogo, vacío) en `androidTest/feature/settings/SavedLyricsScreenTest.kt` y de las filas nuevas en `androidTest/feature/settings/SettingsScreenTest.kt`. Commit `feat(settings): carpeta y letras descargadas`
+- [X] T041 [P] [US5] Pruebas JUnit: `saved()` cruza con la biblioteca, ordena A–Z por título y omite canciones que ya no existen; `remove` devuelve un deshacer que la restaura igual; `removeAll` en `test/core/lyrics/LyricsRepositoryTest.kt`
+- [X] T042 [US5] Implementar `saved`, `remove`, `removeAll` en `rola/core/lyrics/LyricsRepository.kt`; `LibraryRepository.forgetSong` borra la letra (DEC-08) en `rola/core/data/LibraryRepository.kt`
+- [X] T043 [US5] En `rola/feature/settings/SettingsScreen.kt`: «Carpeta de letras» en BIBLIOTECA (Figma 40:1829) con el nombre de la carpeta o «Sin carpeta» y el selector (T015); «Letras descargadas» en LETRAS con «N letras · X KB»
+- [X] T044 [US5] Leer SCR-71 (40:1971 / 51:5439) e implementar `SavedLyricsScreen` (resumen «N letras · X KB en tu teléfono» con «Borrar todas», filas con portada, título, «artista · tipo · KB» y bote con descripción; diálogo de confirmación; estado vacío) en `rola/feature/settings/SavedLyricsScreen.kt`
+- [X] T045 [US5] Ruta `ajustes/letras` y avisos («Quitaste la letra de X» con «Deshacer», «Borraste N letras») en `rola/navigation/RolaNavHost.kt`
+- [X] T046 [P] [US5] Pruebas Compose de SCR-71 (orden, bote y deshacer, diálogo, vacío) en `androidTest/feature/settings/SavedLyricsScreenTest.kt` y de las filas nuevas en `androidTest/feature/settings/SettingsScreenTest.kt`. Commit `feat(settings): carpeta y letras descargadas`
 
 ---
 

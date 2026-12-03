@@ -336,4 +336,26 @@
     <string name="lib_reorderable">Reorderable</string>
     <string name="lib_kotlin">Kotlin y Coroutines</string>
     <string name="lib_lrclib">LRCLIB</string>
+    <!-- Carpeta y letras descargadas (SCR-70, SCR-71) -->
+    <string name="carpeta_de_letras">Carpeta de letras</string>
+    <string name="sin_carpeta">Sin carpeta</string>
+    <string name="letras_descargadas">Letras descargadas</string>
+    <plurals name="n_letras">
+        <item quantity="one">%d letra</item>
+        <item quantity="other">%d letras</item>
+    </plurals>
+    <string name="letras_resumen_fila">%1$s · %2$d KB</string>
+    <string name="en_tu_telefono">%1$d KB en tu teléfono</string>
+    <string name="borrar_todas">Borrar todas</string>
+    <string name="borrar_todas_titulo">¿Borrar todas las letras?</string>
+    <string name="borrar_todas_texto">Las canciones no se tocan. Podrás volver a buscar cada letra.</string>
+    <string name="borrar_letra_de">Borrar la letra de %1$s</string>
+    <string name="quitaste_letra">Quitaste la letra de «%1$s»</string>
+    <plurals name="borraste_letras">
+        <item quantity="one">Borraste %d letra</item>
+        <item quantity="other">Borraste %d letras</item>
+    </plurals>
+    <string name="sin_letras_titulo">Aún no hay letras guardadas</string>
+    <string name="sin_letras_texto">Las letras que encuentres aparecerán aquí.</string>
+    <string name="letra_fila">%1$s · %2$s · %3$d KB</string>
 </resources>
