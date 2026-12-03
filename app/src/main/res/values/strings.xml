@@ -74,6 +74,16 @@
     <string name="letra_solo_texto">Solo texto</string>
     <string name="letra_instrumental">Instrumental: esta canción no tiene letra.</string>
     <string name="reintentar">Reintentar</string>
+    <!-- Cambiar letra (SCR-62) y desfase -->
+    <string name="cambiar_letra">Cambiar letra</string>
+    <string name="cambiar_letra_texto">La canción dura %1$s. Elige la versión que mejor coincide.</string>
+    <string name="usar_esta_letra">Usar esta letra</string>
+    <string name="sin_otras_versiones">No hay otras versiones de esta letra.</string>
+    <string name="version_igual">Igual</string>
+    <string name="desfase">DESFASE</string>
+    <string name="desfase_atrasar">Atrasar medio segundo</string>
+    <string name="desfase_adelantar">Adelantar medio segundo</string>
+    <string name="desfase_valor">Desfase: %1$s</string>
     <string name="seccion_letras">LETRAS</string>
     <string name="buscar_letras_internet">Buscar letras en internet</string>
     <string name="buscar_letras_internet_texto">Usa LRCLIB. Es la única conexión de Rola.</string>

@@ -36,6 +36,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.State
@@ -47,6 +48,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -67,11 +69,14 @@ import com.luis.rola.core.designsystem.acento
 import com.luis.rola.core.designsystem.elevado
 import com.luis.rola.core.designsystem.pill
 import com.luis.rola.core.designsystem.lyricLine
+import com.luis.rola.core.designsystem.time
 import com.luis.rola.core.designsystem.lyricLineActive
 import com.luis.rola.core.lyrics.FUENTE_LRCLIB
+import com.luis.rola.core.lyrics.DESFASE_MAX_MS
 import com.luis.rola.core.lyrics.LrcLine
 import com.luis.rola.core.lyrics.SavedLyrics
 import com.luis.rola.core.lyrics.activeLine
+import com.luis.rola.core.lyrics.needsChange
 import com.luis.rola.core.media.PlayerState
 import com.luis.rola.feature.player.CoverColors
 import com.luis.rola.feature.player.PlayButton
@@ -98,6 +103,8 @@ fun LyricsScreen(
     modifier: Modifier = Modifier,
     onPickFolder: () -> Unit = {},
     onSearchOnline: () -> Unit = {},
+    onChange: () -> Unit = {},
+    onOffset: (Int) -> Unit = {},
 ) {
     val song = state.current ?: return
     val c = colors
@@ -158,13 +165,23 @@ fun LyricsScreen(
                 }
             }
             if (ui is LyricsUiState.Showing && !ui.lyrics.instrumental) {
+                val chip = c.contentVariant
                 Row(
-                    Modifier.padding(horizontal = RolaSpacing.xl, vertical = RolaSpacing.xs),
+                    Modifier.fillMaxWidth().padding(horizontal = RolaSpacing.xl, vertical = RolaSpacing.xs),
                     horizontalArrangement = Arrangement.spacedBy(RolaSpacing.xs),
+                    verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Chip(stringResource(if (ui.lyrics.source == FUENTE_LRCLIB) R.string.fuente_lrclib else R.string.fuente_telefono), c)
-                    Chip(stringResource(if (ui.lyrics.lyrics.synced) R.string.letra_sincronizada else R.string.letra_solo_texto), c)
+                    OutlineChip(stringResource(if (ui.lyrics.source == FUENTE_LRCLIB) R.string.fuente_lrclib else R.string.fuente_telefono), chip, chip.copy(alpha = 0.5f))
+                    OutlineChip(stringResource(if (ui.lyrics.lyrics.synced) R.string.letra_sincronizada else R.string.letra_solo_texto), chip, chip.copy(alpha = 0.5f))
+                    Spacer(Modifier.weight(1f))
+                    // Solo si la duración de la letra no coincide con la canción (DEC-10).
+                    if (ui.lyrics.source == FUENTE_LRCLIB && needsChange(song.durationMs, ui.lyrics.durationS)) {
+                        TextButton(onChange, Modifier.heightIn(min = 48.dp).testTag("cambiar_letra")) {
+                            Text(stringResource(R.string.cambiar_letra), color = c.accent, style = MaterialTheme.typography.labelLarge)
+                        }
+                    }
                 }
+                if (ui.lyrics.lyrics.synced) Offset(ui.lyrics.offsetMs, c, onOffset)
             }
             SeekBar(position, state.durationMs, c, onSeek, Modifier.padding(horizontal = RolaSpacing.xl))
             // El botón queda entre los dos tiempos, como en Figma.
@@ -294,15 +311,44 @@ private fun NotFound(c: CoverColors, onPickFolder: () -> Unit, onSearchOnline: (
     }
 }
 
-/** Chip de contorno (fuente y tipo, 38:1574). */
+/** Desfase del usuario en pasos de medio segundo, ±10 s (DEC-10). */
 @Composable
-private fun Chip(text: String, c: CoverColors) {
+private fun Offset(offsetMs: Int, c: CoverColors, onOffset: (Int) -> Unit) {
+    val valor = "%+.1f s".format(java.util.Locale.US, offsetMs / 1000f)
+    Row(
+        Modifier
+            .padding(horizontal = RolaSpacing.xl, vertical = RolaSpacing.xxs)
+            .fillMaxWidth()
+            .background(c.container, MaterialTheme.shapes.medium)
+            .padding(horizontal = RolaSpacing.xxs)
+            .testTag("desfase"),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        IconButton({ onOffset(-LyricsViewModel.DESFASE_PASO_MS) }, enabled = offsetMs > -DESFASE_MAX_MS) {
+            Icon(painterResource(R.drawable.ic_remove), stringResource(R.string.desfase_atrasar), tint = c.content)
+        }
+        Column(
+            Modifier.weight(1f).semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Polite },
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            Text(stringResource(R.string.desfase), style = MaterialTheme.typography.labelSmall, color = c.contentVariant)
+            Text(valor, style = MaterialTheme.typography.time, color = c.content)
+        }
+        IconButton({ onOffset(LyricsViewModel.DESFASE_PASO_MS) }, enabled = offsetMs < DESFASE_MAX_MS) {
+            Icon(painterResource(R.drawable.ic_add), stringResource(R.string.desfase_adelantar), tint = c.content)
+        }
+    }
+}
+
+/** Chip de contorno (fuente y tipo, 38:1574; también en SCR-62). */
+@Composable
+internal fun OutlineChip(text: String, textColor: Color, borderColor: Color) {
     Text(
         text,
         Modifier
-            .border(1.dp, c.contentVariant.copy(alpha = 0.5f), MaterialTheme.shapes.small)
+            .border(1.dp, borderColor, MaterialTheme.shapes.small)
             .padding(horizontal = 10.dp, vertical = RolaSpacing.xxs),
         style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold),
-        color = c.contentVariant,
+        color = textColor,
     )
 }

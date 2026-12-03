@@ -15,7 +15,7 @@ const val FUENTE_LRCLIB = "lrclib"
 const val DESFASE_MAX_MS = 10_000
 
 /** Letra lista para mostrar. Sin líneas = instrumental (LRCLIB). [durationS]: la de LRCLIB, para «Cambiar letra». */
-data class SavedLyrics(val lyrics: Lyrics, val source: String, val offsetMs: Int, val durationS: Double?) {
+data class SavedLyrics(val lyrics: Lyrics, val source: String, val offsetMs: Int, val durationS: Double?, val lrclibId: Long? = null) {
     val instrumental get() = lyrics.lines.isEmpty()
 }
 
@@ -107,4 +107,5 @@ private fun LyricsEntity.toSaved() = SavedLyrics(
     source,
     offsetMs,
     durationS,
+    lrclibId,
 )

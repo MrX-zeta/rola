@@ -106,11 +106,11 @@ description: "Tareas de implementación de Letras"
 
 **Prueba independiente**: letra con Δ > 2 s → elegir otra; +0.5 dos veces → «DESFASE +1.0 s» y se conserva tras reabrir.
 
-- [ ] T036 [P] [US4] Pruebas JUnit: `alternatives` ordenadas; `choose` reemplaza y conserva `offset_ms` en 0; `setOffset` con tope ±10 000 en `test/core/lyrics/LyricsRepositoryTest.kt`
-- [ ] T037 [US4] Implementar `alternatives`, `choose` y el tope de `setOffset` en `rola/core/lyrics/LyricsRepository.kt`; en `LyricsViewModel`, `puedeCambiar = source == lrclib && needsChange` y acciones de desfase
-- [ ] T038 [US4] Implementar en `LyricsScreen` la tarjeta de desfase (−0.5 / «DESFASE +0.5 s» / +0.5, solo con tiempos, botones deshabilitados en el tope, descripciones «Atrasar/Adelantar medio segundo») y el botón «Cambiar letra» (38:1574) en `rola/feature/lyrics/LyricsScreen.kt`
-- [ ] T039 [US4] Leer SCR-62 (38:1771 / 51:5014) e implementar la hoja «Cambiar letra» (duración de la canción, radio por versión con tipo, duración y diferencia en Geist Mono, «Usar esta letra»; carga con progreso; sin red → aviso) en `rola/feature/lyrics/ChangeLyricsSheet.kt`
-- [ ] T040 [P] [US4] Pruebas Compose de SCR-62 (marca la actual, «Igual»/«+5 s»/«–», elegir y usar) y del desfase en `androidTest/feature/lyrics/LyricsSheetsTest.kt`. Commit `feat(lyrics): cambiar letra y desfase`
+- [X] T036 [P] [US4] Pruebas JUnit: `alternatives` ordenadas; `choose` reemplaza y conserva `offset_ms` en 0; `setOffset` con tope ±10 000 en `test/core/lyrics/LyricsRepositoryTest.kt`
+- [X] T037 [US4] Implementar `alternatives`, `choose` y el tope de `setOffset` en `rola/core/lyrics/LyricsRepository.kt`; en `LyricsViewModel`, `puedeCambiar = source == lrclib && needsChange` y acciones de desfase
+- [X] T038 [US4] Implementar en `LyricsScreen` la tarjeta de desfase (−0.5 / «DESFASE +0.5 s» / +0.5, solo con tiempos, botones deshabilitados en el tope, descripciones «Atrasar/Adelantar medio segundo») y el botón «Cambiar letra» (38:1574) en `rola/feature/lyrics/LyricsScreen.kt`
+- [X] T039 [US4] Leer SCR-62 (38:1771 / 51:5014) e implementar la hoja «Cambiar letra» (duración de la canción, radio por versión con tipo, duración y diferencia en Geist Mono, «Usar esta letra»; carga con progreso; sin red → aviso) en `rola/feature/lyrics/ChangeLyricsSheet.kt`
+- [X] T040 [P] [US4] Pruebas Compose de SCR-62 (marca la actual, «Igual»/«+5 s»/«–», elegir y usar) y del desfase en `androidTest/feature/lyrics/LyricsSheetsTest.kt`. Commit `feat(lyrics): cambiar letra y desfase`
 
 ---
 

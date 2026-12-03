@@ -1,5 +1,7 @@
 package com.luis.rola.navigation
 
+import com.luis.rola.feature.lyrics.ChangeLyricsSheet
+import com.luis.rola.feature.lyrics.ChangeUi
 import com.luis.rola.feature.lyrics.LyricsScreen
 import androidx.compose.runtime.rememberUpdatedState
 import kotlinx.coroutines.flow.first
@@ -698,6 +700,7 @@ private fun PlayerOverlay(
                     lyrics.searchOnline(cancionActual)
                 }
                 LyricsEvent.LrclibOff -> onActivateLrclib()
+                LyricsEvent.ChangeOffline -> aviso(res.getString(R.string.letra_sin_conexion))
             }
         }
     }
@@ -739,7 +742,13 @@ private fun PlayerOverlay(
                 onSeek = player::seekTo,
                 onPickFolder = elegirCarpeta,
                 onSearchOnline = { lyrics.searchOnline(song) },
+                onChange = { lyrics.openChange(song) },
+                onOffset = lyrics::adjustOffset,
             )
+        }
+        val cambio by lyrics.change.collectAsStateWithLifecycle()
+        if (cambio !is ChangeUi.Hidden) {
+            ChangeLyricsSheet(cambio, song.durationMs, onUse = { lyrics.choose(song, it) }, onDismiss = lyrics::closeChange)
         }
         // Nada guardado ni en la carpeta: hoja «Buscar letra» sobre Reproduciendo (FR-003).
         if (sheet.lyricsOpen && letra is LyricsUiState.Options) {
