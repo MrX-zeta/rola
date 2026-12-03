@@ -76,15 +76,15 @@ description: "Tareas de implementación de Letras"
 
 **Prueba independiente**: canción sin letra → hoja → «En el teléfono» → carpeta → letra; con LRCLIB encendido → «En internet» → letra; modo avión → aviso con «Reintentar».
 
-- [ ] T024 [P] [US2] Pruebas JUnit de `parseGet`/`parseSearch` con JSON **inventado** (objeto completo, `syncedLyrics` nulo, instrumental, campos faltantes, tipos erróneos, texto > 256 KB, `syncedLyrics` sin tiempos válidos → texto plano, lista vacía) en `test/core/lyrics/LrclibParseTest.kt` (o en `androidTest` según T003)
-- [ ] T025 [US2] Implementar `LrclibResult`, `LrclibOutcome`, `LyricsClient`, `parseGet`, `parseSearch` en `rola/core/lyrics/Lrclib.kt` (contracts §1–§2)
-- [ ] T026 [US2] Implementar `HttpLrclibClient` (`HttpURLConnection`, HTTPS, `User-Agent: Rola/${BuildConfig.VERSION_NAME}`, 10 s de conexión y lectura, cuerpo ≤ 512 KB, 404 → `NotFound`, `IOException`/429/5xx → `Offline`) en `rola/core/lyrics/Lrclib.kt` (research §2)
-- [ ] T027 [P] [US2] Pruebas JUnit de `LyricsRepository.online` con cliente falso en `test/core/lyrics/LyricsRepositoryTest.kt`: título limpio enviado; sin artista va directo a búsqueda; `get` encontrado → guarda `source = lrclib`, `lrclib_id`, `duration_s`; `get` no encontrado → `search` y guarda el mejor por `sortByMatch`; nada → `SinResultado`; `Offline` → `SinConexion`; con `lrclib_enabled = false` no llama al cliente
-- [ ] T028 [US2] Implementar `online(song)` en `rola/core/lyrics/LyricsRepository.kt` y en `LyricsViewModel` los estados `Buscando` y el evento `SinConexion` (una búsqueda a la vez; el resultado se guarda para la canción que lo pidió)
-- [ ] T029 [US2] Leer SCR-61 (38:1690 / 51:4894) e implementar la hoja «Buscar letra» con «En el teléfono» (texto con rutas sugeridas) y «En internet» (etiqueta «Apagado» si aplica) en `rola/feature/lyrics/LyricsOptionsSheet.kt`
-- [ ] T030 [US2] Leer SCR-63 (38:1634 / 51:4840) e implementar «Sin letra» con relieve (`Relief.kt`, único lugar con relieve, DEC-27), «Elegir carpeta» y «Buscar en internet» en `rola/feature/lyrics/LyricsScreen.kt`; indicador de progreso al buscar; mensaje de instrumental
-- [ ] T031 [US2] Conectar en `rola/navigation/RolaNavHost.kt`: hoja SCR-61 sobre Reproduciendo cuando el estado es `Opciones`; selector de carpeta (T015) que al elegir busca enseguida (FR-033); aviso `SinConexion` con «Reintentar»
-- [ ] T032 [P] [US2] Pruebas Compose de SCR-61 (dos opciones, «Apagado») y SCR-63 (dos botones) en `androidTest/feature/lyrics/LyricsSheetsTest.kt`. Commit `feat(lyrics): buscar letra en el teléfono o en LRCLIB`
+- [X] T024 [P] [US2] Pruebas JUnit de `parseGet`/`parseSearch` con JSON **inventado** (objeto completo, `syncedLyrics` nulo, instrumental, campos faltantes, tipos erróneos, texto > 256 KB, `syncedLyrics` sin tiempos válidos → texto plano, lista vacía) en `test/core/lyrics/LrclibParseTest.kt` (o en `androidTest` según T003)
+- [X] T025 [US2] Implementar `LrclibResult`, `LrclibOutcome`, `LyricsClient`, `parseGet`, `parseSearch` en `rola/core/lyrics/Lrclib.kt` (contracts §1–§2)
+- [X] T026 [US2] Implementar `HttpLrclibClient` (`HttpURLConnection`, HTTPS, `User-Agent: Rola/${BuildConfig.VERSION_NAME}`, 10 s de conexión y lectura, cuerpo ≤ 512 KB, 404 → `NotFound`, `IOException`/429/5xx → `Offline`) en `rola/core/lyrics/Lrclib.kt` (research §2)
+- [X] T027 [P] [US2] Pruebas JUnit de `LyricsRepository.online` con cliente falso en `test/core/lyrics/LyricsRepositoryTest.kt`: título limpio enviado; sin artista va directo a búsqueda; `get` encontrado → guarda `source = lrclib`, `lrclib_id`, `duration_s`; `get` no encontrado → `search` y guarda el mejor por `sortByMatch`; nada → `SinResultado`; `Offline` → `SinConexion`; con `lrclib_enabled = false` no llama al cliente
+- [X] T028 [US2] Implementar `online(song)` en `rola/core/lyrics/LyricsRepository.kt` y en `LyricsViewModel` los estados `Buscando` y el evento `SinConexion` (una búsqueda a la vez; el resultado se guarda para la canción que lo pidió)
+- [X] T029 [US2] Leer SCR-61 (38:1690 / 51:4894) e implementar la hoja «Buscar letra» con «En el teléfono» (texto con rutas sugeridas) y «En internet» (etiqueta «Apagado» si aplica) en `rola/feature/lyrics/LyricsOptionsSheet.kt`
+- [X] T030 [US2] Leer SCR-63 (38:1634 / 51:4840) e implementar «Sin letra» con relieve (`Relief.kt`, único lugar con relieve, DEC-27), «Elegir carpeta» y «Buscar en internet» en `rola/feature/lyrics/LyricsScreen.kt`; indicador de progreso al buscar; mensaje de instrumental
+- [X] T031 [US2] Conectar en `rola/navigation/RolaNavHost.kt`: hoja SCR-61 sobre Reproduciendo cuando el estado es `Opciones`; selector de carpeta (T015) que al elegir busca enseguida (FR-033); aviso `SinConexion` con «Reintentar»
+- [X] T032 [P] [US2] Pruebas Compose de SCR-61 (dos opciones, «Apagado») y SCR-63 (dos botones) en `androidTest/feature/lyrics/LyricsSheetsTest.kt`. Commit `feat(lyrics): buscar letra en el teléfono o en LRCLIB`
 
 ---
 

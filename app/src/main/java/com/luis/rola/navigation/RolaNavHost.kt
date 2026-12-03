@@ -1,7 +1,11 @@
 package com.luis.rola.navigation
 
 import com.luis.rola.feature.lyrics.LyricsScreen
+import androidx.compose.runtime.rememberUpdatedState
+import com.luis.rola.feature.lyrics.LyricsEvent
+import com.luis.rola.feature.lyrics.LyricsOptionsSheet
 import com.luis.rola.feature.lyrics.LyricsUiState
+import com.luis.rola.feature.lyrics.rememberLyricsFolderPicker
 import com.luis.rola.feature.lyrics.LyricsViewModel
 import androidx.activity.compose.BackHandler
 import android.app.Activity
@@ -160,7 +164,7 @@ fun RolaNavHost(container: AppContainer) {
     val resolver = LocalContext.current.contentResolver
 
     val vm: LibraryViewModel = viewModel(factory = LibraryViewModel.factory(container.songs, container.library, container.preferences))
-    val letras: LyricsViewModel = viewModel(factory = LyricsViewModel.factory(container.lyrics))
+    val letras: LyricsViewModel = viewModel(factory = LyricsViewModel.factory(container.lyrics, container.preferences))
     val songs by vm.songs.collectAsStateWithLifecycle()
     val ordenadas by vm.sortedSongs.collectAsStateWithLifecycle()
     val orden by vm.sort.collectAsStateWithLifecycle()
@@ -628,12 +632,34 @@ private fun PlayerOverlay(
     val letra = estadoLetra.takeIf { it.mediaId == song.id } ?: LyricsUiState.Loading(song.id)
     // Se resuelve al abrir y con cada canción mientras está abierta (FR-006).
     LaunchedEffect(song.id, sheet.lyricsOpen) { if (sheet.lyricsOpen) lyrics.load(song) }
-    // Nada guardado: Letras no se queda abierta sin nada que mostrar (la hoja SCR-61 sale de aquí).
-    LaunchedEffect(letra, sheet.lyricsOpen) { if (letra is LyricsUiState.Options) sheet.lyricsOpen = false }
     fun aviso(texto: String, accion: String? = null, alAccion: () -> Unit = {}) {
         avisos.launch {
             snackbar.currentSnackbarData?.dismiss() // el aviso nuevo reemplaza al anterior
             if (snackbar.showSnackbar(texto, accion, duration = SnackbarDuration.Short) == SnackbarResult.ActionPerformed) alAccion()
+        }
+    }
+    val lrclib by lyrics.lrclibEnabled.collectAsStateWithLifecycle()
+    val elegirCarpeta = rememberLyricsFolderPicker { uri -> lyrics.useFolder(uri, song) }
+    // La pantalla no se asoma mientras se resuelve: si no hay nada, sale directo la hoja SCR-61.
+    var letraEnPantalla by remember { mutableStateOf(false) }
+    val verLetra = sheet.lyricsOpen && when (letra) {
+        is LyricsUiState.Options -> false
+        is LyricsUiState.Loading -> letraEnPantalla
+        else -> true
+    }
+    SideEffect { letraEnPantalla = verLetra }
+    // Atrás siempre cierra Letras, aunque todavía se esté resolviendo y no se vea nada (la capa ya no responde sola).
+    BackHandler(sheet.lyricsOpen) { sheet.lyricsOpen = false }
+    val cancionActual by rememberUpdatedState(song)
+    LaunchedEffect(lyrics) {
+        lyrics.events.collect { e ->
+            when (e) {
+                LyricsEvent.Saved -> aviso(res.getString(R.string.letra_guardada))
+                LyricsEvent.Offline -> aviso(res.getString(R.string.letra_sin_conexion), res.getString(R.string.reintentar)) {
+                    lyrics.searchOnline(cancionActual)
+                }
+                LyricsEvent.LrclibOff -> Unit // Ajustes resaltado: US3
+            }
         }
     }
     PlayerSheet(
@@ -659,13 +685,11 @@ private fun PlayerOverlay(
             onAddToPlaylist = onAddToPlaylist,
             onOpenLyrics = { sheet.lyricsOpen = true },
         )
-        // Sin nada guardado se ofrece la hoja de opciones (SCR-61) en vez de la pantalla.
         AnimatedVisibility(
-            sheet.lyricsOpen && letra !is LyricsUiState.Options,
+            verLetra,
             enter = entradaCapa(reduce),
             exit = salidaCapa(reduce),
         ) {
-            BackHandler { sheet.lyricsOpen = false }
             LyricsScreen(
                 state,
                 colores,
@@ -674,6 +698,17 @@ private fun PlayerOverlay(
                 onClose = { sheet.lyricsOpen = false },
                 onToggle = player::togglePlayPause,
                 onSeek = player::seekTo,
+                onPickFolder = elegirCarpeta,
+                onSearchOnline = { lyrics.searchOnline(song) },
+            )
+        }
+        // Nada guardado ni en la carpeta: hoja «Buscar letra» sobre Reproduciendo (FR-003).
+        if (sheet.lyricsOpen && letra is LyricsUiState.Options) {
+            LyricsOptionsSheet(
+                lrclib,
+                onPhone = elegirCarpeta,
+                onInternet = { lyrics.searchOnline(song) },
+                onDismiss = { sheet.lyricsOpen = false },
             )
         }
         AnimatedVisibility(

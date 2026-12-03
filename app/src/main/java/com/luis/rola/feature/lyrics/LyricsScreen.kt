@@ -9,6 +9,13 @@ import androidx.compose.foundation.gestures.animateScrollBy
 import androidx.compose.foundation.gestures.scrollBy
 import androidx.compose.foundation.interaction.DragInteraction
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -44,6 +51,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -54,6 +62,10 @@ import com.luis.rola.R
 import com.luis.rola.core.designsystem.LocalReduceMotion
 import com.luis.rola.core.designsystem.RolaMotion
 import com.luis.rola.core.designsystem.RolaSpacing
+import com.luis.rola.core.designsystem.RolaTheme
+import com.luis.rola.core.designsystem.acento
+import com.luis.rola.core.designsystem.elevado
+import com.luis.rola.core.designsystem.pill
 import com.luis.rola.core.designsystem.lyricLine
 import com.luis.rola.core.designsystem.lyricLineActive
 import com.luis.rola.core.lyrics.FUENTE_LRCLIB
@@ -84,6 +96,8 @@ fun LyricsScreen(
     onToggle: () -> Unit,
     onSeek: (Long) -> Unit,
     modifier: Modifier = Modifier,
+    onPickFolder: () -> Unit = {},
+    onSearchOnline: () -> Unit = {},
 ) {
     val song = state.current ?: return
     val c = colors
@@ -117,6 +131,18 @@ fun LyricsScreen(
                 Spacer(Modifier.size(48.dp)) // lugar del ⋮ (FR-016)
             }
             Box(Modifier.weight(1f).fillMaxWidth()) {
+                if (ui is LyricsUiState.Searching) {
+                    Column(Modifier.align(Alignment.Center), horizontalAlignment = Alignment.CenterHorizontally) {
+                        CircularProgressIndicator(color = c.accent)
+                        Text(
+                            stringResource(R.string.buscando_letra),
+                            Modifier.padding(top = RolaSpacing.md),
+                            style = MaterialTheme.typography.bodyLarge,
+                            color = c.contentVariant,
+                        )
+                    }
+                }
+                if (ui is LyricsUiState.NotFound) NotFound(c, onPickFolder, onSearchOnline)
                 if (ui is LyricsUiState.Showing) {
                     if (ui.lyrics.instrumental) {
                         Text(
@@ -223,6 +249,49 @@ private fun Line(line: LrcLine, i: Int, activa: Int, synced: Boolean, c: CoverCo
         style = if (esActiva) MaterialTheme.typography.lyricLineActive else MaterialTheme.typography.lyricLine,
         color = color,
     )
+}
+
+/** «Sin letra» (SCR-63, 38:1634): el único lugar de Letras con relieve (DEC-27, FR-071). */
+@Composable
+private fun NotFound(c: CoverColors, onPickFolder: () -> Unit, onSearchOnline: () -> Unit) {
+    val fondo = MaterialTheme.colorScheme.surfaceContainer
+    val pastilla = MaterialTheme.shapes.pill
+    val boton = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold)
+    Column(
+        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = RolaSpacing.xxl).testTag("sin_letra"),
+        verticalArrangement = Arrangement.spacedBy(RolaSpacing.md, Alignment.CenterVertically),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        Box(Modifier.size(112.dp).elevado(CircleShape).background(fondo, CircleShape), Alignment.Center) {
+            Icon(painterResource(R.drawable.ic_lyrics), null, Modifier.size(48.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+        Text(
+            stringResource(R.string.sin_letra_titulo),
+            style = MaterialTheme.typography.headlineSmall,
+            color = c.content,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.semantics { heading() },
+        )
+        Text(stringResource(R.string.sin_letra_texto), style = MaterialTheme.typography.bodyLarge, color = c.contentVariant, textAlign = TextAlign.Center)
+        Button(
+            onPickFolder,
+            Modifier.padding(top = RolaSpacing.xs).heightIn(min = 52.dp).acento(pastilla),
+            shape = pastilla,
+            colors = ButtonDefaults.buttonColors(RolaTheme.colors.accent, RolaTheme.colors.onAccent),
+        ) {
+            Icon(painterResource(R.drawable.ic_folder), null, Modifier.size(20.dp))
+            Text(stringResource(R.string.elegir_carpeta), style = boton, modifier = Modifier.padding(start = RolaSpacing.xs))
+        }
+        Button(
+            onSearchOnline,
+            Modifier.heightIn(min = 52.dp).elevado(pastilla),
+            shape = pastilla,
+            colors = ButtonDefaults.buttonColors(fondo, MaterialTheme.colorScheme.onSurface),
+        ) {
+            Icon(painterResource(R.drawable.ic_globe), null, Modifier.size(20.dp))
+            Text(stringResource(R.string.buscar_en_internet), style = boton, modifier = Modifier.padding(start = RolaSpacing.xs))
+        }
+    }
 }
 
 /** Chip de contorno (fuente y tipo, 38:1574). */

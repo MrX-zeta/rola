@@ -73,6 +73,23 @@
     <string name="fuente_lrclib">LRCLIB</string>
     <string name="letra_solo_texto">Solo texto</string>
     <string name="letra_instrumental">Instrumental: esta canción no tiene letra.</string>
+    <string name="reintentar">Reintentar</string>
+    <!-- Buscar letra (SCR-61) y Sin letra (SCR-63) -->
+    <string name="buscar_letra">Buscar letra</string>
+    <string name="letra_aun_no">Esta canción todavía no tiene letra.</string>
+    <string name="en_el_telefono">En el teléfono</string>
+    <string name="en_el_telefono_texto">Busca un archivo .lrc en SnapTube Audio, Music o Download.</string>
+    <string name="en_internet">En internet</string>
+    <string name="apagado">Apagado</string>
+    <string name="en_internet_texto">Con LRCLIB, letras de la comunidad.</string>
+    <string name="en_internet_texto_apagado">Con LRCLIB. Está apagado: te llevamos a Ajustes para activarlo.</string>
+    <string name="sin_letra_titulo">No encontramos la letra</string>
+    <string name="sin_letra_texto">No hay un archivo .lrc con el nombre de esta canción. Puedes elegir otra carpeta o buscarla en internet.</string>
+    <string name="elegir_carpeta">Elegir carpeta</string>
+    <string name="buscar_en_internet">Buscar en internet</string>
+    <string name="buscando_letra">Buscando la letra…</string>
+    <string name="letra_guardada">Letra guardada</string>
+    <string name="letra_sin_conexion">Sin conexión. No pudimos buscar la letra.</string>
     <string name="reproduciendo_desde">REPRODUCIENDO DESDE</string>
     <string name="anterior">Anterior</string>
     <string name="aleatorio_encendido">Aleatorio encendido</string>
