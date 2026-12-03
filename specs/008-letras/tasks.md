@@ -94,9 +94,9 @@ description: "Tareas de implementación de Letras"
 
 **Prueba independiente**: apagado → «En internet» → fila resaltada → encender → atrás → letra.
 
-- [ ] T033 [US3] Leer SCR-75 (40:1829 / 51:5284) e implementar en `rola/feature/settings/SettingsScreen.kt` la sección LETRAS con «Buscar letras en internet» (interruptor, texto «Usa LRCLIB. Es la única conexión de Rola.») y el parámetro `highlightLrclib`: borde de acento que pulsa y queda fijo (fijo desde el inicio con reducir movimiento), desplazado a la vista. Cargar `animate`
-- [ ] T034 [US3] En `rola/navigation/RolaNavHost.kt`: ruta `ajustes?resaltar={resaltar}`; con LRCLIB apagado, cerrar Reproduciendo, anotar la búsqueda pendiente en `LyricsViewModel` y navegar; al volver, si `lrclib_enabled` y la canción sigue siendo la pendiente, reabrir Reproduciendo con Letras y buscar una vez; borrar la marca siempre (FR-047, FR-048, research §7)
-- [ ] T035 [P] [US3] Pruebas Compose: interruptor apagado por defecto y cambia el ajuste; SCR-75 muestra el borde en `androidTest/feature/settings/SettingsScreenTest.kt`. Commit `feat(settings): búsqueda de letras en internet`
+- [X] T033 [US3] Leer SCR-75 (40:1829 / 51:5284) e implementar en `rola/feature/settings/SettingsScreen.kt` la sección LETRAS con «Buscar letras en internet» (interruptor, texto «Usa LRCLIB. Es la única conexión de Rola.») y el parámetro `highlightLrclib`: borde de acento que pulsa y queda fijo (fijo desde el inicio con reducir movimiento), desplazado a la vista. Cargar `animate`
+- [X] T034 [US3] En `rola/navigation/RolaNavHost.kt`: ruta `ajustes?resaltar={resaltar}`; con LRCLIB apagado, cerrar Reproduciendo, anotar la búsqueda pendiente en `LyricsViewModel` y navegar; al volver, si `lrclib_enabled` y la canción sigue siendo la pendiente, reabrir Reproduciendo con Letras y buscar una vez; borrar la marca siempre (FR-047, FR-048, research §7)
+- [X] T035 [P] [US3] Pruebas Compose: interruptor apagado por defecto y cambia el ajuste; SCR-75 muestra el borde en `androidTest/feature/settings/SettingsScreenTest.kt`. Commit `feat(settings): búsqueda de letras en internet`
 
 ---
 

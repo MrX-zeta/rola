@@ -1,7 +1,21 @@
 package com.luis.rola.feature.settings
 
 import android.os.SystemClock
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.material3.Switch
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.graphics.drawscope.Stroke
+import com.luis.rola.core.designsystem.LocalReduceMotion
+import com.luis.rola.core.designsystem.RolaMotion
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -64,8 +78,8 @@ import com.luis.rola.feature.player.SleepTimerSheet
 import kotlinx.coroutines.delay
 
 /**
- * Ajustes (SCR-70, Figma 40:1674 / claro 51:5129). Plano (DEC-27). Solo lo que ya existe (DEC-30):
- * sin LETRAS, «Carpeta de letras» ni «Agregar widget» hasta las tareas 09 y 10.
+ * Ajustes (SCR-70, Figma 40:1674 / claro 51:5129 y 40:1829 con LRCLIB resaltado). Plano (DEC-27). Solo lo que ya existe
+ * (DEC-30): sin «Agregar widget» hasta la tarea 10.
  */
 @Composable
 fun SettingsScreen(
@@ -80,6 +94,10 @@ fun SettingsScreen(
     onTimer: (SleepTimerOption) -> Unit,
     onOpenDoc: (LegalDoc) -> Unit,
     contentPadding: PaddingValues = PaddingValues(),
+    lrclibEnabled: Boolean = false,
+    onLrclib: (Boolean) -> Unit = {},
+    /** Viene de «Buscar en internet» con LRCLIB apagado (FR-047): el interruptor pulsa y queda marcado. */
+    highlightLrclib: Boolean = false,
 ) {
     var hojaTema by rememberSaveable { mutableStateOf(false) }
     var hojaTemporizador by rememberSaveable { mutableStateOf(false) }
@@ -97,6 +115,10 @@ fun SettingsScreen(
         Seccion(R.string.seccion_biblioteca)
         Tarjeta {
             Fila(R.drawable.ic_refresh, R.string.escanear_medios, lastScanText(lastScanAt), ocupado = scanning, onClick = onScan)
+        }
+        Seccion(R.string.seccion_letras)
+        Tarjeta {
+            FilaLrclib(lrclibEnabled, onLrclib, highlightLrclib)
         }
         Seccion(R.string.seccion_apariencia)
         Tarjeta {
@@ -119,6 +141,65 @@ fun SettingsScreen(
     }
     if (hojaTemporizador) {
         SleepTimerSheet(timer, timerEndsAtMs, onStart = { hojaTemporizador = false; onTimer(it) }, onDismiss = { hojaTemporizador = false })
+    }
+}
+
+/**
+ * «Buscar letras en internet» con su interruptor (SCR-70/75, 40:1829). Resaltada: borde de acento que pulsa tres veces
+ * y queda fijo; con «reducir movimiento» nace fijo (FR-047). Se desplaza a la vista.
+ */
+@OptIn(ExperimentalFoundationApi::class)
+@Composable
+private fun FilaLrclib(activo: Boolean, onChange: (Boolean) -> Unit, resaltada: Boolean) {
+    val c = MaterialTheme.colorScheme
+    val reduce = LocalReduceMotion.current
+    val alfaBorde = remember { Animatable(1f) }
+    val traer = remember { BringIntoViewRequester() }
+    LaunchedEffect(resaltada, reduce) {
+        if (!resaltada) return@LaunchedEffect
+        traer.bringIntoView()
+        if (reduce) return@LaunchedEffect
+        repeat(3) {
+            alfaBorde.animateTo(0.3f, tween(300, easing = RolaMotion.EaseOut))
+            alfaBorde.animateTo(1f, tween(300, easing = RolaMotion.EaseOut))
+        }
+    }
+    val forma = MaterialTheme.shapes.medium // 20 dp: el borde queda dentro de la tarjeta de 24 dp
+    Row(
+        Modifier
+            .bringIntoViewRequester(traer)
+            .fillMaxWidth()
+            .then(
+                if (resaltada) {
+                    Modifier
+                        .clip(forma)
+                        .background(c.primaryContainer)
+                        .drawWithContent {
+                            drawContent()
+                            drawRoundRect(c.primary.copy(alpha = alfaBorde.value), cornerRadius = CornerRadius(20.dp.toPx()), style = Stroke(2.dp.toPx()))
+                        }
+                } else {
+                    Modifier
+                },
+            )
+            .toggleable(activo, role = Role.Switch, onValueChange = onChange)
+            .testTag("lrclib")
+            .padding(horizontal = RolaSpacing.md, vertical = 14.dp),
+        horizontalArrangement = Arrangement.spacedBy(RolaSpacing.md),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Box(Modifier.size(40.dp).background(c.surface, CircleShape), Alignment.Center) {
+            Icon(painterResource(R.drawable.ic_globe), null, Modifier.size(22.dp), tint = c.onSurface)
+        }
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text(
+                stringResource(R.string.buscar_letras_internet),
+                style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
+                color = c.onSurface,
+            )
+            Text(stringResource(R.string.buscar_letras_internet_texto), style = MaterialTheme.typography.bodyMedium, color = c.onSurfaceVariant)
+        }
+        Switch(activo, null)
     }
 }
 

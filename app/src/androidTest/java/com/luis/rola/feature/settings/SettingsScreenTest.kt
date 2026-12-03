@@ -4,6 +4,10 @@ import android.os.SystemClock
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsOff
+import androidx.compose.ui.test.assertIsOn
+import androidx.compose.ui.test.onNodeWithTag
+import kotlinx.coroutines.flow.first
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -32,8 +36,10 @@ class SettingsScreenTest {
         scanning: Boolean = false,
         timer: SleepTimerOption = SleepTimerOption.OFF,
         endsAt: Long? = null,
+        resaltar: Boolean = false,
     ) = compose.setContent {
         val tema by prefs.theme.collectAsState()
+        val lrclib by prefs.lrclibEnabled.collectAsState(false)
         RolaTheme {
             SettingsScreen(
                 theme = tema,
@@ -46,16 +52,20 @@ class SettingsScreenTest {
                 onScan = { toques += "escanear" },
                 onTimer = { toques += "temporizador $it" },
                 onOpenDoc = { toques += it.name },
+                lrclibEnabled = lrclib,
+                onLrclib = { runBlocking { prefs.setLrclibEnabled(it) } },
+                highlightLrclib = resaltar,
             )
         }
     }
 
+    // «Carpeta de letras» y «Letras descargadas» llegan con la historia 5.
     @Test
     fun soloLasFilasQueYaExisten() {
         montar()
-        listOf("Temporizador de apagado", "Escanear medios", "Tema", "Términos y condiciones", "Aviso de privacidad", "Licencias", "Versión")
+        listOf("Temporizador de apagado", "Escanear medios", "Buscar letras en internet", "Tema", "Términos y condiciones", "Aviso de privacidad", "Licencias", "Versión")
             .forEach { compose.onNodeWithText(it).assertExists() }
-        listOf("Otros avisos", "Carpeta de letras", "Buscar letras en internet", "Letras descargadas", "Agregar widget", "LETRAS")
+        listOf("Otros avisos", "Carpeta de letras", "Letras descargadas", "Agregar widget")
             .forEach { compose.onNodeWithText(it).assertDoesNotExist() }
         compose.onNodeWithText("Rola ${BuildConfig.VERSION_NAME}").assertExists()
     }
@@ -128,5 +138,22 @@ class SettingsScreenTest {
         compose.onNodeWithText("Aviso de privacidad").performScrollTo().performClick()
         compose.onNodeWithText("Licencias").performScrollTo().performClick()
         assertEquals(listOf("TERMS", "PRIVACY", "LICENSES"), toques)
+    }
+
+    @Test
+    fun buscarLetrasEnInternetNaceApagadoYElInterruptorLoCambia() {
+        montar()
+        compose.onNodeWithText("LETRAS").assertIsDisplayed()
+        compose.onNodeWithText("Usa LRCLIB. Es la única conexión de Rola.").assertIsDisplayed()
+        compose.onNodeWithTag("lrclib").assertIsOff()
+        compose.onNodeWithTag("lrclib").performClick()
+        compose.onNodeWithTag("lrclib").assertIsOn()
+        assertTrue(runBlocking { prefs.lrclibEnabled.first() })
+    }
+
+    @Test
+    fun resaltadaSeDesplazaALaVistaYSigueSiendoUnInterruptor() {
+        montar(resaltar = true)
+        compose.onNodeWithTag("lrclib").assertIsDisplayed().assertIsOff()
     }
 }

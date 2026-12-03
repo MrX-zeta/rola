@@ -2,6 +2,7 @@ package com.luis.rola.navigation
 
 import com.luis.rola.feature.lyrics.LyricsScreen
 import androidx.compose.runtime.rememberUpdatedState
+import kotlinx.coroutines.flow.first
 import com.luis.rola.feature.lyrics.LyricsEvent
 import com.luis.rola.feature.lyrics.LyricsOptionsSheet
 import com.luis.rola.feature.lyrics.LyricsUiState
@@ -142,6 +143,7 @@ fun RolaNavHost(container: AppContainer) {
 
     val queue by player.queue.collectAsStateWithLifecycle()
     val sheet = rememberPlayerSheetState()
+    val reduceMotion = LocalReduceMotion.current
     // Sin canción no hay Reproduciendo: se cierra sin animar (p. ej. la canción dejó de existir).
     LaunchedEffect(playerState.current == null) {
         if (playerState.current == null) {
@@ -151,6 +153,27 @@ fun RolaNavHost(container: AppContainer) {
         }
     }
 
+    // «Buscar en internet» con LRCLIB apagado (FR-047, FR-048): se va a Ajustes y, si vuelve con el interruptor
+    // encendido y la misma canción, Letras se reabre y busca una sola vez. La marca se borra siempre al volver.
+    var pendienteId by rememberSaveable { mutableStateOf<Long?>(null) }
+    var llegoAAjustes by rememberSaveable { mutableStateOf(false) }
+    val enAjustes = ruta.startsWith(RUTA_AJUSTES)
+    val letras: LyricsViewModel = viewModel(factory = LyricsViewModel.factory(container.lyrics, container.preferences))
+    LaunchedEffect(enAjustes) {
+        val id = pendienteId ?: return@LaunchedEffect
+        if (enAjustes) {
+            llegoAAjustes = true
+        } else if (llegoAAjustes) {
+            pendienteId = null
+            llegoAAjustes = false
+            val cancion = player.state.value.current
+            if (cancion != null && cancion.id == id && container.preferences.lrclibEnabled.first()) {
+                sheet.lyricsOpen = true
+                sheet.requestOpen()
+                letras.searchOnline(cancion)
+            }
+        }
+    }
     val snackbar = remember { SnackbarHostState() }
     // Los avisos viven aquí y no en la capa: cerrar Reproduciendo no debe llevarse el «Deshacer».
     val avisos = rememberCoroutineScope()
@@ -164,7 +187,6 @@ fun RolaNavHost(container: AppContainer) {
     val resolver = LocalContext.current.contentResolver
 
     val vm: LibraryViewModel = viewModel(factory = LibraryViewModel.factory(container.songs, container.library, container.preferences))
-    val letras: LyricsViewModel = viewModel(factory = LyricsViewModel.factory(container.lyrics, container.preferences))
     val songs by vm.songs.collectAsStateWithLifecycle()
     val ordenadas by vm.sortedSongs.collectAsStateWithLifecycle()
     val orden by vm.sort.collectAsStateWithLifecycle()
@@ -487,8 +509,12 @@ fun RolaNavHost(container: AppContainer) {
                     onGroupAction = { onGroupAction(origen, artista.songs, it) },
                 )
             }
-            composable(RUTA_AJUSTES) {
+            composable(
+                "$RUTA_AJUSTES?resaltar={resaltar}",
+                listOf(navArgument("resaltar") { type = NavType.StringType; nullable = true; defaultValue = null }),
+            ) { entrada ->
                 val tema by container.preferences.theme.collectAsStateWithLifecycle(ThemeMode.DARK)
+                val lrclib by container.preferences.lrclibEnabled.collectAsStateWithLifecycle(false)
                 val ultimo by container.preferences.lastScanAt.collectAsStateWithLifecycle(null)
                 SettingsScreen(
                     theme = tema,
@@ -505,6 +531,9 @@ fun RolaNavHost(container: AppContainer) {
                     },
                     onOpenDoc = { nav.navigate("$RUTA_AJUSTES/${it.name}") },
                     contentPadding = PaddingValues(bottom = abajo),
+                    lrclibEnabled = lrclib,
+                    onLrclib = { avisos.launch { container.preferences.setLrclibEnabled(it) } },
+                    highlightLrclib = entrada.arguments?.getString("resaltar") == "lrclib",
                 )
             }
             composable("$RUTA_AJUSTES/{doc}") { entrada ->
@@ -529,7 +558,16 @@ fun RolaNavHost(container: AppContainer) {
         val song = playerState.current
         if (sheet.visible && song != null) {
             val favorita = song.id in favoriteIds
-            PlayerOverlay(sheet, playerState, song, queue, player, letras, snackbar, avisos, favorita, onAddToPlaylist = { elegirLista(song) }) {
+            PlayerOverlay(
+                sheet, playerState, song, queue, player, letras, snackbar, avisos, favorita,
+                onAddToPlaylist = { elegirLista(song) },
+                onActivateLrclib = {
+                    pendienteId = song.id
+                    llegoAAjustes = false
+                    avisos.launch { sheet.close(reduceMotion) }
+                    nav.navigate("$RUTA_AJUSTES?resaltar=lrclib")
+                },
+            ) {
                 vm.setFavorite(song.id, !favorita)
             }
         }
@@ -619,6 +657,7 @@ private fun PlayerOverlay(
     avisos: CoroutineScope,
     favorite: Boolean,
     onAddToPlaylist: () -> Unit,
+    onActivateLrclib: () -> Unit,
     onToggleFavorite: () -> Unit,
 ) {
     val reduce = LocalReduceMotion.current
@@ -658,7 +697,7 @@ private fun PlayerOverlay(
                 LyricsEvent.Offline -> aviso(res.getString(R.string.letra_sin_conexion), res.getString(R.string.reintentar)) {
                     lyrics.searchOnline(cancionActual)
                 }
-                LyricsEvent.LrclibOff -> Unit // Ajustes resaltado: US3
+                LyricsEvent.LrclibOff -> onActivateLrclib()
             }
         }
     }
