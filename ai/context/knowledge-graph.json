@@ -1,9 +1,9 @@
 {
   "meta": {
     "nombre": "Grafo de conocimiento — Rola",
-    "version": "1.13.0",
+    "version": "1.14.0",
     "actualizado": "2026-11-26",
-    "fase": "Ajustes y legal hechos (tarea 08). Siguiente: tarea 09, Letras.",
+    "fase": "Letras hechas (tarea 09). Siguiente: tarea 10, Widget.",
     "historial": [
       {
         "version": "1.0.0",
@@ -109,6 +109,11 @@
         "version": "1.13.0",
         "fecha": "2026-11-26",
         "cambio": "Revisión tarea 08: DEC-13 sin «Otros avisos», TBL-LYRICS decidida, notas de DEC-10/12/30, Figma con Licencias ampliadas, SCR-12 nuevo texto, portada plana en Reproduciendo claro y mosaico Favoritas en Inicio."
+      },
+      {
+        "version": "1.14.0",
+        "fecha": "2026-12-03",
+        "cambio": "Revisión tarea 09: notas de implementación de letras (DEC-10, DEC-11, TEC-LRCLIB, SCR-71, SCR-60, DEC-23, DEC-24); Figma sin ⋮ ni ícono central de letras en Reproduciendo/Letras."
       }
     ],
     "proposito": "Fuente de verdad del contexto, decisiones y restricciones de Rola, para personas y agentes de IA.",
@@ -196,8 +201,8 @@
       "06": "Biblioteca completa: SCR-21, 22, 24, 25, 26, abecedario",
       "07": "Inicio y Buscar, historial y persistencia de la reproducción (hecha, revisada 2026-11-26)",
       "08": "Ajustes y legal (hecha, revisada 2026-11-26)",
-      "09": "Letras: SCR-60–63, 71, 75, LRCLIB, carpeta de letras, sección LETRAS en Ajustes; arreglos: símbolo en claro y pruebas en Windows",
-      "10": "Widget: SCR-80; agrega a Ajustes «Agregar widget»",
+      "09": "Letras (hecha, revisada 2026-12-03)",
+      "10": "Widget: SCR-80 y fila «Agregar widget» en Ajustes; arreglos: aviso detrás de la hoja SCR-61, pruebas del ViewModel de letras y de forgetSong",
       "11": "Correcciones finales y Maestro"
     }
   },
@@ -391,7 +396,7 @@
       "id": "TEC-LRCLIB",
       "tipo": "tecnologia",
       "nombre": "API de LRCLIB",
-      "descripcion": "GET /api/get (título, artista, álbum, duración; tolerancia ±2 s) y GET /api/search. Requiere User-Agent propio.",
+      "descripcion": "GET /api/get (título, artista, álbum, duración; tolerancia ±2 s) y GET /api/search. Requiere User-Agent propio. Implementado con HttpURLConnection + org.json (sin dependencias). User-Agent: Rola/<versión>, sin datos personales. Solo con lrclib_enabled encendido; envía título, artista, álbum y duración.",
       "estado": "decidido"
     },
     {
@@ -525,14 +530,14 @@
       "id": "DEC-10",
       "tipo": "decision",
       "nombre": "Fuentes de letras",
-      "descripcion": "Orden: (1) letra guardada en la app, (2) archivo .lrc con el mismo nombre en la carpeta que el usuario eligió (acceso por selector del sistema, se recuerda el permiso; se sugieren rutas comunes como «SnapTube Audio», «Music» y «Download»), (3) LRCLIB si está activado. Se muestra tocando la carátula de la canción actual. Las letras sin tiempos se muestran como texto plano. Lo hallado en la carpeta o en LRCLIB se guarda en la app. Al abrir: guardada y carpeta sin red; si no hay, SCR-61; si se intentó y no hubo, SCR-63. Desfase ±10 s por canción.",
+      "descripcion": "Orden: (1) letra guardada en la app, (2) archivo .lrc con el mismo nombre en la carpeta que el usuario eligió (acceso por selector del sistema, se recuerda el permiso; se sugieren rutas comunes como «SnapTube Audio», «Music» y «Download»), (3) LRCLIB si está activado. Se muestra tocando la carátula de la canción actual. Las letras sin tiempos se muestran como texto plano. Lo hallado en la carpeta o en LRCLIB se guarda en la app. Al abrir: guardada y carpeta sin red; si no hay, SCR-61; si se intentó y no hubo, SCR-63. Desfase ±10 s por canción. IMPLEMENTADO (tarea 09). SCR-61 se abre directo como hoja. El chip de origen dice «Teléfono» o «LRCLIB». Pantalla Letras sin ⋮ ni ícono central en Reproduciendo (decidido 2026-12-02).",
       "estado": "decidido"
     },
     {
       "id": "DEC-11",
       "tipo": "decision",
       "nombre": "Coincidencia y desfase con LRCLIB",
-      "descripcion": "Antes de buscar se limpia el título (quita «(Official Video)», «[Lyrics]», «Artista - » al inicio, etc.). Se intenta /api/get con duración; si falla, /api/search. Si la duración de la letra difiere más de 2 s de la canción, aparece el botón «Cambiar letra» (hoja con otras opciones de /api/search). El usuario puede ajustar el desfase en pasos de 0.5 s; se guarda por canción.",
+      "descripcion": "Antes de buscar se limpia el título (quita «(Official Video)», «[Lyrics]», «Artista - » al inicio, etc.). Se intenta /api/get con duración; si falla, /api/search. Si la duración de la letra difiere más de 2 s de la canción, aparece el botón «Cambiar letra» (hoja con otras opciones de /api/search). El usuario puede ajustar el desfase en pasos de 0.5 s; se guarda por canción. IMPLEMENTADO: «Cambiar letra» solo si la letra viene de LRCLIB y la duración difiere más de 2 s. Desfase con botones de ícono − y + de 48 dp (INV-06); Figma dibuja píldoras con texto (diferencia aceptada). Las líneas se atenúan según su distancia a la activa (aceptado).",
       "estado": "decidido"
     },
     {
@@ -708,14 +713,14 @@
       "id": "DEC-23",
       "tipo": "decision",
       "nombre": "Legal",
-      "descripcion": "Términos con descargo (las letras pertenecen a sus autores; LRCLIB es de terceros; la app no distribuye música), aviso de privacidad (todo local, única red LRCLIB), licencias (OFL de las fuentes, licencias de librerías). En Ajustes.",
+      "descripcion": "Términos con descargo (las letras pertenecen a sus autores; LRCLIB es de terceros; la app no distribuye música), aviso de privacidad (todo local, única red LRCLIB), licencias (OFL de las fuentes, licencias de librerías). En Ajustes. El aviso de privacidad incluye la versión del User-Agent de LRCLIB (Rola/<versión>).",
       "estado": "decidido"
     },
     {
       "id": "DEC-24",
       "tipo": "decision",
       "nombre": "Reproduciendo y cola",
-      "descripcion": "Reproduciendo: carátula completa (tocarla abre letras), título, artista, barra de avance con tiempos en Geist Mono, anterior/reproducir/siguiente, aleatorio, repetir, acceso a la cola. Cola: lista reordenable arrastrando, quitar deslizando, con Deshacer. CAMBIOS (2026-11-14): tocar una canción de la cola la reproduce; al arrastrar cerca del borde la lista se desplaza sola; «Limpiar» quita todo lo que sigue (deja la actual) con Deshacer. La portada de Reproduciendo se pide al tamaño real. Los controles se reparten en toda la altura (sin hueco abajo). Arrastre en la cola: la fila se queda siempre bajo el dedo; en los bordes la lista se desplaza sola y se detiene al llegar al inicio o al final; la fila nunca sale de los límites de la lista. Si la cola cambia a mitad del arrastre (termina la canción), el arrastre sigue y el movimiento se aplica sobre la cola nueva. «Reproduciendo desde» muestra el origen real: Biblioteca, Favoritas, el nombre de la lista, el álbum o el artista.",
+      "descripcion": "Reproduciendo: carátula completa (tocarla abre letras), título, artista, barra de avance con tiempos en Geist Mono, anterior/reproducir/siguiente, aleatorio, repetir, acceso a la cola. Cola: lista reordenable arrastrando, quitar deslizando, con Deshacer. CAMBIOS (2026-11-14): tocar una canción de la cola la reproduce; al arrastrar cerca del borde la lista se desplaza sola; «Limpiar» quita todo lo que sigue (deja la actual) con Deshacer. La portada de Reproduciendo se pide al tamaño real. Los controles se reparten en toda la altura (sin hueco abajo). Arrastre en la cola: la fila se queda siempre bajo el dedo; en los bordes la lista se desplaza sola y se detiene al llegar al inicio o al final; la fila nunca sale de los límites de la lista. Si la cola cambia a mitad del arrastre (termina la canción), el arrastre sigue y el movimiento se aplica sobre la cola nueva. «Reproduciendo desde» muestra el origen real: Biblioteca, Favoritas, el nombre de la lista, el álbum o el artista. Reproduciendo: sin ⋮ ni ícono central de Letras en la fila inferior; Letras se abre con la carátula o con «Letra» (decidido 2026-12-02; Figma actualizado 2026-12-03).",
       "estado": "decidido"
     },
     {
@@ -1658,7 +1663,8 @@
         "figma_nodo": "38:1574",
         "requiere_red": false,
         "tema": "oscuro y claro listos",
-        "figma_nodo_claro": "51:4780"
+        "figma_nodo_claro": "51:4780",
+        "nota": "Figma: ⋮ oculto (sin acción) y chip «Cambiar letra» en otra fila en la app (2026-12-03)."
       }
     },
     {
@@ -1724,7 +1730,8 @@
         "figma_nodo": "40:1971",
         "requiere_red": false,
         "tema": "oscuro y claro listos",
-        "figma_nodo_claro": "51:5439"
+        "figma_nodo_claro": "51:5439",
+        "nota": "Quitar una letra: bote en la fila con aviso y «Deshacer»; sin deslizar. Figma ya coincide."
       }
     },
     {

@@ -60,3 +60,9 @@ Lo que necesita una decisión del dueño o revisión humana. Cuando se resuelva,
 - `LyricsViewModel` sin pruebas: necesita `kotlinx-coroutines-test` (dependencia nueva, espera aprobación).
 - Diferencias con Figma por decidir: desfase con ícono vs. píldoras con texto, líneas atenuadas por distancia, barra de progreso en claro, ⋮ en la cabecera (reporte, design-critique).
 - «Reducir movimiento» en Letras y SCR-62 en vivo: sin probar a mano; probar en el Redmi con `perfil`.
+
+### Tarea 09 (2026-12-03)
+- **Red (primera vez que se usa `INTERNET`):** revisada por la sesión de diseño: solo con el interruptor encendido, solo título, artista, álbum y duración, `User-Agent: Rola/<versión>` sin datos personales. **Falta que Brian pruebe en el Redmi** con una canción real y LRCLIB encendido, y abra «Cambiar letra».
+- Sin probar a mano: «reducir movimiento» en Letras; SCR-62 en vivo.
+- Aviso «Sin conexión» tapado por la hoja de SCR-61: se arregla en la tarea 10, Parte A.
+- `forgetSong` sin transacción (puede dejar una letra huérfana): se arregla en la tarea 10, Parte A.
