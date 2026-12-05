@@ -111,7 +111,8 @@ class LyricsViewModel(private val repository: LyricsRepository, private val pref
                 is OnlineOutcome.Found -> set(song.id) { found(song.id, r.lyrics) }
                 OnlineOutcome.NotFound -> set(song.id) { found(song.id, null) }
                 OnlineOutcome.Offline -> {
-                    set(song.id) { antes }
+                    // Desde SCR-61 no se vuelve a la hoja: taparía el aviso; se queda en SCR-63 sin marcarla como intentada.
+                    set(song.id) { if (antes is LyricsUiState.Options) LyricsUiState.NotFound(song.id) else antes }
                     _events.send(LyricsEvent.Offline)
                 }
                 // Se apagó mientras tanto.
