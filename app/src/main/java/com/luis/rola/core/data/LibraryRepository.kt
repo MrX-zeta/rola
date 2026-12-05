@@ -22,7 +22,7 @@ data class PlaylistDetail(val id: Long, val name: String, val songs: List<Song>)
  * al mostrar pero su fila se conserva (FR-031); solo [forgetSong] la borra, tras un borrado propio.
  */
 class LibraryRepository(
-    private val db: RolaDatabase,
+    db: RolaDatabase,
     songs: Flow<List<Song>>,
     private val clock: () -> Long = System::currentTimeMillis,
 ) {
@@ -82,11 +82,8 @@ class LibraryRepository(
         return { playlistDao.restore(before, rows) }
     }
 
-    /** Tras un borrado del dispositivo confirmado (DEC-08). */
-    suspend fun forgetSong(mediaId: Long) {
-        playlistDao.forgetSong(mediaId)
-        db.lyrics().delete(mediaId) // la letra guardada también se va (DEC-08)
-    }
+    /** Tras un borrado del dispositivo confirmado (DEC-08); la letra guardada se va en la misma transacción. */
+    suspend fun forgetSong(mediaId: Long) = playlistDao.forgetSong(mediaId)
 }
 
 internal fun existing(ids: List<Long>, songsById: Map<Long, Song>): List<Song> = ids.mapNotNull(songsById::get)

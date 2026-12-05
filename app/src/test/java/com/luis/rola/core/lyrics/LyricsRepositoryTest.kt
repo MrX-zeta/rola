@@ -19,7 +19,7 @@ import org.junit.Test
 // Letras y respuestas inventadas.
 class LyricsRepositoryTest {
 
-    private class Dao : LyricsDao {
+    internal class Dao : LyricsDao {
         val filas = MutableStateFlow(mapOf<Long, LyricsEntity>())
         override suspend fun get(mediaId: Long) = filas.value[mediaId]
         override suspend fun upsert(lyrics: LyricsEntity) { filas.value += lyrics.mediaId to lyrics }
@@ -31,7 +31,7 @@ class LyricsRepositoryTest {
         override fun saved() = filas.map { m -> m.values.map { SavedLyricsRow(it.mediaId, it.synced, it.content.length.toLong()) } }
     }
 
-    private class Cliente : LyricsClient {
+    internal class Cliente : LyricsClient {
         var exacta: LrclibOutcome = LrclibOutcome.NotFound
         var busqueda: LrclibOutcome = LrclibOutcome.NotFound
         val pedidos = mutableListOf<String>()
@@ -45,12 +45,12 @@ class LyricsRepositoryTest {
         }
     }
 
-    private class Carpeta(val archivos: Map<String, String>) : LyricsFolder {
+    internal class Carpeta(val archivos: Map<String, String>) : LyricsFolder {
         override suspend fun find(folderUri: String, audioFileName: String) = archivos[audioFileName.substringBeforeLast('.') + ".lrc"]
         override suspend fun name(folderUri: String) = "Letras"
     }
 
-    private class Prefs : PreferencesRepository {
+    internal class Prefs : PreferencesRepository {
         override val onboardingCompleted = MutableStateFlow(true)
         override suspend fun completeOnboarding() {}
         override val sortOrder = MutableStateFlow(SongSort())

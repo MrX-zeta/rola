@@ -94,11 +94,15 @@ abstract class PlaylistDao {
     @Query("DELETE FROM play_history WHERE media_id = :mediaId")
     protected abstract suspend fun forgetHistory(mediaId: Long)
 
-    /** Tras un borrado del dispositivo confirmado (DEC-08): fuera de Favoritas, de todas las listas y del historial. */
+    @Query("DELETE FROM lyrics WHERE media_id = :mediaId")
+    protected abstract suspend fun forgetLyrics(mediaId: Long)
+
+    /** Tras un borrado del dispositivo confirmado (DEC-08): fuera de Favoritas, de todas las listas, del historial y sin su letra. */
     @Transaction
     open suspend fun forgetSong(mediaId: Long) {
         forgetFavorite(mediaId)
         forgetInPlaylists(mediaId)
         forgetHistory(mediaId)
+        forgetLyrics(mediaId)
     }
 }
