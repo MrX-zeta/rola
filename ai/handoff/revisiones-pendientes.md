@@ -84,3 +84,10 @@ Lo que necesita una decisión del dueño o revisión humana. Cuando se resuelva,
 - Maestro no está instalado: los tres flujos de `.maestro/` nunca se corrieron.
 - Pendiente de Brian en el Redmi: play de audífonos y del widget con Rola cerrada.
 - Propuestas al grafo en el reporte (Parte D, nota 5): `min_duration_s`, claves de `rola_reproduccion`, «repetir una», `WAKE_LOCK` y `FOREGROUND_SERVICE`.
+
+### Tarea 11 (2026-12-06) · revisada
+- **Aprobados:** receptor exportado `MediaButtonReceiver` (lo exige Media3), `PlaybackService` exportado (aviso de lint explicado), corrección de «Cambiar letra» sin red con el interruptor apagado, DEC-32 y PEND-11.
+- **Pendiente de Brian:** instalar Maestro y correr los tres flujos de `.maestro/` (nunca se han corrido); en el Redmi, cerrar Rola desde recientes y pulsar play en los audífonos; widget con Rola cerrada; aviso de «Borrar historial» en el teléfono.
+- **Por decidir y arreglar en el cierre:** con el interruptor de LRCLIB apagado, «Cambiar letra» sigue visible y muestra «Sin conexión» (propuesta: ocultarlo). `RolaNavHost.kt` (896 líneas) se queda así hasta después del lanzamiento.
+- Emulador casi sin espacio (93 %): se cae en corridas largas.
+
