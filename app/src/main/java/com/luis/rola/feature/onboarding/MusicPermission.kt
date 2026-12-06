@@ -23,7 +23,7 @@ val musicPermission: String =
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) Manifest.permission.READ_MEDIA_AUDIO
     else Manifest.permission.READ_EXTERNAL_STORAGE
 
-private fun Context.hasMusicPermission() =
+internal fun Context.hasMusicPermission() =
     ContextCompat.checkSelfPermission(this, musicPermission) == PackageManager.PERMISSION_GRANTED
 
 /**

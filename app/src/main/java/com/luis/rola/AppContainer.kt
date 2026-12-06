@@ -22,9 +22,11 @@ import com.luis.rola.core.lyrics.LyricsRepository
 import com.luis.rola.core.lyrics.SafLyricsFolder
 import com.luis.rola.core.media.PlaybackStore
 import com.luis.rola.core.media.PlayerConnection
+import com.luis.rola.feature.widget.NowPlaying
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.shareIn
@@ -42,6 +44,9 @@ class AppContainer(context: Context) {
     val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
     private val db = Room.databaseBuilder(context, RolaDatabase::class.java, "rola.db").build()
     val playback = PlaybackStore(db.queue(), context.reproduccion)
+
+    /** Lo escribe PlaybackService; lo lee el widget (SCR-80). */
+    val nowPlaying = MutableStateFlow<NowPlaying?>(null)
 
     val songRepository: SongRepository = MediaStoreSongRepository(context)
 

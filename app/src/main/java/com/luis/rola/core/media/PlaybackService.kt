@@ -28,6 +28,7 @@ import androidx.media3.session.SessionResult
 import com.google.common.util.concurrent.Futures
 import com.luis.rola.MainActivity
 import com.luis.rola.RolaApp
+import com.luis.rola.feature.widget.NowPlaying
 import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.first
@@ -95,6 +96,7 @@ class PlaybackService : MediaSessionService() {
             }
 
             override fun onEvents(player: Player, events: Player.Events) {
+                container.nowPlaying.value = player.currentMediaItem?.mediaId?.toLongOrNull()?.let { NowPlaying(it, player.isPlaying) }
                 if (events.containsAny(
                         Player.EVENT_MEDIA_ITEM_TRANSITION,
                         Player.EVENT_POSITION_DISCONTINUITY,
@@ -320,6 +322,7 @@ class PlaybackService : MediaSessionService() {
 
     override fun onDestroy() {
         guardarAvance()
+        container.nowPlaying.value = null
         saver.close()
         scope.cancel()
         handler.removeCallbacksAndMessages(null)
