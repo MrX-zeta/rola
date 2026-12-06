@@ -35,6 +35,7 @@ import androidx.glance.layout.Row
 import androidx.glance.layout.RowScope
 import androidx.glance.layout.Spacer
 import androidx.glance.layout.fillMaxSize
+import androidx.glance.layout.fillMaxWidth
 import androidx.glance.layout.height
 import androidx.glance.layout.padding
 import androidx.glance.layout.size
@@ -155,10 +156,13 @@ private val abrirApp: Action get() = actionStartActivity<MainActivity>()
 @Composable
 private fun Tarjeta(estado: WidgetState, portada: Bitmap?, c: Colores, boton: Principal) {
     val tam = LocalSize.current
-    val l = widgetLayout(tam.width, tam.height)
+    val alto = altoTarjeta(tam.height)
+    val l = widgetLayout(tam.width, alto)
     val relleno = if (l.medium) 12.dp else 14.dp
+    // Si el inicio deja estirarlo más de 2 filas, la tarjeta se queda arriba con el alto de 2 y el resto es transparente (sin clic).
+    Box(GlanceModifier.fillMaxSize(), contentAlignment = Alignment.TopStart) {
     Box(
-        GlanceModifier.fillMaxSize().background(c.tarjeta).cornerRadius(28.dp)
+        GlanceModifier.fillMaxWidth().height(alto).background(c.tarjeta).cornerRadius(28.dp)
             .then(if (estado !is WidgetState.Playing) GlanceModifier.clickable(abrirApp) else GlanceModifier),
     ) {
         Row(
@@ -175,6 +179,7 @@ private fun Tarjeta(estado: WidgetState, portada: Bitmap?, c: Colores, boton: Pr
                 Image(ImageProvider(R.drawable.ic_rola_marca), null, GlanceModifier.size(18.dp), colorFilter = ColorFilter.tint(c.acento))
             }
         }
+    }
     }
 }
 

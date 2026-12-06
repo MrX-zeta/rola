@@ -25,4 +25,11 @@ class WidgetLayoutTest {
         assertEquals(WidgetLayout(false, 56.dp), widgetLayout(200.dp, 150.dp))
         assertEquals(WidgetLayout(true, 44.dp), widgetLayout(200.dp, 50.dp))
     }
+
+    @Test
+    fun laTarjetaNoPasaDeDosFilas() {
+        assertEquals(86.dp, altoTarjeta(86.dp))
+        assertEquals(223.dp, altoTarjeta(223.dp))
+        assertEquals(230.dp, altoTarjeta(335.dp))
+    }
 }

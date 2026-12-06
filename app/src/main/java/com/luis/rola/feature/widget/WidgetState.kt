@@ -39,3 +39,9 @@ fun widgetLayout(width: Dp, height: Dp): WidgetLayout = if (height < ALTO_COMPLE
     // Completo: lo que dejan relleno (14 + 16), separación (16) y botones (148); 122 a 360, 86 a 280.
     WidgetLayout(false, (width - 194.dp).coerceAtMost(122.dp).coerceAtMost(height - 28.dp).coerceAtLeast(56.dp))
 }
+
+/** Alto de 2 filas: 4×2 del Pixel Launcher (≈ 223 dp) con margen. shortcut: valor fijo, no el de cada inicio; si un inicio da 2 filas más altas, subirlo. */
+val ALTO_MAXIMO = 230.dp
+
+/** Alto que usa la tarjeta: el real, sin pasar de 2 filas aunque el inicio deje estirarla más. */
+fun altoTarjeta(height: Dp): Dp = height.coerceAtMost(ALTO_MAXIMO)
