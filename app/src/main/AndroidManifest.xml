@@ -47,6 +47,15 @@
             </intent-filter>
         </service>
 
+        <!-- Play de audífonos o de la tarjeta de medios con la app cerrada (PEND-11). -->
+        <receiver
+            android:name="androidx.media3.session.MediaButtonReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MEDIA_BUTTON" />
+            </intent-filter>
+        </receiver>
+
         <!-- Widget de inicio (DEC-14, TEC-GLANCE). -->
         <receiver
             android:name=".feature.widget.RolaWidgetReceiver"

@@ -26,9 +26,12 @@ import androidx.media3.session.SessionCommand
 import androidx.media3.session.SessionError
 import androidx.media3.session.SessionResult
 import com.google.common.util.concurrent.Futures
+import com.google.common.util.concurrent.ListenableFuture
+import com.google.common.util.concurrent.SettableFuture
 import com.luis.rola.MainActivity
 import com.luis.rola.RolaApp
 import com.luis.rola.feature.widget.NowPlaying
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.first
@@ -56,6 +59,7 @@ class PlaybackService : MediaSessionService() {
 
     /** Hasta terminar de restaurar no se guarda nada y la interfaz retiene sus órdenes (FR-027). */
     private var listo = false
+    private val restaurada = CompletableDeferred<Unit>()
 
     private val cada5s = object : Runnable {
         override fun run() {
@@ -183,6 +187,21 @@ class PlaybackService : MediaSessionService() {
                         .build()
                 }
 
+                // Play con la app cerrada (PEND-11): se espera la restauración de DEC-31 y se falla a propósito,
+                // así Media3 da play a esa cola sin volver a barajarla (con éxito llamaría a setMediaItems). Media3 lo anota como error.
+                override fun onPlaybackResumption(
+                    mediaSession: MediaSession,
+                    controller: MediaSession.ControllerInfo,
+                    isForPlayback: Boolean,
+                ): ListenableFuture<MediaSession.MediaItemsWithStartPosition> {
+                    val f = SettableFuture.create<MediaSession.MediaItemsWithStartPosition>()
+                    scope.launch {
+                        restaurada.await()
+                        f.setException(IllegalStateException("Rola ya restauró su cola"))
+                    }
+                    return f
+                }
+
                 override fun onCustomCommand(
                     session: MediaSession,
                     controller: MediaSession.ControllerInfo,
@@ -205,6 +224,7 @@ class PlaybackService : MediaSessionService() {
                 listo = true
                 if (recortada) guardarCola()
                 syncTimer()
+                restaurada.complete(Unit)
             }
         }
     }
