@@ -813,6 +813,7 @@ private fun PlayerOverlay(
                 onSearchOnline = { lyrics.searchOnline(song) },
                 onChange = { lyrics.openChange(song) },
                 onOffset = lyrics::adjustOffset,
+                lrclibEnabled = lrclib,
             )
         }
         val cambio by lyrics.change.collectAsStateWithLifecycle()

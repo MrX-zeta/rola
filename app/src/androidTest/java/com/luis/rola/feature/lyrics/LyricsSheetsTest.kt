@@ -1,6 +1,9 @@
 package com.luis.rola.feature.lyrics
 
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableLongStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.assertIsNotEnabled
@@ -104,7 +107,7 @@ class LyricsSheetsTest {
                 LyricsScreen(
                     PlayerState(current = cancion, durationMs = 200_000), coloresDePrueba(), posicion,
                     LyricsUiState.Showing(1, letra), onClose = {}, onToggle = {}, onSeek = {},
-                    onChange = { cambio = true }, onOffset = { pasos += if (it < 0) "-" else "+" },
+                    onChange = { cambio = true }, onOffset = { pasos += if (it < 0) "-" else "+" }, lrclibEnabled = true,
                 )
             }
         }
@@ -127,5 +130,24 @@ class LyricsSheetsTest {
         }
         compose.onNodeWithTag("cambiar_letra").assertDoesNotExist()
         compose.onNodeWithTag("desfase").assertIsDisplayed()
+    }
+
+    @Test
+    fun cambiarLetraSoloConLrclibEncendido() {
+        val cancion = Song(1, "Madrugada", "Ana Vela", null, 200_000)
+        val letra = SavedLyrics(Lyrics(listOf(LrcLine(1_000, "uno")), true), FUENTE_LRCLIB, 0, 215.0, 7)
+        var encendido by mutableStateOf(false)
+        compose.setContent {
+            RolaTheme {
+                LyricsScreen(
+                    PlayerState(current = cancion, durationMs = 200_000), coloresDePrueba(), posicion,
+                    LyricsUiState.Showing(1, letra), onClose = {}, onToggle = {}, onSeek = {}, lrclibEnabled = encendido,
+                )
+            }
+        }
+        compose.onNodeWithTag("cambiar_letra").assertDoesNotExist() // ni atenuado (DEC-11)
+        compose.onNodeWithText("uno").assertIsDisplayed() // la letra guardada sigue
+        encendido = true // se enciende con la pantalla abierta
+        compose.onNodeWithTag("cambiar_letra").assertIsDisplayed()
     }
 }
