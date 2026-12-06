@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Figma icon/widgets (40:1783). Se tiñe desde el tema. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="22dp"
+    android:height="22dp"
+    android:viewportWidth="22"
+    android:viewportHeight="22">
+    <path
+        android:fillColor="@android:color/white"
+        android:pathData="M11.9167 11.9167V19.25H19.25V11.9167H11.9167ZM2.75 19.25H10.0833V11.9167H2.75V19.25ZM2.75 2.75V10.0833H10.0833V2.75H2.75ZM15.2717 1.54917L10.0833 6.72833L15.2717 11.9167L20.46 6.72833L15.2717 1.54917Z" />
+</vector>

@@ -78,8 +78,7 @@ import com.luis.rola.feature.player.SleepTimerSheet
 import kotlinx.coroutines.delay
 
 /**
- * Ajustes (SCR-70, Figma 40:1674 / claro 51:5129 y 40:1829 con LRCLIB resaltado). Plano (DEC-27). Solo lo que ya existe
- * (DEC-30): sin «Agregar widget» hasta la tarea 10.
+ * Ajustes (SCR-70, Figma 40:1674 / claro 51:5129 y 40:1829 con LRCLIB resaltado). Plano (DEC-27).
  */
 @Composable
 fun SettingsScreen(
@@ -104,6 +103,9 @@ fun SettingsScreen(
     savedLyrics: Int = 0,
     savedLyricsKb: Int = 0,
     onSavedLyrics: () -> Unit = {},
+    /** Ya hay un widget de Rola en el inicio (DEC-14). */
+    hasWidget: Boolean = false,
+    onAddWidget: () -> Unit = {},
 ) {
     var hojaTema by rememberSaveable { mutableStateOf(false) }
     var hojaTemporizador by rememberSaveable { mutableStateOf(false) }
@@ -138,6 +140,14 @@ fun SettingsScreen(
         Seccion(R.string.seccion_apariencia)
         Tarjeta {
             Fila(R.drawable.ic_palette, R.string.tema, stringResource(theme.label())) { hojaTema = true }
+            Divisor()
+            Fila(
+                R.drawable.ic_widgets,
+                R.string.agregar_widget,
+                stringResource(if (hasWidget) R.string.widget_ya_esta else R.string.agregar_widget_texto),
+                final = if (hasWidget) R.drawable.ic_check else null,
+                onClick = onAddWidget,
+            )
         }
         Seccion(R.string.seccion_acerca_de)
         Tarjeta {
@@ -256,6 +266,8 @@ private fun Fila(
     subtitulo: String? = null,
     valor: String? = null,
     ocupado: Boolean = false,
+    /** Ícono en lugar del chevron (la palomita de «Ya está en tu inicio»). */
+    final: Int? = null,
     onClick: (() -> Unit)? = null,
 ) {
     val c = MaterialTheme.colorScheme
@@ -278,6 +290,7 @@ private fun Fila(
         }
         when {
             ocupado -> CircularProgressIndicator(Modifier.size(24.dp), color = c.onSurfaceVariant, strokeWidth = 2.dp)
+            final != null -> Icon(painterResource(final), null, Modifier.size(24.dp), tint = c.onSurfaceVariant)
             valor != null -> Text(valor, style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Medium), color = c.onSurfaceVariant)
             onClick != null -> Icon(painterResource(R.drawable.ic_chevron_forward), null, tint = c.onSurfaceVariant)
         }

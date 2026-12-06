@@ -99,6 +99,7 @@ import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavGraph.Companion.findStartDestination
@@ -120,6 +121,12 @@ import com.luis.rola.feature.search.SearchViewModel
 import com.luis.rola.feature.settings.LegalDoc
 import com.luis.rola.feature.settings.LegalScreen
 import com.luis.rola.feature.settings.SettingsScreen
+import com.luis.rola.feature.settings.AddWidgetAction
+import com.luis.rola.feature.settings.WidgetStepsSheet
+import com.luis.rola.feature.settings.addWidgetAction
+import com.luis.rola.feature.settings.canPinWidget
+import com.luis.rola.feature.settings.hasRolaWidget
+import com.luis.rola.feature.settings.requestRolaWidget
 import com.luis.rola.feature.player.timerMessage
 import com.luis.rola.core.data.ThemeMode
 
@@ -525,6 +532,14 @@ fun RolaNavHost(container: AppContainer) {
                 val carpeta by produceState<String?>(null, carpetaUri) { value = carpetaUri?.let { container.lyrics.folderName(it) } }
                 val guardadas by container.lyrics.saved().collectAsStateWithLifecycle(emptyList())
                 val elegirCarpeta = rememberLyricsFolderPicker { uri -> avisos.launch { container.preferences.setLyricsFolderUri(uri) } }
+                val ctx = LocalContext.current
+                // Se agrega o se quita desde el inicio: se revisa al volver (FR-044).
+                var conWidget by remember { mutableStateOf(false) }
+                LifecycleResumeEffect(Unit) {
+                    conWidget = ctx.hasRolaWidget()
+                    onPauseOrDispose {}
+                }
+                var pasosWidget by rememberSaveable { mutableStateOf(false) }
                 SettingsScreen(
                     theme = tema,
                     lastScanAt = ultimo,
@@ -548,7 +563,20 @@ fun RolaNavHost(container: AppContainer) {
                     savedLyrics = guardadas.size,
                     savedLyricsKb = kb(guardadas.sumOf { it.bytes }),
                     onSavedLyrics = { nav.navigate("$RUTA_AJUSTES/$RUTA_LETRAS") },
+                    hasWidget = conWidget,
+                    onAddWidget = {
+                        when (addWidgetAction(conWidget, ctx.canPinWidget())) {
+                            AddWidgetAction.ALREADY -> avisar(res.getString(R.string.widget_ya_esta))
+                            AddWidgetAction.STEPS -> pasosWidget = true
+                            AddWidgetAction.PIN -> if (ctx.requestRolaWidget()) {
+                                avisar(res.getString(R.string.widget_confirma), res.getString(R.string.widget_ver_pasos)) { pasosWidget = true }
+                            } else {
+                                pasosWidget = true
+                            }
+                        }
+                    },
                 )
+                if (pasosWidget) WidgetStepsSheet { pasosWidget = false }
             }
             composable("$RUTA_AJUSTES/$RUTA_LETRAS") {
                 val guardadas by container.lyrics.saved().collectAsStateWithLifecycle(emptyList())

@@ -38,6 +38,7 @@ class SettingsScreenTest {
         endsAt: Long? = null,
         resaltar: Boolean = false,
         carpeta: String? = null,
+        conWidget: Boolean = false,
     ) = compose.setContent {
         val tema by prefs.theme.collectAsState()
         val lrclib by prefs.lrclibEnabled.collectAsState(false)
@@ -61,6 +62,8 @@ class SettingsScreenTest {
                 savedLyrics = 34,
                 savedLyricsKb = 156,
                 onSavedLyrics = { toques += "guardadas" },
+                hasWidget = conWidget,
+                onAddWidget = { toques += "widget" },
             )
         }
     }
@@ -68,9 +71,9 @@ class SettingsScreenTest {
     @Test
     fun soloLasFilasQueYaExisten() {
         montar()
-        listOf("Temporizador de apagado", "Escanear medios", "Carpeta de letras", "Buscar letras en internet", "Letras descargadas", "Tema", "Términos y condiciones", "Aviso de privacidad", "Licencias", "Versión")
+        listOf("Temporizador de apagado", "Escanear medios", "Carpeta de letras", "Buscar letras en internet", "Letras descargadas", "Tema", "Agregar widget", "Términos y condiciones", "Aviso de privacidad", "Licencias", "Versión")
             .forEach { compose.onNodeWithText(it).assertExists() }
-        listOf("Otros avisos", "Agregar widget")
+        listOf("Otros avisos")
             .forEach { compose.onNodeWithText(it).assertDoesNotExist() }
         compose.onNodeWithText("Rola ${BuildConfig.VERSION_NAME}").assertExists()
     }
@@ -176,5 +179,30 @@ class SettingsScreenTest {
     fun sinCarpetaLoDice() {
         montar()
         compose.onNodeWithText("Sin carpeta").assertIsDisplayed()
+    }
+
+    @Test
+    fun agregarWidgetDiceSiYaEstaYAvisaAlTocar() {
+        montar()
+        compose.onNodeWithText("Ponlo en tu pantalla de inicio").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Agregar widget").performClick()
+        assertEquals(listOf("widget"), toques)
+    }
+
+    @Test
+    fun conWidgetDiceYaEstaEnTuInicio() {
+        montar(conWidget = true)
+        compose.onNodeWithText("Ya está en tu inicio").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Ponlo en tu pantalla de inicio").assertDoesNotExist()
+    }
+
+    @Test
+    fun laHojaDePasosMuestraLosTresYSeCierra() {
+        var cerrada = false
+        compose.setContent { RolaTheme { WidgetStepsSheet { cerrada = true } } }
+        listOf("Mantén pulsado un espacio libre de tu pantalla de inicio.", "Toca Widgets.", "Busca Rola y arrastra el widget.")
+            .forEach { compose.onNodeWithText(it).assertIsDisplayed() }
+        compose.onNodeWithText("Entendido").performClick()
+        assertTrue(cerrada)
     }
 }
