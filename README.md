@@ -78,7 +78,7 @@ flowchart TD
 
 ## Flujo general
 
-- **Primer arranque:** tres pantallas de bienvenida y permiso de audio; luego escanea el teléfono.
+- **Primer arranque:** tres pantallas de bienvenida y permiso de audio; luego lee la música del teléfono (MediaStore).
 - **Escuchar:** al tocar una canción se arma la cola desde ahí; el servicio multimedia mantiene la reproducción con la app cerrada.
 - **Letras:** primero lo guardado, luego el `.lrc` de tu carpeta y, si lo pides y lo activaste, LRCLIB.
 - **Volver:** se restaura la cola donde la dejaste, en pausa. Desde audífonos, el play la reanuda.
