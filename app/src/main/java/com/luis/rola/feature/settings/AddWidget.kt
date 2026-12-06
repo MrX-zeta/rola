@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -62,7 +63,7 @@ fun WidgetStepsSheet(onDismiss: () -> Unit) {
             Text(stringResource(R.string.agregar_widget), style = MaterialTheme.typography.titleLarge, color = c.onSurface)
             listOf(R.string.widget_paso_1, R.string.widget_paso_2, R.string.widget_paso_3).forEachIndexed { i, paso ->
                 Row(horizontalArrangement = Arrangement.spacedBy(RolaSpacing.sm)) {
-                    Text("${i + 1}", style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.SemiBold), color = c.onSurface)
+                    Text("${i + 1}", Modifier.widthIn(min = RolaSpacing.md), style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.SemiBold), color = c.onSurface)
                     Text(stringResource(paso), style = MaterialTheme.typography.bodyLarge, color = c.onSurfaceVariant)
                 }
             }
