@@ -25,7 +25,7 @@ Las fases siguen el orden de commits de la tarea 13 (de lo más usado a lo menos
 - [X] T011 [US2] Colores de portada a 400 ms y sin volver al neutro entre portadas en `feature/player/CoverColors.kt`
 - [X] T012 [US2] Tiempos de abrir/cerrar desde las constantes; con reducir movimiento, 100 ms, en `feature/player/PlayerSheet.kt`
 - [X] T013 [US2] Prueba Compose: con reducir movimiento, cambiar de canción no desplaza ni escala la carátula, en `app/src/androidTest/java/com/luis/rola/feature/player/NowPlayingTest.kt`
-- [ ] T014 [US2] Medir en `perfil` abrir/cerrar Reproduciendo (`gfxinfo`) y anotar la decisión del elemento compartido para el reporte
+- [X] T014 [US2] Medir en `perfil` abrir/cerrar Reproduciendo (`gfxinfo`) y anotar la decisión del elemento compartido para el reporte
 
 ## Fase 4 · Corazón (`feat(player)`)
 
@@ -40,7 +40,7 @@ Las fases siguen el orden de commits de la tarea 13 (de lo más usado a lo menos
 - [X] T020 [US1] Buscar: pasar la canción actual y marcar resultados y recientes con barras `primary` sin cambiar el título, en `feature/search/SearchScreen.kt` y `navigation/RolaNavHost.kt`
 - [X] T021 [US1] Cola: reemplazar el ecualizador fijo por `EqualizerBars(colors.accent)` en `feature/player/QueueScreen.kt`
 - [X] T022 [US1] Prueba Compose: solo la fila actual tiene barras y con reducir movimiento no cambian de alto, en `app/src/androidTest/java/com/luis/rola/core/designsystem/EqualizerBarsTest.kt`
-- [ ] T023 [US1] `design-critique` de las barras (captura vs Figma 32:691 / 51:2428 / 34:1401 / 36:1590) y del estado activo de repetir y aleatorio; diferencias al reporte
+- [X] T023 [US1] `design-critique` de las barras (captura vs Figma 32:691 / 51:2428 / 34:1401 / 36:1590) y del estado activo de repetir y aleatorio; diferencias al reporte
 
 ## Fase 6 · Chips de Biblioteca (`feat(library)`)
 
@@ -62,10 +62,10 @@ Las fases siguen el orden de commits de la tarea 13 (de lo más usado a lo menos
 
 ## Fase final · Comprobaciones
 
-- [ ] T033 `.\gradlew :app:assembleDebug :app:assemblePerfil :app:testDebugUnitTest :app:lintDebug` y todas las pruebas de Compose
-- [ ] T034 Pruebas a mano de [quickstart.md](quickstart.md) en `perfil`, con y sin «Quitar animaciones»; `gfxinfo` con 2 000 canciones
-- [ ] T035 Capturas `ai/handoff/capturas/t13-barras-biblioteca.png`, `t13-barras-cola.png`, `t13-repetir-uno.png`
-- [ ] T036 `/ponytail:ponytail-review`, `git log` sin autoría de IA, push a `origin development`, reporte con la tabla de valores finales y estado «esperando revisión»
+- [X] T033 `.\gradlew :app:assembleDebug :app:assemblePerfil :app:testDebugUnitTest :app:lintDebug` y todas las pruebas de Compose
+- [X] T034 Pruebas a mano de [quickstart.md](quickstart.md) en `perfil`, con y sin «Quitar animaciones»; `gfxinfo` con 2 000 canciones
+- [X] T035 Capturas `ai/handoff/capturas/t13-barras-biblioteca.png`, `t13-barras-cola.png`, `t13-repetir-uno.png`
+- [X] T036 `/ponytail:ponytail-review`, `git log` sin autoría de IA, push a `origin development`, reporte con la tabla de valores finales y estado «esperando revisión»
 
 ## Dependencias
 - T001 antes que todo. Cada fase depende solo de T001 (y la 8 de T030); el orden es el de la tarea por los commits.

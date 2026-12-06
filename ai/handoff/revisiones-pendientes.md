@@ -103,3 +103,11 @@ Lo que necesita una decisión del dueño o revisión humana. Cuando se resuelva,
 - **Pendiente de Brian:** instalar Maestro y correr los flujos de `.maestro/` (aún no se corrieron ni existe `buscar-recientes.yaml`); en el Redmi, probar con el dedo cerrar la cola y las letras deslizando hacia abajo, y Buscar sin teclado con «Recientes».
 - Sin probar: el gesto de cerrar con TalkBack (se cierra con el botón de la barra).
 
+
+### Tarea 13 (2026-12-06)
+- Sin cambios de red, manifiesto ni base de datos. Recurso nuevo: `ic_repeat_digito.xml`.
+- **Pendiente de Brian en el Redmi (`perfil`):** juzgar cada animación de la tabla del reporte (cascada, corazón, vuelta del botón de reproducir ≈ 250 ms, barras, chips, entrar a lista, quitar y «Deshacer»), con y sin «Quitar animaciones», y la fluidez con 2 000 canciones.
+- **Por decidir:** escuchar en vivo el cambio de «reducir movimiento» (hoy se aplica al reabrir Rola); activo/inactivo de repetir y aleatorio solo por color.
+- Sin revisar: las barras en tema claro (51:2428).
+- `RestorePlaybackTest` falló a veces en el emulador lleno (servicio en primer plano fuera de tiempo); pasó al repetirlo. Quedaron audios «Prueba …» en `Music/RolaPrueba` del emulador.
+- Propuestas al grafo en el reporte: DEC-28 `repetir_aleatorio` (solo color) y vibración con «reducir movimiento».

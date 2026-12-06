@@ -1,6 +1,6 @@
 # Tarea 13 · Movimiento
 
-**Estado:** lista
+**Estado:** esperando revisión
 **Escrita:** 2026-12-06 · sesión de diseño
 **Rama:** `development`. En worktree: actualízalo con `origin/development` antes de empezar y al final sube tu rama a `origin development`.
 **Grafo:** 1.18.0 · **Spec Kit:** una sola spec `specs/013-movimiento/`.
