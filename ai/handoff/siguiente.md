@@ -1,6 +1,6 @@
 # Tarea 12 · Experiencia y cierre
 
-**Estado:** lista
+**Estado:** en curso
 **Escrita:** 2026-12-06 · sesión de diseño
 **Rama:** `development`. En worktree: actualízalo con `origin/development` antes de empezar y al final sube tu rama a `origin development`.
 **Grafo:** 1.17.0 · **Spec Kit:** una sola spec `specs/012-experiencia/` para las Partes A a D (cuatro mejoras de uso); la Parte E (Maestro) y la F no llevan spec.
