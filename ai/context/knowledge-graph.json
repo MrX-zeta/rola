@@ -1,9 +1,9 @@
 {
   "meta": {
     "nombre": "Grafo de conocimiento — Rola",
-    "version": "1.18.0",
+    "version": "1.20.0",
     "actualizado": "2026-12-06",
-    "fase": "Tarea 12 revisada. Siguiente: tarea 13, movimiento.",
+    "fase": "Tarea 13 revisada. Siguiente: tarea 14 (arreglo del deslizar y primera release).",
     "historial": [
       {
         "version": "1.0.0",
@@ -139,6 +139,16 @@
         "version": "1.18.0",
         "fecha": "2026-12-06",
         "cambio": "Revisión tarea 12: «Cambiar letra» vive en Letras (SCR-60), formatTotal (DEC-34), cerrarDeslizando (DEC-35, la cola y las letras son capas dentro de PlayerSheet), recientes de Buscar con search_recents en Room v4 (DEC-33)."
+      },
+      {
+        "version": "1.19.0",
+        "fecha": "2026-12-06",
+        "cambio": "Revisión tarea 13: movimiento implementado (cascada 40/300 ms, Reproduciendo, reproducir/pausa, corazón, borrado, listas, chips, repetir/aleatorio, barras DEC-36). Repetir/aleatorio solo cambian el color (como Figma). Valores finales en core/designsystem/Motion.kt."
+      },
+      {
+        "version": "1.20.0",
+        "fecha": "2026-12-06",
+        "cambio": "Bug del video rola_bug_2: al cambiar de canción deslizando la carátula, la carátula anterior reaparecía un instante antes del fundido (DEC-28). DEC-37 Primera release (v1.0.0, APK firmado con llave propia en GitHub Releases, README, etiquetas). Tarea 14."
       }
     ],
     "proposito": "Fuente de verdad del contexto, decisiones y restricciones de Rola, para personas y agentes de IA.",
@@ -202,15 +212,15 @@
       "invoca": "pantalla → operación"
     },
     "estadisticas": {
-      "nodos": 174,
-      "aristas": 304,
+      "nodos": 175,
+      "aristas": 306,
       "por_tipo": {
         "proyecto": 1,
         "objetivo": 4,
         "restriccion": 5,
         "actor": 3,
         "tecnologia": 20,
-        "decision": 36,
+        "decision": 37,
         "invariante": 11,
         "pregunta_abierta": 11,
         "fuera_de_alcance": 7,
@@ -230,7 +240,8 @@
       "10": "Widget: SCR-80 y fila «Agregar widget» en Ajustes; arreglos de letras (hecha, revisada 2026-12-05; falta probarla en el Redmi)",
       "11": "Correcciones finales y Maestro (hecha, revisada 2026-12-06). Cierre pendiente: pruebas de Brian, Maestro y «Cambiar letra» con el interruptor apagado.",
       "12": "Experiencia y cierre (hecha, revisada 2026-12-06)",
-      "13": "Movimiento: cascada, Reproduciendo, reproducir/pausa, corazón, borrado, entrar a listas, repetir/aleatorio, chips, DEC-36 barras (ver DEC-28 pulido_2026_12)"
+      "13": "Movimiento (hecha, revisada 2026-12-06; Brian debe juzgar las animaciones en el Redmi con perfil)",
+      "14": "Arreglo del deslizar carátula (video rola_bug_2) y primera release v1.0.0 (DEC-37)"
     }
   },
   "nodos": [
@@ -1900,10 +1911,12 @@
           "corazon": "Marcar: escala 0.6→1.25→1 con resorte (damping 0.45, ≈ 450 ms) + ráfaga de partículas 600 ms; desmarcar 250 ms sin ráfaga. Excepción al tope de 300 ms: es una celebración.",
           "borrado": "La fila sale con fundido + colapso de altura de 240 ms (EaseInOut) y las demás suben con resorte; «Deshacer» la devuelve en 250 ms. Aplica a quitar de la cola, quitar de una lista, letras descargadas (SCR-71) y canción borrada.",
           "entrar_a_lista": "Álbum, artista y lista (pantallas hijas) entran deslizando 24 dp desde la derecha con fundido en 280 ms y salen en 200 ms; con reducir movimiento, fundido de 100 ms. La raíz de Biblioteca no se mueve.",
-          "repetir_aleatorio": "Al tocar, el ícono hace un pulso de escala 1→0.85→1 con resorte y el fondo/color activo cambia en 200 ms. Repetir (OFF→ALL→ONE): el «1» aparece con escala 0.6→1 y fundido de 150 ms. Vibración ligera.",
+          "repetir_aleatorio": "Al tocar, el ícono hace un pulso de escala 1→0.85→1 con resorte y el color activo cambia en 200 ms (sin fondo ni punto, como Figma 36:1465). Repetir (OFF→ALL→ONE): el «1» aparece con escala 0.6→1 y fundido de 150 ms. Vibración ligera.",
           "chips": "Al cambiar de chip (Listas, Álbumes, Artistas, Canciones) el contenido hace fundido cruzado + desplazamiento horizontal de 16 dp hacia el lado del chip nuevo, 250 ms; el chip activo cambia de fondo en 200 ms. Sin cascada.",
           "barras_sonando": "Ver DEC-36.",
-          "reducir_movimiento": "Todo lo anterior queda en cambio instantáneo o fundido de ≤ 100 ms."
+          "reducir_movimiento": "Todo lo anterior queda en cambio instantáneo o fundido de ≤ 100 ms. La vibración ligera de repetir y aleatorio se mantiene (no es movimiento en pantalla). El ajuste se lee al dibujar el tema: si cambia con Rola abierta, se aplica al reabrirla.",
+          "implementado": "Tarea 13. Todos los valores viven en core/designsystem/Motion.kt (RolaMotion) para ajustarlos en una línea tras verlos en el Redmi. Reproduciendo no usa elemento compartido: ya crece desde la mini tarjeta (PlayerSheet). La cascada también la usan Inicio y Buscar. Barras: en Buscar usan primary y el título conserva el resaltado de la búsqueda.",
+          "deslizar_carátula": "Al cambiar de canción deslizando la carátula (o la mini tarjeta), la carátula que sale se va con el dedo y NO vuelve: no se vuelve a dibujar en el centro ni se funde. La nueva entra con fundido de 350 ms desde su sitio, igual que con los botones. Si el deslizamiento no llega al umbral, la carátula regresa con el resorte y no cambia nada. Detectado en el video rola_bug_2 (cuadros 10–11 a 24 fps: reaparecía al ~40 % de opacidad)."
         }
       }
     },
@@ -2065,6 +2078,13 @@
       "detalles": {
         "figma_nodo": "32:691 (oscuro) / 51:2428 (claro) y 34:1401 / 51:3969"
       }
+    },
+    {
+      "id": "DEC-37",
+      "tipo": "decision",
+      "nombre": "Primera release",
+      "descripcion": "Versión 1.0.0 (versionCode 1), etiqueta v1.0.0, APK Rola-1.0.0.apk firmado con una llave que genera Brian fuera del repositorio (keystore.properties y .jks siguen sin subirse, INV-03) y publicado en GitHub Releases con su suma SHA-256. Sin Play Store (RES-05, FDA-06). README en español en la raíz con el formato del README de End Security (problema que resuelve, responsabilidades con capturas, diagramas Mermaid, estructura interna y tablas de Room, decisiones técnicas, privacidad y límites, instalar con suma y huella, pruebas, cómo se construyó), imágenes en docs/readme/, docs/arquitectura.md, docs/bd/modelo-datos.md, docs/release/v1.0.0.md, descripción y etiquetas del repositorio y notas de la versión en ai/handoff/release/. Claude Code prepara y verifica; Brian es quien mezcla en main, crea la etiqueta y publica. La licencia del repositorio la decide Brian. Instalar la versión firmada sobre una de prueba exige desinstalar antes (otra firma) y borra los datos de esa copia. Se publica después de que Brian pruebe el Redmi.",
+      "estado": "propuesto"
     }
   ],
   "aristas": [
@@ -3616,6 +3636,16 @@
     {
       "de": "DEC-36",
       "a": "DEC-28",
+      "relacion": "depende_de"
+    },
+    {
+      "de": "DEC-37",
+      "a": "INV-03",
+      "relacion": "depende_de"
+    },
+    {
+      "de": "DEC-37",
+      "a": "RES-05",
       "relacion": "depende_de"
     }
   ]

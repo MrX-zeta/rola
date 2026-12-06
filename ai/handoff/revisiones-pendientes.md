@@ -111,3 +111,12 @@ Lo que necesita una decisión del dueño o revisión humana. Cuando se resuelva,
 - Sin revisar: las barras en tema claro (51:2428).
 - `RestorePlaybackTest` falló a veces en el emulador lleno (servicio en primer plano fuera de tiempo); pasó al repetirlo. Quedaron audios «Prueba …» en `Music/RolaPrueba` del emulador.
 - Propuestas al grafo en el reporte: DEC-28 `repetir_aleatorio` (solo color) y vibración con «reducir movimiento».
+
+### Tarea 13 (2026-12-06) · revisada
+- **Aprobada.** Todos los tiempos están en `core/designsystem/Motion.kt`.
+- **Pendiente de Brian en el Redmi con `perfil`:** juzgar cascada, cambio de canción en Reproduciendo, reproducir/pausa (el botón tarda ≈ 250 ms en volver), corazón, borrar con «Deshacer», entrar a una lista, repetir y aleatorio, chips, barras (con la música sonando y en pausa) y la fluidez con 2 000 canciones. Probar también con «Quitar animaciones».
+- Sin probar: barras en tema claro (51:2428).
+- **Decisión de Brian:** si repetir y aleatorio llevan un punto o fondo además del color (hoy solo cambian de color, como Figma).
+- `RestorePlaybackTest` falló dos veces en el emulador lleno (servicio en primer plano fuera de tiempo) y luego pasó 4 de 4; si vuelve a fallar con espacio libre, revisarlo.
+- Basura en el emulador: audios «Prueba … 1–4» en `Music/RolaPrueba`.
+
