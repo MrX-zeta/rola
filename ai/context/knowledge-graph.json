@@ -118,7 +118,7 @@
       {
         "version": "1.14.1",
         "fecha": "2026-12-05",
-        "cambio": "Widget: dos tamaños (4×2 y 4×1) con tres botones, carátula que se achica, botón principal con color de la carátula; frames de comparación en Figma."
+        "cambio": "Widget: dos tamaños (4×2 y 4×1) con tres botones, carátula que se achica, botón principal con color de la carátula; frames de comparación en Figma. Límites de altura (1–2 filas) y botones de 48 dp en 4×1."
       }
     ],
     "proposito": "Fuente de verdad del contexto, decisiones y restricciones de Rola, para personas y agentes de IA.",
@@ -563,7 +563,7 @@
       "id": "DEC-14",
       "tipo": "decision",
       "nombre": "Widget",
-      "descripcion": "Widget con Glance: carátula, título, anterior, reproducir/pausa, siguiente. «Agregar widget» usa requestPinAppWidget; es idempotente: si ya hay uno (AppWidgetManager.getAppWidgetIds), el botón dice «Ya está en tu inicio». Si el launcher no admite agregarlo desde la app, se muestran instrucciones. AJUSTE (2026-12-05, a partir de la prueba en el Redmi): dos tamaños, completo 4×2 y mediano 4×1, siempre con anterior, reproducir/pausa y siguiente. Al bajar el ancho primero se achica la carátula (122→86 dp en 4×2; 60→52 dp en 4×1; botones 36/44/36 en 4×1 angosto); nunca se muestran botones a medias. Contenido centrado en vertical. El botón de reproducir/pausa toma el color de la carátula como el mini reproductor (sin carátula, verde de marca). Figma: frames «Widget · tamaños (oscuro/claro)» 112:3470 / 112:3549.",
+      "descripcion": "Widget con Glance: carátula, título, anterior, reproducir/pausa, siguiente. «Agregar widget» usa requestPinAppWidget; es idempotente: si ya hay uno (AppWidgetManager.getAppWidgetIds), el botón dice «Ya está en tu inicio». Si el launcher no admite agregarlo desde la app, se muestran instrucciones. AJUSTE (2026-12-05, a partir de la prueba en el Redmi): dos tamaños, completo 4×2 y mediano 4×1, siempre con anterior, reproducir/pausa y siguiente. Al bajar el ancho primero se achica la carátula (122→86 dp en 4×2; 60→52 dp en 4×1; botones 36/44/36 en 4×1 angosto); nunca se muestran botones a medias. Contenido centrado en vertical. El botón de reproducir/pausa toma el color de la carátula como el mini reproductor (sin carátula, verde de marca). Figma: frames «Widget · tamaños (oscuro/claro)» 112:3470 / 112:3549. LÍMITES (2026-12-05): alto de una a dos filas, sin crecer más (evita el widget vacío); ancho = el de las 4 columnas de la pantalla (280–360 dp), sin encoger a 3 columnas. 4×1: fila de 73 dp, carátula 49 dp, anterior/siguiente con zona de 48 dp (INV-06) y reproducir 44 dp; el título se corta mucho en 280 dp (aceptado).",
       "estado": "decidido"
     },
     {
