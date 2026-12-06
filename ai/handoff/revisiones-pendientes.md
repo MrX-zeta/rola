@@ -91,3 +91,9 @@ Lo que necesita una decisión del dueño o revisión humana. Cuando se resuelva,
 - **Por decidir y arreglar en el cierre:** con el interruptor de LRCLIB apagado, «Cambiar letra» sigue visible y muestra «Sin conexión» (propuesta: ocultarlo). `RolaNavHost.kt` (896 líneas) se queda así hasta después del lanzamiento.
 - Emulador casi sin espacio (93 %): se cae en corridas largas.
 
+
+### Tarea 12 (2026-12-06)
+- Sin cambios de red ni de manifiesto. Esquema de Room nuevo (v4, tabla `search_recents`, migración automática que solo agrega la tabla).
+- Maestro sigue sin instalar: no se corrieron los flujos ni se agregó `buscar-recientes.yaml`.
+- Pendiente de Brian en el Redmi: cerrar la cola y las letras deslizando con el dedo; lo pendiente de la tarea 11.
+- Propuestas al grafo en el reporte: DEC-11 → SCR-60; esquema de `search_recents`.
