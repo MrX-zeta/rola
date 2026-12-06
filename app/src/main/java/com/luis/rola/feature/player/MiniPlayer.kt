@@ -6,7 +6,6 @@ import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
-import androidx.compose.animation.scaleIn
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
@@ -25,9 +24,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -47,7 +43,6 @@ import androidx.compose.ui.input.pointer.util.addPointerInputChange
 import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.layout.onPlaced
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -225,25 +220,7 @@ fun MiniCardContent(
                     overflow = TextOverflow.Ellipsis,
                 )
             }
-            IconButton(onToggle) {
-                Box(Modifier.size(44.dp).clip(CircleShape).background(c.play), Alignment.Center) {
-                    AnimatedContent(
-                        state.isPlaying,
-                        transitionSpec = {
-                            val entra = fadeIn(tween(RolaMotion.MEDIA))
-                            (if (reduce) entra else entra + scaleIn(tween(RolaMotion.MEDIA, easing = RolaMotion.EaseOut), 0.9f))
-                                .togetherWith(fadeOut(tween(RolaMotion.RAPIDA)))
-                        },
-                        label = "reproducir",
-                    ) { sonando ->
-                        Icon(
-                            painterResource(if (sonando) R.drawable.ic_pause else R.drawable.ic_play),
-                            stringResource(if (sonando) R.string.pausar else R.string.reproducir),
-                            tint = c.onPlay,
-                        )
-                    }
-                }
-            }
+            PlayButton(state.isPlaying, c, onToggle, size = 44.dp, icono = 24.dp)
         }
         val progreso = stringResource(R.string.progreso, formatDuration(state.positionMs), formatDuration(state.durationMs))
         // La línea avanza en cada cuadro solo en el dibujo (plan 006).

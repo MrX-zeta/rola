@@ -2,6 +2,13 @@ package com.luis.rola.feature.player
 
 import android.os.SystemClock
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -191,7 +198,7 @@ fun NowPlayingScreen(
                     )
                 }
                 ModeButton(
-                    if (state.repeat == Repeat.ONE) R.drawable.ic_repeat_one else R.drawable.ic_repeat,
+                    R.drawable.ic_repeat,
                     stringResource(
                         when (state.repeat) {
                             Repeat.OFF -> R.string.repetir_apagado
@@ -202,6 +209,7 @@ fun NowPlayingScreen(
                     state.repeat != Repeat.OFF,
                     c,
                     onRepeat,
+                    uno = state.repeat == Repeat.ONE,
                 )
             }
             Row(
@@ -216,7 +224,7 @@ fun NowPlayingScreen(
                     )
                     else -> stringResource(R.string.temporizador)
                 }
-                ModeButton(R.drawable.ic_timer, timerDesc, state.timer != SleepTimerOption.OFF, c, onOpenTimer)
+                ModeButton(R.drawable.ic_timer, timerDesc, state.timer != SleepTimerOption.OFF, c, onOpenTimer, responde = false)
                 IconButton(onOpenQueue) {
                     Icon(painterResource(R.drawable.ic_queue), stringResource(R.string.abrir_cola), tint = c.contentVariant)
                 }
@@ -275,11 +283,63 @@ private fun SwipeableCover(song: Song, hasNext: Boolean, onNext: () -> Unit, onP
     }
 }
 
-/** Botón de modo: [activo] con el acento de la portada; su descripción dice el estado (FR-016). */
+/**
+ * Botón de modo: [activo] con el acento de la portada; su descripción dice el estado (FR-016).
+ * Con [responde] (repetir y aleatorio): pulso, vibración ligera y color con transición (DEC-28 `repetir_aleatorio`).
+ * [uno]: el «1» de «repetir una», que entra creciendo encima del ícono; `null` si el botón no lo lleva.
+ */
 @Composable
-private fun ModeButton(icon: Int, description: String, activo: Boolean, c: CoverColors, onClick: () -> Unit) {
-    IconButton(onClick) {
-        Icon(painterResource(icon), description, tint = if (activo) c.accent else c.contentVariant)
+private fun ModeButton(
+    icon: Int,
+    description: String,
+    activo: Boolean,
+    c: CoverColors,
+    onClick: () -> Unit,
+    responde: Boolean = true,
+    uno: Boolean? = null,
+) {
+    val reduce = LocalReduceMotion.current
+    val haptic = LocalHapticFeedback.current
+    val scope = rememberCoroutineScope()
+    val pulso = remember { Animatable(1f) }
+    val tinte by animateColorAsState(
+        if (activo) c.accent else c.contentVariant,
+        tween(if (reduce) RolaMotion.REDUCIDA else RolaMotion.MODO_COLOR),
+        label = "modo",
+    )
+    IconButton({
+        onClick()
+        if (!responde) return@IconButton
+        haptic.performHapticFeedback(HapticFeedbackType.SegmentTick)
+        // Cada toque retoma desde la escala actual: toques seguidos no se encolan.
+        if (!reduce) {
+            scope.launch {
+                pulso.animateTo(RolaMotion.MODO_PULSO, tween(RolaMotion.MODO_PULSO_BAJA, easing = RolaMotion.EaseOut))
+                pulso.animateTo(1f, RolaMotion.resorte())
+            }
+        }
+    }) {
+        Box(
+            Modifier.graphicsLayer {
+                scaleX = pulso.value
+                scaleY = pulso.value
+            },
+        ) {
+            Icon(painterResource(icon), description, tint = tinte)
+            if (uno != null) {
+                AnimatedVisibility(
+                    uno,
+                    enter = if (reduce) {
+                        fadeIn(tween(RolaMotion.REDUCIDA))
+                    } else {
+                        fadeIn(tween(RolaMotion.UNO)) + scaleIn(tween(RolaMotion.UNO, easing = RolaMotion.EaseOut), RolaMotion.UNO_DESDE)
+                    },
+                    exit = fadeOut(tween(RolaMotion.RAPIDA)),
+                ) {
+                    Icon(painterResource(R.drawable.ic_repeat_digito), null, Modifier.testTag("repetir_uno"), tint = tinte)
+                }
+            }
+        }
     }
 }
 
@@ -304,24 +364,46 @@ private fun LyricsChip(onClick: () -> Unit, modifier: Modifier) {
     }
 }
 
+/**
+ * Reproducir/pausa de la mini tarjeta y Reproduciendo (DEC-28 `reproducir_pausa`): el ícono entra con fundido y
+ * crece; mientras se mantiene pulsado, el círculo baja con resorte y vuelve al soltar (sigue desde donde va).
+ * Con reducir movimiento: solo fundido corto, sin escala.
+ */
 @Composable
-internal fun PlayButton(isPlaying: Boolean, c: CoverColors, onToggle: () -> Unit, size: Dp = 80.dp) {
+internal fun PlayButton(isPlaying: Boolean, c: CoverColors, onToggle: () -> Unit, size: Dp = 80.dp, icono: Dp = size * 0.45f) {
     val reduce = LocalReduceMotion.current
-    IconButton(onToggle, Modifier.size(size)) {
-        Box(Modifier.size(size).clip(CircleShape).background(c.play), Alignment.Center) {
+    val toque = remember { MutableInteractionSource() }
+    val pulsado by toque.collectIsPressedAsState()
+    val escala by animateFloatAsState(if (pulsado && !reduce) RolaMotion.PULSADO else 1f, RolaMotion.resorte(), label = "pulsar")
+    // Objetivo táctil de al menos 48 dp (INV-06) aunque el círculo de la tarjeta sea de 44.
+    IconButton(onToggle, Modifier.size(maxOf(size, 48.dp)), interactionSource = toque) {
+        Box(
+            Modifier
+                .size(size)
+                .graphicsLayer {
+                    scaleX = escala
+                    scaleY = escala
+                }
+                .clip(CircleShape)
+                .background(c.play),
+            Alignment.Center,
+        ) {
             AnimatedContent(
                 isPlaying,
                 transitionSpec = {
-                    val entra = fadeIn(tween(RolaMotion.MEDIA))
-                    (if (reduce) entra else entra + scaleIn(tween(RolaMotion.MEDIA, easing = RolaMotion.EaseOut), 0.9f))
-                        .togetherWith(fadeOut(tween(RolaMotion.RAPIDA)))
+                    if (reduce) {
+                        fadeIn(tween(RolaMotion.REDUCIDA)) togetherWith fadeOut(tween(RolaMotion.REDUCIDA))
+                    } else {
+                        (fadeIn(tween(RolaMotion.ICONO)) + scaleIn(tween(RolaMotion.ICONO, easing = RolaMotion.EaseOut), RolaMotion.ICONO_DESDE))
+                            .togetherWith(fadeOut(tween(RolaMotion.RAPIDA)))
+                    }
                 },
                 label = "reproducir",
             ) { sonando ->
                 Icon(
                     painterResource(if (sonando) R.drawable.ic_pause else R.drawable.ic_play),
                     stringResource(if (sonando) R.string.pausar else R.string.reproducir),
-                    Modifier.size(size * 0.45f),
+                    Modifier.size(icono).testTag("reproducir_icono"), // dentro de la capa: las pruebas ven la escala
                     tint = c.onPlay,
                 )
             }

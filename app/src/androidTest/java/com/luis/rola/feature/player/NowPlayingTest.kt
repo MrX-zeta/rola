@@ -1,6 +1,11 @@
 package com.luis.rola.feature.player
 
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.test.getBoundsInRoot
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.performTouchInput
+import com.luis.rola.core.designsystem.LocalReduceMotion
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableLongStateOf
@@ -17,6 +22,7 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import com.luis.rola.core.data.Song
 import com.luis.rola.core.designsystem.RolaTheme
 import com.luis.rola.core.media.PlayerState
@@ -113,5 +119,50 @@ class NowPlayingTest {
         val verLetra = SemanticsMatcher("toque «Ver letra»") { it.config.getOrNull(SemanticsActions.OnClick)?.label == "Ver letra" }
         compose.onNode(verLetra and !hasText("Letra")).performClick() // la portada
         assertEquals(2, abiertas)
+    }
+
+    private fun montar(reduce: Boolean, estado: () -> PlayerState) = compose.setContent {
+        RolaTheme {
+            CompositionLocalProvider(LocalReduceMotion provides reduce) {
+                NowPlayingScreen(
+                    estado(), coloresDePrueba(), remember { mutableLongStateOf(0) },
+                    onClose = {}, onToggle = {}, onPrevious = {}, onNext = {}, onSeek = {},
+                    onShuffle = {}, onRepeat = {}, onOpenQueue = {}, onOpenTimer = {},
+                )
+            }
+        }
+    }
+
+    private fun ancho(tag: String) = compose.onNodeWithTag(tag, useUnmergedTree = true).getBoundsInRoot().let { (it.right - it.left).value }
+
+    /** Anchos del ícono de reproducir (dentro del círculo que se hunde) durante los primeros cuadros con el dedo apoyado. */
+    private fun anchosAlPulsar(reduce: Boolean): Pair<Float, List<Float>> {
+        montar(reduce) { PlayerState(current = cancion) }
+        val reposo = ancho("reproducir_icono")
+        compose.onNodeWithContentDescription("Reproducir").performTouchInput { down(center) }
+        return reposo to (1..10).map { compose.mainClock.advanceTimeBy(50); ancho("reproducir_icono") }
+    }
+
+    @Test
+    fun reproducirSeHundeAlPulsar() {
+        val (reposo, anchos) = anchosAlPulsar(reduce = false)
+        assertTrue("reposo $reposo, luego $anchos", anchos.last() < reposo)
+    }
+
+    @Test
+    fun conReducirMovimientoReproducirNoSeHunde() {
+        val (reposo, anchos) = anchosAlPulsar(reduce = true)
+        assertTrue("reposo $reposo, luego $anchos", anchos.all { it == reposo })
+    }
+
+    @Test
+    fun conReducirMovimientoElUnoDeRepetirNoCrece() {
+        var estado by mutableStateOf(PlayerState(current = cancion, repeat = Repeat.ALL))
+        montar(reduce = true) { estado }
+        compose.onNodeWithTag("repetir_uno", useUnmergedTree = true).assertDoesNotExist()
+        compose.mainClock.autoAdvance = false
+        estado = estado.copy(repeat = Repeat.ONE)
+        val anchos = (1..6).map { compose.mainClock.advanceTimeBy(16); ancho("repetir_uno") }
+        assertTrue("$anchos", anchos.all { it == anchos.last() })
     }
 }

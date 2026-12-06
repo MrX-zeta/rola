@@ -13,11 +13,11 @@ Las fases siguen el orden de commits de la tarea 13 (de lo más usado a lo menos
 
 ## Fase 2 · Reproducir/pausa, repetir y aleatorio (`feat(player)`)
 
-- [ ] T005 [US3] Agregar `Modifier.alPulsar(interactionSource, reduce)` (escala 0.92 con resorte al mantener, leída en `graphicsLayer`) en `core/designsystem/Motion.kt`
-- [ ] T006 [US3] Hacer de `PlayButton` el botón único (ícono con fundido + escala 0.8 → 1 en 180 ms, `alPulsar`) en `feature/player/NowPlayingScreen.kt` y usarlo en la mini tarjeta con 44 dp en `feature/player/MiniPlayer.kt`
-- [ ] T007 [P] [US3] Crear `app/src/main/res/drawable/ic_repeat_digito.xml` con solo el trazo del «1» de `ic_repeat_one`
-- [ ] T008 [US3] `ModeButton`: pulso 1 → 0.85 → 1 con resorte, color 200 ms, háptica ligera; repetir dibuja `ic_repeat` y el «1» en `AnimatedVisibility` (escala 0.6 → 1 + fundido 150 ms) en `feature/player/NowPlayingScreen.kt`
-- [ ] T009 [US3] Prueba Compose: con reducir movimiento, pulsar reproducir y tocar repetir no escala el ícono ni el botón, en `app/src/androidTest/java/com/luis/rola/feature/player/NowPlayingTest.kt`
+- [X] T005 [US3] Agregar `Modifier.alPulsar(interactionSource, reduce)` (escala 0.92 con resorte al mantener, leída en `graphicsLayer`) en `core/designsystem/Motion.kt`
+- [X] T006 [US3] Hacer de `PlayButton` el botón único (ícono con fundido + escala 0.8 → 1 en 180 ms, `alPulsar`) en `feature/player/NowPlayingScreen.kt` y usarlo en la mini tarjeta con 44 dp en `feature/player/MiniPlayer.kt`
+- [X] T007 [P] [US3] Crear `app/src/main/res/drawable/ic_repeat_digito.xml` con solo el trazo del «1» de `ic_repeat_one`
+- [X] T008 [US3] `ModeButton`: pulso 1 → 0.85 → 1 con resorte, color 200 ms, háptica ligera; repetir dibuja `ic_repeat` y el «1» en `AnimatedVisibility` (escala 0.6 → 1 + fundido 150 ms) en `feature/player/NowPlayingScreen.kt`
+- [X] T009 [US3] Prueba Compose: con reducir movimiento, pulsar reproducir y tocar repetir no escala el ícono ni el botón, en `app/src/androidTest/java/com/luis/rola/feature/player/NowPlayingTest.kt`
 
 ## Fase 3 · Reproduciendo (`feat(player)`)
 
