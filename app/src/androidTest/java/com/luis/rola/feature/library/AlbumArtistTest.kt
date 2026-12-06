@@ -64,7 +64,7 @@ class AlbumArtistTest {
         compose.setContent {
             RolaTheme { AlbumScreen(album, null, {}, {}, {}, { _, _ -> }, onGroupAction = { acciones += it }) }
         }
-        compose.onNodeWithText("Ana Vela · 2022 · 3 canciones · < 1 min").assertIsDisplayed()
+        compose.onNodeWithText("Ana Vela · 2022 · 3 canciones · 1 min").assertIsDisplayed() // DEC-34: nunca «< 1 min»
         opcionesDelGrupo("Ventanas")
         assertEquals(listOf(SongAction.AddToQueue, SongAction.AddToPlaylist), acciones)
     }

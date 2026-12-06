@@ -163,8 +163,6 @@
         <item quantity="many">Lista · %1$d canciones</item>
         <item quantity="other">Lista · %1$d canciones</item>
     </plurals>
-    <string name="minutos">%1$d min</string>
-    <string name="menos_de_un_minuto">&lt; 1 min</string>
     <string name="lista_vacia_titulo">Tu lista está vacía</string>
     <string name="lista_vacia_texto">Agrega canciones de tu biblioteca para empezar a escucharla.</string>
     <string name="favoritas_vacia_titulo">Aún no tienes favoritas</string>

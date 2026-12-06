@@ -38,6 +38,7 @@ import com.luis.rola.core.data.Song
 import com.luis.rola.core.designsystem.RolaSpacing
 import com.luis.rola.core.designsystem.RolaTheme
 import com.luis.rola.core.designsystem.pill
+import com.luis.rola.core.media.formatTotal
 import com.luis.rola.feature.library.MenuPlace
 import com.luis.rola.feature.library.SongAction
 import com.luis.rola.feature.library.SongItem
@@ -61,7 +62,6 @@ fun PlaylistScreen(
 ) {
     val c = MaterialTheme.colorScheme
     val nombre = if (isFavorites) stringResource(R.string.favoritas) else detail.name
-    val minutos = (detail.totalMs / 60_000).toInt()
     LazyColumn(Modifier.fillMaxSize().statusBarsPadding(), contentPadding = contentPadding) {
         item {
             Row(Modifier.fillMaxWidth().height(64.dp).padding(horizontal = RolaSpacing.xs), verticalAlignment = Alignment.CenterVertically) {
@@ -81,7 +81,7 @@ fun PlaylistScreen(
                     Text(nombre, style = MaterialTheme.typography.headlineMedium, color = c.onSurface, maxLines = 2, overflow = TextOverflow.Ellipsis)
                     Text(
                         pluralStringResource(R.plurals.resumen_lista, detail.songs.size, detail.songs.size) +
-                            if (minutos > 0) " · " + stringResource(R.string.minutos, minutos) else "",
+                            if (detail.songs.isNotEmpty()) " · " + formatTotal(detail.totalMs) else "",
                         style = MaterialTheme.typography.bodyMedium,
                         color = c.onSurfaceVariant,
                     )

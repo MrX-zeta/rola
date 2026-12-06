@@ -51,6 +51,7 @@ import com.luis.rola.core.designsystem.pill
 import com.luis.rola.core.designsystem.time
 import com.luis.rola.core.designsystem.timeSmall
 import com.luis.rola.core.media.formatDuration
+import com.luis.rola.core.media.formatTotal
 
 /** Detalle de álbum (SCR-24, Figma 33:836): portada, datos, Reproducir/Aleatorio y pistas en orden. Plana (DEC-27). */
 @Composable
@@ -66,12 +67,11 @@ fun AlbumScreen(
     onGroupAction: (SongAction) -> Unit = {},
 ) {
     val nombre = album.name ?: stringResource(R.string.album_desconocido)
-    val minutos = (album.durationMs / 60_000).toInt()
     val datos = listOfNotNull(
         album.artist ?: stringResource(R.string.artista_desconocido),
         album.year.takeIf { it > 0 }?.toString(),
         pluralStringResource(R.plurals.n_canciones, album.songs.size, album.songs.size),
-        if (minutos > 0) stringResource(R.string.minutos, minutos) else stringResource(R.string.menos_de_un_minuto),
+        formatTotal(album.durationMs),
     ).joinToString(" · ")
     DetailList(nombre, onBack, onGroupAction, contentPadding) {
         item { DetailHeader(album.songs.first(), 200.dp, MaterialTheme.shapes.large, nombre, datos) }
