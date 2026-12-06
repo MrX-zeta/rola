@@ -400,7 +400,7 @@ fun RolaNavHost(container: AppContainer) {
         val hijaSale: AnimatedContentTransitionScope<NavBackStackEntry>.() -> ExitTransition = { salidaHija(reduceMotion, hija) }
         // Al volver a una hija desde otra (álbum → artista), sin deslizar al revés: el fundido de siempre.
         val hijaVuelve: AnimatedContentTransitionScope<NavBackStackEntry>.() -> EnterTransition = {
-            fadeIn(tween(RolaMotion.MEDIA, easing = RolaMotion.EaseOut))
+            fadeIn(tween(if (reduceMotion) RolaMotion.REDUCIDA else RolaMotion.MEDIA, easing = RolaMotion.EaseOut))
         }
         NavHost(
             nav,
