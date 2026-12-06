@@ -1,5 +1,12 @@
 package com.luis.rola.navigation
 
+import androidx.compose.ui.unit.dp
+import androidx.navigation.NavBackStackEntry
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.ExitTransition
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.AnimatedContentTransitionScope
 import com.luis.rola.feature.lyrics.ChangeLyricsSheet
 import com.luis.rola.feature.lyrics.ChangeUi
 import com.luis.rola.feature.lyrics.LyricsScreen
@@ -386,6 +393,15 @@ fun RolaNavHost(container: AppContainer) {
             // Encima de la lista oculta: se lleva los toques para que no lleguen a las filas.
             if (!enBiblioteca) Box(Modifier.matchParentSize().pointerInput(Unit) {})
         }
+        // Lista, álbum y artista (DEC-28 `entrar_a_lista`): entran deslizando desde la derecha y al volver salen
+        // hacia ella; la pantalla de abajo solo se funde. La raíz de Biblioteca vive fuera y no se mueve.
+        val hija = with(LocalDensity.current) { RolaMotion.HIJA_DESPLAZA_DP.dp.roundToPx() }
+        val hijaEntra: AnimatedContentTransitionScope<NavBackStackEntry>.() -> EnterTransition = { entradaHija(reduceMotion, hija) }
+        val hijaSale: AnimatedContentTransitionScope<NavBackStackEntry>.() -> ExitTransition = { salidaHija(reduceMotion, hija) }
+        // Al volver a una hija desde otra (álbum → artista), sin deslizar al revés: el fundido de siempre.
+        val hijaVuelve: AnimatedContentTransitionScope<NavBackStackEntry>.() -> EnterTransition = {
+            fadeIn(tween(RolaMotion.MEDIA, easing = RolaMotion.EaseOut))
+        }
         NavHost(
             nav,
             startDestination = Destino.Inicio.ruta,
@@ -457,6 +473,9 @@ fun RolaNavHost(container: AppContainer) {
                         defaultValue = false
                     },
                 ),
+                enterTransition = hijaEntra,
+                popEnterTransition = hijaVuelve,
+                popExitTransition = hijaSale,
             ) { entrada ->
                 val args = requireNotNull(entrada.arguments)
                 val id = args.getLong("id")
@@ -493,7 +512,13 @@ fun RolaNavHost(container: AppContainer) {
                 }
             }
             // Detalles de álbum y artista (SCR-24, SCR-25), dentro del NavHost (DEC-28).
-            composable("$RUTA_ALBUM/{id}", listOf(navArgument("id") { type = NavType.LongType })) { entrada ->
+            composable(
+                "$RUTA_ALBUM/{id}",
+                listOf(navArgument("id") { type = NavType.LongType }),
+                enterTransition = hijaEntra,
+                popEnterTransition = hijaVuelve,
+                popExitTransition = hijaSale,
+            ) { entrada ->
                 val id = requireNotNull(entrada.arguments).getLong("id")
                 val todos = albumes ?: return@composable
                 val album = todos.find { it.id == id }
@@ -523,6 +548,9 @@ fun RolaNavHost(container: AppContainer) {
                         defaultValue = null
                     },
                 ),
+                enterTransition = hijaEntra,
+                popEnterTransition = hijaVuelve,
+                popExitTransition = hijaSale,
             ) { entrada ->
                 val nombre = entrada.arguments?.getString("nombre")
                 val todos = artistas ?: return@composable
@@ -739,6 +767,22 @@ fun RolaNavHost(container: AppContainer) {
         }
     }
     }
+}
+
+/** Entrada de lista, álbum o artista: [px] desde la derecha con fundido; con [reduce], solo fundido corto. */
+internal fun entradaHija(reduce: Boolean, px: Int): EnterTransition = if (reduce) {
+    fadeIn(tween(RolaMotion.REDUCIDA))
+} else {
+    fadeIn(tween(RolaMotion.HIJA_ENTRA, easing = RolaMotion.EaseOut)) +
+        slideInHorizontally(tween(RolaMotion.HIJA_ENTRA, easing = RolaMotion.EaseOut)) { px }
+}
+
+/** Al volver, la hija sale hacia la derecha, más rápido de lo que entró; con [reduce], solo fundido corto. */
+internal fun salidaHija(reduce: Boolean, px: Int): ExitTransition = if (reduce) {
+    fadeOut(tween(RolaMotion.REDUCIDA))
+} else {
+    fadeOut(tween(RolaMotion.HIJA_SALE, easing = RolaMotion.EaseOut)) +
+        slideOutHorizontally(tween(RolaMotion.HIJA_SALE, easing = RolaMotion.EaseOut)) { px }
 }
 
 /** Reproduciendo con Cola y la hoja del temporizador, dentro de la capa que crece desde la tarjeta. */

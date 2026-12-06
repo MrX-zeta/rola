@@ -51,8 +51,8 @@ Las fases siguen el orden de commits de la tarea 13 (de lo más usado a lo menos
 
 ## Fase 7 · Entrar a lista, álbum y artista (`feat(nav)`)
 
-- [ ] T028 [US5] Transiciones de entrada y de vuelta (24 dp + fundido, 280/200 ms; reducir movimiento 100 ms) en los `composable` de lista, álbum y artista de `navigation/RolaNavHost.kt`; la raíz de Biblioteca y el fundido entre pestañas no cambian
-- [ ] T029 [US5] Prueba Compose: con reducir movimiento la pantalla hija entra sin desplazarse, en `app/src/androidTest/java/com/luis/rola/navigation/SettingsNavigationTest.kt` o una nueva `ChildNavigationTest.kt`
+- [X] T028 [US5] Transiciones de entrada y de vuelta (24 dp + fundido, 280/200 ms; reducir movimiento 100 ms) en los `composable` de lista, álbum y artista de `navigation/RolaNavHost.kt`; la raíz de Biblioteca y el fundido entre pestañas no cambian
+- [X] T029 [US5] Prueba: con reducir movimiento la pantalla hija solo se funde (las transiciones se comparan como valores), en `app/src/test/java/com/luis/rola/navigation/ChildTransitionTest.kt`
 
 ## Fase 8 · Borrado (`feat(motion)`)
 
