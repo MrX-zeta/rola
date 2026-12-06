@@ -42,6 +42,8 @@ Brian vio que al achicar el widget se cortaba «Siguiente». Spec actualizada co
 
 **Vuelta al ajuste vertical (pedido de Brian, reemplaza «una sola fila»):** se revirtió `a341d10`: otra vez 4×2 por defecto, redimensionable solo en vertical de 1 a 2 filas (`maxResizeHeight="180dp"`); el ancho sigue fijo en 4 columnas porque en 3 no caben los tres botones (Brian eligió «solo vertical»). Spec FR-002 y Fase 11 (T032–T033). En el emulador: de 1 fila se estira a 2 y ahí se detiene (`t10-widget-tope-2-filas.png`), y vuelve a 1 fila.
 
+**4×1 por defecto (pedido de Brian: el 4×2 se veía muy vacío):** `minHeight` 40 dp y `targetCellHeight` 1; se sigue pudiendo estirar a 4×2 (spec FR-002, Fase 12, T034). En el emulador el selector ofrece «4 × 1». Un widget ya puesto en 4×2 no cambia solo: se achica con el asa de abajo.
+
 **Diferencias con Figma 112:3470 / 112:3549:**
 - Botones anterior/siguiente: zona de 48 dp sin hueco entre ellos (Figma: 44 + 4 dp, mismo ancho total en completo). En mediano Figma dibuja 40/36 dp; aquí son 48 por INV-06, así que a 280 dp el título queda más corto que en Figma.
 - En el Pixel Launcher la fila de 4×1 mide 73 dp (Figma 84): la carátula queda en 49 dp en lugar de 52.
