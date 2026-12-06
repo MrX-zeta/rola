@@ -54,6 +54,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.luis.rola.R
 import com.luis.rola.core.data.Song
+import com.luis.rola.core.designsystem.EqualizerBars
 import com.luis.rola.core.designsystem.LocalReduceMotion
 import com.luis.rola.core.designsystem.RolaSpacing
 import com.luis.rola.core.designsystem.timeSmall
@@ -129,7 +130,7 @@ fun QueueScreen(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Textos(current, Modifier.weight(1f), colors.accent, colors.contentVariant)
-                    Ecualizador(colors)
+                    EqualizerBars(colors.accent)
                 }
             }
             item(key = "siguen") { Etiqueta(stringResource(R.string.a_continuacion, filas.size)) }
@@ -254,15 +255,5 @@ private fun Textos(song: Song, modifier: Modifier, titulo: Color, artista: Color
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )
-    }
-}
-
-/** Tres barras fijas de Figma: marcan la que suena sin moverse (DEC-28: no decora). */
-@Composable
-private fun Ecualizador(colors: CoverColors) {
-    Row(horizontalArrangement = Arrangement.spacedBy(3.dp), verticalAlignment = Alignment.Bottom) {
-        listOf(10, 16, 8).forEach { h ->
-            Box(Modifier.width(3.dp).height(h.dp).clip(MaterialTheme.shapes.extraSmall).background(colors.accent))
-        }
     }
 }

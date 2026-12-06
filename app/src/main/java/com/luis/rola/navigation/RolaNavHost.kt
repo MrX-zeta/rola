@@ -49,6 +49,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.platform.LocalResources
 import com.luis.rola.core.data.Song
+import com.luis.rola.core.designsystem.LocalPlaying
 import com.luis.rola.core.designsystem.LocalReduceMotion
 import com.luis.rola.core.media.PlayerConnection
 import com.luis.rola.core.media.PlayerState
@@ -80,6 +81,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
@@ -331,6 +333,8 @@ fun RolaNavHost(container: AppContainer) {
         }
     }
 
+    // Las barras «sonando» (DEC-36) leen si suena; nadie más, así que pausar no recompone las pantallas.
+    CompositionLocalProvider(LocalPlaying provides playerState.isPlaying) {
     Box(Modifier.fillMaxSize().background(fondo)) {
         // Biblioteca vive fuera del NavHost y no se desmonta al cambiar de pestaña: desmontarla y rearmarla
         // ocupaba el hilo principal a media animación de la píldora (medido en T02d). Oculta sigue medida y
@@ -426,6 +430,7 @@ fun RolaNavHost(container: AppContainer) {
                     favoriteIds = favoriteIds,
                     contentPadding = PaddingValues(bottom = abajo),
                     recents = recientes,
+                    currentId = playerState.current?.id,
                     onRemoveRecent = { song ->
                         avisos.launch {
                             val deshacer = container.searchRecents.remove(song.id)
@@ -732,6 +737,7 @@ fun RolaNavHost(container: AppContainer) {
             // Colores de Figma (SCR-52): acción en primaryContainer.
             Snackbar(it, shape = MaterialTheme.shapes.small, actionColor = MaterialTheme.colorScheme.primaryContainer)
         }
+    }
     }
 }
 

@@ -193,13 +193,15 @@ private fun TrackItem(song: Song, numero: Int, isCurrent: Boolean, favorite: Boo
             overflow = TextOverflow.Ellipsis,
         )
         Text(formatDuration(song.durationMs), style = MaterialTheme.typography.timeSmall, color = c.onSurfaceVariant)
-        Box {
-            IconButton({ abierto = true }) {
-                Icon(painterResource(R.drawable.ic_more_vert), stringResource(R.string.opciones_de, song.title), tint = c.onSurfaceVariant)
-            }
-            SongMenu(abierto, MenuPlace.Library, favorite, onDismiss = { abierto = false }) {
-                abierto = false
-                onAction(it)
+        ConSonando(isCurrent) {
+            Box {
+                IconButton({ abierto = true }) {
+                    Icon(painterResource(R.drawable.ic_more_vert), stringResource(R.string.opciones_de, song.title), tint = c.onSurfaceVariant)
+                }
+                SongMenu(abierto, MenuPlace.Library, favorite, onDismiss = { abierto = false }) {
+                    abierto = false
+                    onAction(it)
+                }
             }
         }
     }

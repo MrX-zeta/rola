@@ -68,6 +68,7 @@ import com.luis.rola.core.designsystem.RolaSpacing
 import com.luis.rola.core.designsystem.elevado
 import com.luis.rola.core.designsystem.hundido
 import com.luis.rola.core.designsystem.pill
+import com.luis.rola.feature.library.ConSonando
 import com.luis.rola.feature.library.Cover
 import com.luis.rola.feature.library.MenuPlace
 import com.luis.rola.feature.library.SongAction
@@ -97,6 +98,7 @@ fun SearchScreen(
     recents: List<Song> = emptyList(),
     onRemoveRecent: (Song) -> Unit = {},
     onClearRecents: () -> Unit = {},
+    currentId: Long? = null,
 ) {
     val foco = remember { FocusRequester() }
     val focos = LocalFocusManager.current
@@ -113,7 +115,7 @@ fun SearchScreen(
         )
         SearchField(query, onQuery, foco)
         when {
-            query.isBlank() && recents.isNotEmpty() -> Recents(recents, abajo, onPlay, onRemoveRecent, onClearRecents)
+            query.isBlank() && recents.isNotEmpty() -> Recents(recents, abajo, onPlay, onRemoveRecent, onClearRecents, currentId)
             visibles == null -> {}
             visibles.isEmpty -> NoResults(visibles.query, abajo)
             else -> {
@@ -133,6 +135,7 @@ fun SearchScreen(
                         SongItem(
                             song,
                             isCurrent = false, // el color ya dice qué coincide
+                            sonando = song.id == currentId,
                             place = MenuPlace.Library,
                             favorite = song.id in favoriteIds,
                             onAction = { onSongAction(song, it) },
@@ -178,6 +181,7 @@ private fun Recents(
     onPlay: (Song) -> Unit,
     onRemove: (Song) -> Unit,
     onClear: () -> Unit,
+    currentId: Long?,
 ) {
     val c = MaterialTheme.colorScheme
     LazyColumn(Modifier.testTag("recientes"), contentPadding = contentPadding) {
@@ -199,8 +203,10 @@ private fun Recents(
         }
         items(recents, key = { it.id }) { song ->
             SongRow(song, isCurrent = false, trailing = {
-                IconButton({ onRemove(song) }) {
-                    Icon(painterResource(R.drawable.ic_close), stringResource(R.string.quitar_de_recientes, song.title), tint = c.onSurfaceVariant)
+                ConSonando(song.id == currentId) {
+                    IconButton({ onRemove(song) }) {
+                        Icon(painterResource(R.drawable.ic_close), stringResource(R.string.quitar_de_recientes, song.title), tint = c.onSurfaceVariant)
+                    }
                 }
             }) { onPlay(song) }
         }

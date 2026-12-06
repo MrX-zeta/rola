@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.DropdownMenu
@@ -33,6 +34,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.luis.rola.R
 import com.luis.rola.core.data.Song
+import com.luis.rola.core.designsystem.EqualizerBars
 import com.luis.rola.core.designsystem.RolaSpacing
 import com.luis.rola.core.designsystem.tile
 
@@ -85,7 +87,10 @@ fun SongRow(
     }
 }
 
-/** [SongRow] con ⋮ y pulsación larga que abren el menú de opciones (SCR-54). */
+/**
+ * [SongRow] con ⋮ y pulsación larga que abren el menú de opciones (SCR-54).
+ * [sonando]: la canción actual lleva las barras de DEC-36 junto al ⋮ (en Buscar, sin cambiar el color del título).
+ */
 @Composable
 fun SongItem(
     song: Song,
@@ -96,24 +101,40 @@ fun SongItem(
     modifier: Modifier = Modifier,
     subtitle: String? = null,
     title: AnnotatedString = AnnotatedString(song.title),
+    sonando: Boolean = isCurrent,
     onClick: () -> Unit,
 ) {
     var abierto by remember { mutableStateOf(false) }
     SongRow(song, isCurrent, modifier, onLongClick = { abierto = true }, subtitle = subtitle, trailing = {
-        Box {
-            IconButton({ abierto = true }) {
-                Icon(
-                    painterResource(R.drawable.ic_more_vert),
-                    stringResource(R.string.opciones_de, song.title),
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-            SongMenu(abierto, place, favorite, onDismiss = { abierto = false }) {
-                abierto = false
-                onAction(it)
+        ConSonando(sonando) {
+            Box {
+                IconButton({ abierto = true }) {
+                    Icon(
+                        painterResource(R.drawable.ic_more_vert),
+                        stringResource(R.string.opciones_de, song.title),
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+                SongMenu(abierto, place, favorite, onDismiss = { abierto = false }) {
+                    abierto = false
+                    onAction(it)
+                }
             }
         }
     }, title = title, onClick = onClick)
+}
+
+/**
+ * Barras «sonando» a la izquierda de [content] (un botón de 48 dp con ícono de 24): metidas en su margen
+ * interno para quedar a 4 dp del ícono (Figma 32:691). Sin [sonando], solo [content].
+ */
+@Composable
+fun ConSonando(sonando: Boolean, content: @Composable () -> Unit) {
+    if (!sonando) return content()
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        EqualizerBars(MaterialTheme.colorScheme.primary, Modifier.offset(x = 8.dp))
+        content()
+    }
 }
 
 /** Menú de opciones (SCR-54, Figma 35:1626). «Favorita» se suma por DEC-29 (no está en ese nodo). */

@@ -34,12 +34,12 @@ Las fases siguen el orden de commits de la tarea 13 (de lo más usado a lo menos
 
 ## Fase 5 · Barras «sonando» (`feat(player)`, `feat(library)`)
 
-- [ ] T017 [US1] Crear `EqualizerBars(color)` y `LocalPlaying` en `core/designsystem/EqualizerBars.kt` (Figma 32:691: 3 barras de 3 dp, separación 3 dp, esquina 1.5 dp; 4–16 dp; ciclos 800/950/1 100 ms `EaseInOut`; quietas a 10 dp en pausa o con reducir movimiento; dibujadas sin recomponer)
-- [ ] T018 [US1] Proveer `LocalPlaying` con `playerState.isPlaying` en `navigation/RolaNavHost.kt`
-- [ ] T019 [US1] Barras en la fila actual junto al ⋮ (a 4 dp del ícono) en `SongItem` de `feature/library/SongMenu.kt` y en `TrackItem` de `feature/library/AlbumScreen.kt`
-- [ ] T020 [US1] Buscar: pasar la canción actual y marcar resultados y recientes con barras `primary` sin cambiar el título, en `feature/search/SearchScreen.kt` y `navigation/RolaNavHost.kt`
-- [ ] T021 [US1] Cola: reemplazar el ecualizador fijo por `EqualizerBars(colors.accent)` en `feature/player/QueueScreen.kt`
-- [ ] T022 [US1] Prueba Compose: solo la fila actual tiene barras y con reducir movimiento no cambian de alto, en `app/src/androidTest/java/com/luis/rola/core/designsystem/EqualizerBarsTest.kt`
+- [X] T017 [US1] Crear `EqualizerBars(color)` y `LocalPlaying` en `core/designsystem/EqualizerBars.kt` (Figma 32:691: 3 barras de 3 dp, separación 3 dp, esquina 1.5 dp; 4–16 dp; ciclos 800/950/1 100 ms `EaseInOut`; quietas a 10 dp en pausa o con reducir movimiento; dibujadas sin recomponer)
+- [X] T018 [US1] Proveer `LocalPlaying` con `playerState.isPlaying` en `navigation/RolaNavHost.kt`
+- [X] T019 [US1] Barras en la fila actual junto al ⋮ (a 4 dp del ícono) en `SongItem` de `feature/library/SongMenu.kt` y en `TrackItem` de `feature/library/AlbumScreen.kt`
+- [X] T020 [US1] Buscar: pasar la canción actual y marcar resultados y recientes con barras `primary` sin cambiar el título, en `feature/search/SearchScreen.kt` y `navigation/RolaNavHost.kt`
+- [X] T021 [US1] Cola: reemplazar el ecualizador fijo por `EqualizerBars(colors.accent)` en `feature/player/QueueScreen.kt`
+- [X] T022 [US1] Prueba Compose: solo la fila actual tiene barras y con reducir movimiento no cambian de alto, en `app/src/androidTest/java/com/luis/rola/core/designsystem/EqualizerBarsTest.kt`
 - [ ] T023 [US1] `design-critique` de las barras (captura vs Figma 32:691 / 51:2428 / 34:1401 / 36:1590) y del estado activo de repetir y aleatorio; diferencias al reporte
 
 ## Fase 6 · Chips de Biblioteca (`feat(library)`)
