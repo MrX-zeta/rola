@@ -121,6 +121,7 @@ private fun Tarjeta(
     val hasNext by rememberUpdatedState(state.hasNext)
     val next by rememberUpdatedState(onNext)
     val previous by rememberUpdatedState(onPrevious)
+    val actual by rememberUpdatedState(song.id)
     val position = rememberPosition(state)
     // Los toques van en la caja de afuera, que no se mueve: la distancia se mide desde donde empezó el dedo,
     // empiece donde empiece (FR-018). Lo que se desplaza es el contenido de adentro.
@@ -164,10 +165,8 @@ private fun Tarjeta(
                             if (-total.y > 0f && swipeCommits(-total.y, -v.y, travel, density)) sheet!!.open(reduce, -v.y / travel) else sheet!!.cancel(reduce)
                         } else if (swipeCommits(total.x, v.x, travel, density) && (total.x > 0 || hasNext)) {
                             if (!reduce) offsetX.animateTo(sign(total.x) * travel, tween(200, easing = RolaMotion.EaseOut))
-                            if (total.x < 0) next() else previous()
-                            offsetX.snapTo(0f)
-                            entrada.snapTo(0f)
-                            entrada.animateTo(1f, tween(RolaMotion.MEDIA))
+                            val cambiar = if (total.x < 0) next else previous
+                            entrarTrasDeslizar(cambiar, { actual }, offsetX, entrada, if (reduce) RolaMotion.REDUCIDA else RolaMotion.MEDIA)
                         } else {
                             offsetX.animateTo(0f, RolaMotion.o(reduce, RolaMotion.resorte()))
                         }

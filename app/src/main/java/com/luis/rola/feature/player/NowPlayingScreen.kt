@@ -49,6 +49,8 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
@@ -261,6 +263,8 @@ private fun SwipeableCover(song: Song, hasNext: Boolean, onNext: () -> Unit, onP
     val entrada = remember { Animatable(1f) }
     var arrastre by remember { mutableFloatStateOf(0f) }
     var ancho by remember { mutableIntStateOf(1) }
+    val actual by rememberUpdatedState(song.id)
+    var deslizada by remember { mutableStateOf(false) }
     // Toques en la caja quieta y desplazamiento en la portada: la distancia no se mezcla con el movimiento.
     Box(
         modifier
@@ -276,26 +280,28 @@ private fun SwipeableCover(song: Song, hasNext: Boolean, onNext: () -> Unit, onP
                 onDragStopped = { v ->
                     if (swipeCommits(arrastre, v, ancho.toFloat(), density) && (arrastre > 0 || hasNext)) {
                         if (!reduce) offsetX.animateTo(sign(arrastre) * ancho, tween(200, easing = RolaMotion.EaseOut))
-                        if (arrastre < 0) onNext() else onPrevious()
-                        offsetX.snapTo(0f)
-                        entrada.snapTo(0f)
-                        entrada.animateTo(1f, tween(if (reduce) RolaMotion.REDUCIDA else RolaMotion.CARATULA))
+                        deslizada = true // la nueva entra sin fundido cruzado: la que salió no vuelve a dibujarse
+                        val cambiar = if (arrastre < 0) onNext else onPrevious
+                        entrarTrasDeslizar(cambiar, { actual }, offsetX, entrada, if (reduce) RolaMotion.REDUCIDA else RolaMotion.CARATULA)
+                        deslizada = false
                     } else {
                         offsetX.animateTo(0f, RolaMotion.o(reduce, RolaMotion.resorte()))
                     }
                 },
             ),
     ) {
-        // La carátula nueva entra con fundido cruzado sobre la anterior (DEC-28 `reproduciendo`).
-        Crossfade(
-            song,
-            Modifier.fillMaxSize().graphicsLayer {
-                translationX = offsetX.value
-                alpha = entrada.value
-            },
-            tween(if (reduce) RolaMotion.REDUCIDA else RolaMotion.CARATULA),
-            label = "caratula",
-        ) { s -> Cover(s, Modifier.fillMaxSize().testTag("caratula"), shape = MaterialTheme.shapes.extraLarge) }
+        val capa = Modifier.fillMaxSize().graphicsLayer {
+            translationX = offsetX.value
+            alpha = entrada.value
+        }
+        val caratula = @Composable { s: Song -> Cover(s, Modifier.fillMaxSize().testTag("caratula"), shape = MaterialTheme.shapes.extraLarge) }
+        // Con botones, la nueva entra con fundido cruzado sobre la anterior (DEC-28 `reproduciendo`); tras deslizar,
+        // la que salió ya no se dibuja: solo la actual, que entra con [entrada] (`deslizar_carátula`).
+        if (deslizada) {
+            Box(capa) { caratula(song) }
+        } else {
+            Crossfade(song, capa, tween(if (reduce) RolaMotion.REDUCIDA else RolaMotion.CARATULA), label = "caratula") { caratula(it) }
+        }
     }
 }
 

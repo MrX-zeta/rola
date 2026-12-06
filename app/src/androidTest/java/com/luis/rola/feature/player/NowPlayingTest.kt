@@ -28,6 +28,10 @@ import com.luis.rola.core.data.Song
 import com.luis.rola.core.designsystem.RolaTheme
 import com.luis.rola.core.media.PlayerState
 import com.luis.rola.core.media.Repeat
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.test.swipeLeft
+import androidx.compose.ui.test.swipeRight
+import kotlin.math.abs
 import org.junit.Rule
 import org.junit.Test
 
@@ -166,6 +170,53 @@ class NowPlayingTest {
         val anchos = (1..6).map { compose.mainClock.advanceTimeBy(16); ancho("repetir_uno") }
         assertTrue("$anchos", anchos.all { it == anchos.last() })
     }
+
+    /**
+     * Desliza la carátula hacia [izquierda] o derecha; el servicio contesta 100 ms después de que se pide la canción.
+     * Devuelve los bordes de reposo, los de cada cuadro mientras llega la nueva y los de cada cuadro después.
+     */
+    private fun deslizar(reduce: Boolean, izquierda: Boolean): Triple<Rect, List<List<Rect>>, List<List<Rect>>> {
+        var estado by mutableStateOf(PlayerState(current = cancion, hasNext = true))
+        var pedida = false
+        compose.setContent {
+            RolaTheme {
+                CompositionLocalProvider(LocalReduceMotion provides reduce) {
+                    NowPlayingScreen(
+                        estado, coloresDePrueba(), remember { mutableLongStateOf(0) },
+                        onClose = {}, onToggle = {}, onPrevious = { pedida = true }, onNext = { pedida = true }, onSeek = {},
+                        onShuffle = {}, onRepeat = {}, onOpenQueue = {}, onOpenTimer = {},
+                    )
+                }
+            }
+        }
+        val caratulas = { compose.onAllNodesWithTag("caratula", useUnmergedTree = true).fetchSemanticsNodes().map { it.boundsInRoot } }
+        val reposo = caratulas().single()
+        compose.mainClock.autoAdvance = false
+        compose.onNodeWithTag("caratula", useUnmergedTree = true).performTouchInput { if (izquierda) swipeLeft() else swipeRight() }
+        var cuadros = 0
+        while (!pedida && cuadros++ < 60) compose.mainClock.advanceTimeBy(16)
+        assertTrue("no se pidió la canción", pedida)
+        val esperando = (1..6).map { compose.mainClock.advanceTimeBy(16); caratulas() }
+        estado = estado.copy(current = Song(2, "Neón", "Ana Vela", null, 0))
+        val despues = (1..30).map { compose.mainClock.advanceTimeBy(16); caratulas() }
+        return Triple(reposo, esperando, despues)
+    }
+
+    /** La que salió no vuelve al centro mientras llega la nueva, y después solo se dibuja la nueva, en su sitio (DEC-28 `deslizar_carátula`). */
+    private fun laSalienteNoVuelve(reduce: Boolean, izquierda: Boolean) {
+        val (reposo, esperando, despues) = deslizar(reduce, izquierda)
+        if (!reduce) esperando.flatten().forEach { assertTrue("volvió al centro: $it", abs(it.left - reposo.left) > reposo.width / 2) }
+        despues.forEachIndexed { i, c -> assertEquals("cuadro $i: solo la nueva y en su sitio", listOf(reposo), c) }
+    }
+
+    @Test
+    fun alDeslizarALaIzquierdaLaSalienteNoVuelve() = laSalienteNoVuelve(reduce = false, izquierda = true)
+
+    @Test
+    fun alDeslizarALaDerechaLaSalienteNoVuelve() = laSalienteNoVuelve(reduce = false, izquierda = false)
+
+    @Test
+    fun conReducirMovimientoAlDeslizarLaSalienteNoVuelve() = laSalienteNoVuelve(reduce = true, izquierda = true)
 
     @Test
     fun conReducirMovimientoLaCaratulaNoSeMueveAlCambiarDeCancion() {

@@ -77,7 +77,7 @@ MVP = fases 1 y 5 (cascada y barras: lo que más se ve). Se entrega todo en un s
 
 ## Phase 9: Convergence
 
-- [ ] T037 Al confirmar el deslizamiento de la carátula en `feature/player/NowPlayingScreen.kt` (`SwipeableCover`), que la saliente no se vuelva a dibujar: queda oculta fuera de su sitio hasta que llega la canción nueva, el `Crossfade` no la mezcla con la nueva y esta entra con el fundido de 350 ms (100 ms con reducir movimiento); si no llega (anterior reinicia la misma), vuelve igual. Sin umbral, regresa con el resorte, per US2/AC1, FR-003 y DEC-28 `pulido_2026_12.deslizar_carátula` (contradicts)
-- [ ] T038 Lo mismo en la mini tarjeta (`Tarjeta` de `feature/player/MiniPlayer.kt`), per FR-014 (DEC-04) y DEC-28 `pulido_2026_12.deslizar_carátula` (contradicts)
-- [ ] T039 Con reducir movimiento, el fundido de la mini tarjeta tras el gesto dura 100 ms (hoy 150), per FR-012 (partial)
-- [ ] T040 Prueba Compose en `app/src/androidTest/java/com/luis/rola/feature/player/NowPlayingTest.kt`: tras confirmar el deslizamiento, en ningún cuadro la carátula saliente se dibuja cerca del centro, a la izquierda y a la derecha y con reducir movimiento, per SC-006 y FR-013 (missing)
+- [X] T037 Al confirmar el deslizamiento de la carátula en `feature/player/NowPlayingScreen.kt` (`SwipeableCover`), que la saliente no se vuelva a dibujar: queda oculta fuera de su sitio hasta que llega la canción nueva, el `Crossfade` no la mezcla con la nueva y esta entra con el fundido de 350 ms (100 ms con reducir movimiento); si no llega (anterior reinicia la misma), vuelve igual. Sin umbral, regresa con el resorte, per US2/AC1, FR-003 y DEC-28 `pulido_2026_12.deslizar_carátula` (contradicts)
+- [X] T038 Lo mismo en la mini tarjeta (`Tarjeta` de `feature/player/MiniPlayer.kt`), per FR-014 (DEC-04) y DEC-28 `pulido_2026_12.deslizar_carátula` (contradicts)
+- [X] T039 Con reducir movimiento, el fundido de la mini tarjeta tras el gesto dura 100 ms (hoy 150), per FR-012 (partial)
+- [X] T040 Prueba Compose en `app/src/androidTest/java/com/luis/rola/feature/player/NowPlayingTest.kt`: tras confirmar el deslizamiento, en ningún cuadro la carátula saliente se dibuja cerca del centro, a la izquierda y a la derecha y con reducir movimiento, per SC-006 y FR-013 (missing)

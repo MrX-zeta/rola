@@ -1,6 +1,7 @@
 package com.luis.rola.feature.player
 
 import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.gestures.Orientation
 import androidx.compose.foundation.gestures.draggable
 import androidx.compose.foundation.gestures.rememberDraggableState
@@ -9,6 +10,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.graphicsLayer
@@ -22,7 +24,9 @@ import com.luis.rola.core.designsystem.LocalReduceMotion
 import com.luis.rola.core.designsystem.RolaMotion
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.CoroutineStart
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeoutOrNull
 import kotlin.math.abs
 import kotlin.math.min
 import kotlin.math.sign
@@ -47,6 +51,20 @@ fun swipeCommits(offset: Float, velocity: Float, travel: Float, density: Float):
     val minima = SWIPE_VELOCIDAD_DP * density
     val distancia = min(SWIPE_FRACCION * travel, SWIPE_DISTANCIA_DP * density)
     return aFavor > -minima && (abs(offset) >= distancia || aFavor >= minima)
+}
+
+/**
+ * Tras confirmar un deslizamiento que cambia de canción (DEC-28 `deslizar_carátula`): la que sale deja de dibujarse
+ * ([entrada] a 0, [offset] donde quedó) hasta que [actual] cambia; entonces vuelve a su sitio y la nueva entra con un
+ * fundido de [fundidoMs]. Si no cambia (anterior reinicia la misma), vuelve igual tras medio segundo.
+ */
+suspend fun entrarTrasDeslizar(cambiar: () -> Unit, actual: () -> Long, offset: Animatable<Float, *>, entrada: Animatable<Float, *>, fundidoMs: Int) {
+    val antes = actual()
+    entrada.snapTo(0f)
+    cambiar()
+    withTimeoutOrNull(500) { snapshotFlow(actual).first { it != antes } }
+    offset.snapTo(0f)
+    entrada.animateTo(1f, tween(fundidoMs))
 }
 
 /**
