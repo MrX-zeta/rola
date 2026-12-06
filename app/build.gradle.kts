@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
@@ -15,13 +17,26 @@ android {
         minSdk = 30
         targetSdk = 37
         versionCode = 1
-        versionName = "0.1.0"
+        versionName = "1.0.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    // Llave de release fuera del repositorio (INV-03): sin keystore.properties, release queda sin firmar.
+    val firma = rootProject.file("keystore.properties")
+    if (firma.exists()) {
+        val llave = Properties().apply { firma.inputStream().use { load(it) } }
+        signingConfigs.create("release") {
+            storeFile = rootProject.file(llave.getProperty("storeFile"))
+            storePassword = llave.getProperty("storePassword")
+            keyAlias = llave.getProperty("keyAlias")
+            keyPassword = llave.getProperty("keyPassword")
+        }
+    }
+
     buildTypes {
         release {
+            signingConfig = signingConfigs.findByName("release")
             proguardFiles("proguard-rules.pro")
             optimization {
                 enable = true
