@@ -18,9 +18,9 @@
 
 Respondidas por la tarea 10 (Paso B2), salvo las cuatro últimas, que respondió Brian.
 
-- P: ¿Qué tamaño tiene? → R: 4×2 celdas por defecto, redimensionable a lo ancho, mínimo 3×2; tarjeta horizontal (FR-002).
+- P: ¿Qué tamaño tiene? → R: 4×2 celdas por defecto, redimensionable a lo ancho, mínimo 3×2; tarjeta horizontal (FR-002). *Reemplazada en la sesión del 2026-12-05 (tarde).*
 - P: ¿Qué estados muestra? → R: (1) canción actual sonando o en pausa; (2) sin canción actual pero con reproducción guardada (DEC-31): la última canción, y «Reproducir» la reanuda donde se quedó; (3) sin nada: «Elige una canción» y tocar abre Rola. Sin permiso de música, tocar abre Rola (FR-010 a FR-013).
-- P: ¿De qué color es? → R: sigue el tema de Ajustes (sistema/oscuro/claro); tarjeta con el color de superficie del contenedor y botón principal con el acento, como Figma; no toma el color de la carátula (PEND-08 A) (FR-003).
+- P: ¿De qué color es? → R: sigue el tema de Ajustes (sistema/oscuro/claro); tarjeta con el color de superficie del contenedor y botón principal con el acento, como Figma; no toma el color de la carátula (PEND-08 A) (FR-003). *Botón principal reemplazado en la sesión del 2026-12-05 (tarde).*
 - P: ¿Cuándo se actualiza? → R: al cambiar la canción, el estado o el tema; no por reloj; sin barra de progreso; carátula al tamaño real con respaldo (FR-030, FR-031, FR-014).
 - P: ¿Cómo funciona «Agregar widget»? → R: pide al inicio que lo agregue; si ya hay uno, dice «Ya está en tu inicio» y no pide otro; si el inicio no lo admite o no responde (HyperOS), hoja con los pasos; aviso al pedirlo (FR-041 a FR-043).
 - P: ¿Qué pide la accesibilidad? → R: «Anterior», «Reproducir», «Pausar», «Siguiente» como descripciones, objetivos ≥ 48 dp, tarjeta con la descripción de la canción (FR-050, FR-051).
@@ -28,6 +28,11 @@ Respondidas por la tarea 10 (Paso B2), salvo las cuatro últimas, que respondió
 - P: Con el widget ya puesto, ¿qué hace la fila «Ya está en tu inicio» al tocarla? → R: muestra el aviso «Ya está en tu inicio» sin pedir otro; la flecha cambia por una palomita (FR-042).
 - P: Si el inicio acepta la petición pero no muestra nada (HyperOS), ¿cómo se llega a los pasos? → R: el aviso «Confirma en tu inicio» trae la acción «Ver pasos», que abre la hoja; si el sistema rechaza la petición, la hoja sale directo (FR-041, FR-043).
 - P: Sin nada reproducido, ¿se ven los botones? → R: no; símbolo de Rola en lugar de la carátula, «Elige una canción» y «Toca para abrir Rola»; toda la tarjeta abre la app (FR-012).
+
+### Sesión 2026-12-05 (tarde) · tras probar en el Redmi (grafo 1.14.1, Figma 112:3470 y 112:3549)
+
+- P: Al achicarlo se corta «Siguiente», ¿qué tamaños hay? → R: solo dos, completo 4×2 y mediano 4×1, siempre con los tres botones. Si baja el ancho, primero se achica la carátula (completo: 122 dp a 360 dp de ancho, 86 dp a 280; mediano: 60 y 52 dp); nunca se ven botones a medias. Contenido centrado en vertical, sin hueco abajo; el mediano no lleva logo (FR-001, FR-002).
+- P: ¿De qué color es el botón principal? → R: el de la carátula, como el mini reproductor; sin carátula, el lima de la marca; el ícono con contraste suficiente (PEND-08 ampliado) (FR-003).
 
 ## Escenarios de usuario y pruebas *(obligatorio)*
 
@@ -122,9 +127,9 @@ En Ajustes quiero un atajo que ponga el widget en mi inicio o me diga cómo hace
 
 **Tarjeta (SCR-80, DEC-14)**
 
-- **FR-001**: El widget DEBE mostrar una tarjeta horizontal con, de izquierda a derecha: carátula cuadrada de esquinas redondeadas; título y artista; y debajo de ellos, los botones «Anterior», «Reproducir/Pausar» (principal, más grande y con el color de acento) y «Siguiente»; con el símbolo pequeño de Rola arriba a la derecha, como Figma.
-- **FR-002**: El tamaño por defecto DEBE ser 4×2 celdas, redimensionable a lo ancho, con mínimo de 3×2.
-- **FR-003**: La tarjeta DEBE usar los colores del tema elegido en Ajustes (sistema/oscuro/claro) y NO el color de la carátula (DEC-15, PEND-08 A).
+- **FR-001**: El widget DEBE mostrar una tarjeta horizontal con, de izquierda a derecha: carátula cuadrada de esquinas redondeadas; título y artista; y los botones «Anterior», «Reproducir/Pausar» (principal, más grande) y «Siguiente». En completo (4×2) los botones van debajo del título y el símbolo pequeño de Rola arriba a la derecha; en mediano (4×1) los botones van a la derecha del título y no hay símbolo. El contenido va centrado en vertical (Figma 112:3470 / 112:3549).
+- **FR-002**: El widget DEBE tener solo dos tamaños: completo 4×2 (por defecto) y mediano 4×1. Si el ancho baja, primero se achica la carátula (completo 122 → 86 dp; mediano 60 → 52 dp); los tres botones se ven siempre enteros.
+- **FR-003**: La tarjeta DEBE usar los colores del tema elegido en Ajustes (sistema/oscuro/claro). Solo el botón reproducir/pausa toma el color de la carátula, como el mini reproductor; sin carátula, el lima de la marca; su ícono con contraste suficiente (PEND-08 ampliado).
 - **FR-004**: Título y artista DEBEN mostrarse en una línea cada uno, cortados con «…» si no caben.
 
 **Estados**

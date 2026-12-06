@@ -77,3 +77,12 @@ Rutas cortas: `java/` = `app/src/main/java/com/luis/rola/`, `test/` = `app/src/t
 ## Estrategia
 
 MVP = Fases 1–3 (el widget que muestra y controla). Luego US2 (verificación), US3 (estado vacío) y US4 (Ajustes). Commits atómicos por fase: dependencia, base, widget, estado vacío, fila de Ajustes.
+
+## Phase 8: Convergence
+
+- [X] T022 Limitar el widget a dos tamaños, completo 4×2 y mediano 4×1 (alto redimensionable, ancho fijo de 4 celdas) en `res/xml/rola_widget_info.xml` per FR-002 / grafo 1.14.1 (contradicts)
+- [X] T023 Calcular el diseño con el tamaño real (`SizeMode.Exact`) en `java/feature/widget/RolaWidget.kt`: completo con carátula de 122 dp que se achica al bajar el ancho (86 dp a 280 dp), mediano con carátula de 60/52 dp, título y artista con «…», tres botones de 48 dp siempre enteros y sin logo; contenido centrado en vertical per FR-001, FR-050 / Figma 112:3470 y 112:3549 (missing)
+- [X] T024 Pintar el botón reproducir/pausa con el color de la carátula como el mini reproductor (`coverColors`), lima sin carátula, ícono con contraste per FR-003 / PEND-08 ampliado (contradicts)
+- [X] T025 Actualizar en `spec.md` FR-001, FR-002, FR-003 y las aclaraciones con lo del grafo 1.14.1 per FR-001–FR-003 (partial)
+- [X] T026 [P] `test/feature/widget/`: pruebas del cálculo de tamaños (360 y 280 dp, 4×2 y 4×1) per FR-050 (missing)
+- [X] T027 Probar a mano a 360 y 280 dp de ancho, en 4×2 y 4×1, oscuro y claro; capturas y reporte per T020 (missing)
