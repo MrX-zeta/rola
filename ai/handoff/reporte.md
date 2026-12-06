@@ -38,6 +38,8 @@ Brian vio que al achicar el widget se cortaba «Siguiente». Spec actualizada co
 
 **Límites de tamaño (aprobado por Brian; Figma actualizado: 4×1 de 73 dp, carátula 49, anterior/siguiente 48, reproducir 44):** spec al día con `/speckit-converge` (Fase 9, T028–T029). Alto de una a dos filas: `maxResizeHeight="180dp"` en `rola_widget_info.xml`. Con 250 dp el Pixel Launcher dejaba llegar a 3 filas (redondea hacia arriba); con 180 dp se detiene en 2 al arrastrar hasta abajo (`t10-widget-tope-2-filas.png`). El ancho no se redimensiona (`resizeMode="vertical"`, solo asas arriba y abajo): siempre las 4 columnas. En 4×2 el contenido va centrado y la carátula escala con el alto (ya lo hacía `widgetLayout`). Falta ver en el Redmi que el tope también sea de 2 filas (su celda puede medir distinto).
 
+**Una sola fila (pedido de Brian, reemplaza los límites de arriba):** el widget queda solo en 4×1. `rola_widget_info.xml`: `minHeight` 40 dp, `targetCellHeight` 1 y `resizeMode="none"` (spec FR-002 y Fase 10, T030–T031). En el emulador, agregado desde Ajustes, entra como 4×1 (`t10-widget-una-fila.png`). Límite del inicio: un widget que ya estaba en 4×2 conserva su tamaño y no se puede achicar (el Pixel Launcher no muestra asas porque el alto actual supera el máximo); hay que quitarlo y volver a agregarlo. Probé dejar redimensionar en vertical con tope de 60 dp para poder achicarlo, pero tampoco muestra asas, así que lo dejé en `none`. El código de 4×2 en `widgetLayout` queda sin uso salvo en inicios que ignoren el tamaño; no lo borré.
+
 **Diferencias con Figma 112:3470 / 112:3549:**
 - Botones anterior/siguiente: zona de 48 dp sin hueco entre ellos (Figma: 44 + 4 dp, mismo ancho total en completo). En mediano Figma dibuja 40/36 dp; aquí son 48 por INV-06, así que a 280 dp el título queda más corto que en Figma.
 - En el Pixel Launcher la fila de 4×1 mide 73 dp (Figma 84): la carátula queda en 49 dp en lugar de 52.
@@ -57,7 +59,7 @@ Brian vio que al achicar el widget se cortaba «Siguiente». Spec actualizada co
 - **Redmi (HyperOS, `com.miui.home`), `perfil`:** el widget se agrega y ya carga (lo confirmó Brian tras el arreglo de R8). No pude tocar el inicio por adb: HyperOS bloquea la inyección de toques. Los botones con la app cerrada en el Redmi quedan para Brian.
 
 ## Capturas (`ai/handoff/capturas/`)
-`t10-widget` (4×2, 360 dp), `t10-widget-280`, `t10-widget-mediano-360`, `t10-widget-mediano-280`, `t10-widget-claro` (4×1 claro), `t10-widget-tope-2-filas`, `t10-widget-sin-nada` (diseño anterior), `t10-ajustes-widget`, `t10-pasos-widget`.
+`t10-widget` (4×2, 360 dp), `t10-widget-280`, `t10-widget-mediano-360`, `t10-widget-mediano-280`, `t10-widget-claro` (4×1 claro), `t10-widget-tope-2-filas`, `t10-widget-una-fila`, `t10-widget-sin-nada` (diseño anterior), `t10-ajustes-widget`, `t10-pasos-widget`.
 
 ## Crítica de diseño (SCR-80 y fila de Ajustes)
 - **Lo que funciona:** jerarquía clara (carátula → título → botón principal en acento); colores del tema, no de la carátula (PEND-08 A); fila de Ajustes igual a Figma 40:1781; hoja de pasos legible.
