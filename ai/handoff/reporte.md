@@ -44,6 +44,13 @@ Brian vio que al achicar el widget se cortaba «Siguiente». Spec actualizada co
 
 **4×1 por defecto (pedido de Brian: el 4×2 se veía muy vacío):** `minHeight` 40 dp y `targetCellHeight` 1; se sigue pudiendo estirar a 4×2 (spec FR-002, Fase 12, T034). En el emulador el selector ofrece «4 × 1». Un widget ya puesto en 4×2 no cambia solo: se achica con el asa de abajo.
 
+**Tope de 2 filas en dos capas (Redmi dejaba estirar a ~3 filas):** spec FR-002 y Fase 13 (T035–T038).
+1. `rola_widget_info.xml`: `maxResizeHeight` 180 dp, `resizeMode="horizontal|vertical"` y `minResizeWidth` 250 dp (no baja de 4 columnas). El 4×1 por defecto no cambia.
+2. Si el inicio lo ignora: `altoTarjeta()` limita la tarjeta a `ALTO_MAXIMO` = 230 dp (2 filas del Pixel ≈ 223 dp), alineada arriba; el resto es transparente y sin clic, así que no tapa nada. Prueba JUnit `laTarjetaNoPasaDeDosFilas`.
+- Emulador: con un APK de prueba sin `maxResizeHeight` estiré el widget a ~4 filas: la tarjeta se queda arriba con el alto de 2 filas y abajo se ve el fondo (`t10-widget-tope-mas-de-2-filas.png`). Con el APK final se detiene en 2 filas.
+- Redmi: el widget de Brian mide 353 × 86 dp (1 fila). No pude estirarlo: HyperOS sigue bloqueando los toques por adb. **Falta que Brian lo estire hacia abajo.** Si en su inicio 2 filas miden más de 230 dp, la tarjeta de 4×2 quedaría con aire abajo y habría que subir `ALTO_MAXIMO` (es un valor fijo, no el de cada inicio).
+- Unitarias: 145, 0 fallos. Lint: 0 errores.
+
 **Diferencias con Figma 112:3470 / 112:3549:**
 - Botones anterior/siguiente: zona de 48 dp sin hueco entre ellos (Figma: 44 + 4 dp, mismo ancho total en completo). En mediano Figma dibuja 40/36 dp; aquí son 48 por INV-06, así que a 280 dp el título queda más corto que en Figma.
 - En el Pixel Launcher la fila de 4×1 mide 73 dp (Figma 84): la carátula queda en 49 dp en lugar de 52.
@@ -63,7 +70,7 @@ Brian vio que al achicar el widget se cortaba «Siguiente». Spec actualizada co
 - **Redmi (HyperOS, `com.miui.home`), `perfil`:** el widget se agrega y ya carga (lo confirmó Brian tras el arreglo de R8). No pude tocar el inicio por adb: HyperOS bloquea la inyección de toques. Los botones con la app cerrada en el Redmi quedan para Brian.
 
 ## Capturas (`ai/handoff/capturas/`)
-`t10-widget` (4×2, 360 dp), `t10-widget-280`, `t10-widget-mediano-360`, `t10-widget-mediano-280`, `t10-widget-claro` (4×1 claro), `t10-widget-tope-2-filas`, `t10-widget-una-fila`, `t10-widget-sin-nada` (diseño anterior), `t10-ajustes-widget`, `t10-pasos-widget`.
+`t10-widget` (4×2, 360 dp), `t10-widget-280`, `t10-widget-mediano-360`, `t10-widget-mediano-280`, `t10-widget-claro` (4×1 claro), `t10-widget-tope-2-filas`, `t10-widget-una-fila`, `t10-widget-tope-mas-de-2-filas`, `t10-widget-sin-nada` (diseño anterior), `t10-ajustes-widget`, `t10-pasos-widget`.
 
 ## Crítica de diseño (SCR-80 y fila de Ajustes)
 - **Lo que funciona:** jerarquía clara (carátula → título → botón principal en acento); colores del tema, no de la carátula (PEND-08 A); fila de Ajustes igual a Figma 40:1781; hoja de pasos legible.
