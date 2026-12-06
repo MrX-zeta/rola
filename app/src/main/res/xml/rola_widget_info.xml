@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Widget SCR-80: completo 4×2 por defecto o mediano 4×1; ancho fijo de 4 celdas, alto de una a dos filas (2 filas del Pixel ≈ 223 dp, 3 ≈ 335), sin actualización por reloj (FR-002, FR-030). -->
+<!-- Widget SCR-80: mediano 4×1 por defecto, se puede estirar a completo 4×2; ancho fijo de 4 celdas, alto de una a dos filas (2 filas del Pixel ≈ 223 dp, 3 ≈ 335), sin actualización por reloj (FR-002, FR-030). -->
 <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
     android:description="@string/widget_descripcion"
     android:initialLayout="@layout/widget_cargando"
     android:minWidth="250dp"
-    android:minHeight="110dp"
+    android:minHeight="40dp"
     android:minResizeHeight="40dp"
     android:maxResizeHeight="180dp"
     android:resizeMode="vertical"
     android:targetCellWidth="4"
-    android:targetCellHeight="2"
+    android:targetCellHeight="1"
     android:updatePeriodMillis="0"
     android:widgetCategory="home_screen" />
