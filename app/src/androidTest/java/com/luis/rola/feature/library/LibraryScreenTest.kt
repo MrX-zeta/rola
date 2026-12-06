@@ -67,6 +67,9 @@ class LibraryScreenTest {
         compose.onNodeWithText("Brillo").assertIsDisplayed()
         compose.onNodeWithText("Calle ocho").assertIsDisplayed()
         compose.onNodeWithText("Artista desconocido").assertIsDisplayed()
+        // El encabezado va arriba de la lista, no encima de sus filas.
+        val encabezado = compose.onNodeWithText("3 canciones · Título A–Z").getUnclippedBoundsInRoot()
+        assertTrue(encabezado.bottom <= compose.onNodeWithText("Agua de mar").getUnclippedBoundsInRoot().top)
     }
 
     @Test

@@ -222,7 +222,7 @@ fun LibraryScreen(
                     { i -> scope.launch { listaArtistas.scrollToItem(i) } },
                 ) { ArtistsTab(artists, listaArtistas, onOpenArtist, { primera }, reloj, contentPadding) }
             }
-            else -> {
+            else -> Column { // AnimatedContent apila en un Box: el encabezado va arriba de la lista
                 Row(Modifier.padding(start = RolaSpacing.lg, end = RolaSpacing.xs), verticalAlignment = Alignment.CenterVertically) {
                     Text(
                         pluralStringResource(R.plurals.resumen_canciones, songs.size, songs.size, sortSummary(sort)),
