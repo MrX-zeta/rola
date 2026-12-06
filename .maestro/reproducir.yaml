@@ -1,0 +1,17 @@
+# Toca una canción, aparece la mini tarjeta, abre Reproduciendo, pausa y vuelve.
+# Requiere: versión debug, onboarding hecho y la música de prueba escaneada (incluye «Agua de mar»).
+appId: com.luis.rola
+---
+- launchApp
+- tapOn: "Biblioteca"
+- scrollUntilVisible:
+    element: "Agua de mar"
+- tapOn: "Agua de mar"
+- assertVisible: "Pausar"
+# La mini tarjeta abre Reproduciendo.
+- tapOn: "Ana Vela"
+- assertVisible: "Cerrar reproductor"
+- tapOn: "Pausar"
+- assertVisible: "Reproducir"
+- tapOn: "Cerrar reproductor"
+- assertVisible: "Biblioteca"
