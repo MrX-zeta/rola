@@ -231,4 +231,4 @@ Proyecto personal, sin fines comerciales.
 
 **Créditos:** letras de [LRCLIB](https://lrclib.net) y tipografías [[verificar las que la app incluye en res/font y su licencia]]. Las librerías de terceros y sus licencias aparecen dentro de la app, en Ajustes › Licencias.
 
-**Licencia:** [[MIT o la que decida Brian; si no hay LICENSE, deja «Por definir»]]. Ver [LICENSE](LICENSE).
+**Licencia:** MIT. Ver [LICENSE](LICENSE).
