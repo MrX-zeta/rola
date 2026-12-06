@@ -21,9 +21,30 @@ Spec Kit completo. Commit `9138d47 docs(spec): 009 widget`. Respuestas de Brian:
 
 **Fallo encontrado en el Redmi y corregido:** con `perfil` el widget se quedaba cargando para siempre, con el indicador de Glance en color dinámico (naranja). Causa: Glance 1.2.0 trae WorkManager 2.7.1, cuya regla de R8 guarda la clase `OverwritingInputMerger` pero no su constructor; R8 lo quita y WorkManager no puede dibujar el widget (`InstantiationException` en el registro). En debug no pasa porque no hay R8. Arreglo: una regla en `app/proguard-rules.pro` (WorkManager 2.10 ya la trae; no agregué la dependencia). Además, la vista inicial ya no es la de Glance: `layout/widget_cargando.xml` dibuja la tarjeta con la paleta (sigue el modo del sistema), el hueco con la marca y dos barras quietas de esqueleto.
 
+## Ajuste tras la prueba en el Redmi · dos tamaños (grafo 1.14.1)
+Brian vio que al achicar el widget se cortaba «Siguiente». Spec actualizada con `/speckit-converge` (Fase 8, T022–T027; FR-001, FR-002, FR-003 y aclaraciones al día). Commits: `242c528 docs(spec)` y `af8ec8f fix(widget)`.
+- **Dos tamaños:** completo 4×2 (por defecto) y mediano 4×1. Solo se redimensiona en alto (`resizeMode="vertical"`, `minResizeHeight` 40 dp); el ancho es el de 4 celdas del inicio.
+- **Se achica la carátula, nunca los botones:** `widgetLayout(ancho, alto)` con `SizeMode.Exact`. Completo: carátula = ancho − 194 dp, entre 56 y 122 (122 a 360, 86 a 280). Mediano (alto < 130 dp): 60 a 360, 52 a 280, sin logo, título y artista con «…». Botones 48 + 52 + 48 dp en completo, 48 × 3 en mediano (círculo de 44). Contenido centrado en vertical. Pruebas JUnit de las medidas (`WidgetLayoutTest`).
+- **Botón principal con el color de la carátula:** reutiliza `coverColors()` del mini reproductor (mismo cálculo, oscuro y claro, ícono con contraste ≥ 4.5:1); sin carátula, lima con ícono oscuro (PEND-08 ampliado).
+- **Vista inicial:** carátula de 56 dp para que quepa también en 4×1.
+
+**Prueba en el emulador (`perfil`, Pixel Launcher):**
+| Tamaño | Ancho real | Carátula | Resultado |
+|---|---|---|---|
+| 4×2 | 360 dp | 122 dp | tres botones enteros, centrado (`t10-widget.png`) |
+| 4×2 | 281 dp (densidad 746) | 87 dp | «Siguiente» entero dentro de la tarjeta (`t10-widget-280.png`) |
+| 4×1 | 360 dp | 60 dp | sin logo, botón con color de la carátula (`t10-widget-mediano-360.png`, claro: `t10-widget-claro.png`) |
+| 4×1 | 281 dp | 49 dp (limitada por el alto de 73 dp de la fila) | título «Artist…» cortado, tres botones enteros (`t10-widget-mediano-280.png`) |
+
+**Diferencias con Figma 112:3470 / 112:3549:**
+- Botones anterior/siguiente: zona de 48 dp sin hueco entre ellos (Figma: 44 + 4 dp, mismo ancho total en completo). En mediano Figma dibuja 40/36 dp; aquí son 48 por INV-06, así que a 280 dp el título queda más corto que en Figma.
+- En el Pixel Launcher la fila de 4×1 mide 73 dp (Figma 84): la carátula queda en 49 dp en lugar de 52.
+- La tarjeta de 4×2 del Pixel mide ~223 dp de alto; el contenido va centrado, así que el aire queda repartido arriba y abajo.
+- No hay tope de alto: si un inicio deja estirarla a 3 filas, se ve el completo centrado.
+
 ## Comprobaciones reales
-- `.\gradlew :app:assembleDebug :app:assemblePerfil :app:testDebugUnitTest :app:lintDebug`: **BUILD SUCCESSFUL**. Unitarias: **141, 0 fallos**. Lint: **0 errores, 17 avisos** (los del widget: `targetCellWidth/Height` solo cuentan desde API 31, se compensa con `minWidth`/`minHeight`; corregí `DisableBaselineAlignment`).
-- Compose e instrumentadas (`connectedDebugAndroidTest`, solo emulador): **122 de 122** en el emulador (todas las de `androidTest`), 0 fallos.
+- `.\gradlew :app:assembleDebug :app:assemblePerfil :app:testDebugUnitTest :app:lintDebug`: **BUILD SUCCESSFUL**. Unitarias: **144, 0 fallos** (con el ajuste). Lint: **0 errores, 17 avisos** (los del widget: `targetCellWidth/Height` solo cuentan desde API 31, se compensa con `minWidth`/`minHeight`; corregí `DisableBaselineAlignment`).
+- Compose e instrumentadas (`connectedDebugAndroidTest`, solo emulador): **122 de 122** en el emulador (antes del ajuste de tamaños; el ajuste no toca pruebas instrumentadas) (todas las de `androidTest`), 0 fallos.
 - **Prueba manual, emulador (Pixel Launcher, `com.google.android.apps.nexuslauncher`), versión `perfil`:**
   - Agregar desde Ajustes: aparece «Add to home screen»; al aceptar, el widget queda en el inicio. Con widget, la fila dice «Ya está en tu inicio» con palomita y el aviso.
   - Estados: vacío («Elige una canción»), sonando (pausa en el botón, carátula real) y guardada en pausa tras cerrar la app (reproducir en el botón).
@@ -34,12 +55,12 @@ Spec Kit completo. Commit `9138d47 docs(spec): 009 widget`. Respuestas de Brian:
 - **Redmi (HyperOS, `com.miui.home`), `perfil`:** el widget se agrega y ya carga (lo confirmó Brian tras el arreglo de R8). No pude tocar el inicio por adb: HyperOS bloquea la inyección de toques. Los botones con la app cerrada en el Redmi quedan para Brian.
 
 ## Capturas (`ai/handoff/capturas/`)
-`t10-widget` (oscuro, sonando), `t10-widget-claro`, `t10-widget-sin-nada`, `t10-ajustes-widget`, `t10-pasos-widget`.
+`t10-widget` (4×2, 360 dp), `t10-widget-280`, `t10-widget-mediano-360`, `t10-widget-mediano-280`, `t10-widget-claro` (4×1 claro), `t10-widget-sin-nada` (diseño anterior), `t10-ajustes-widget`, `t10-pasos-widget`.
 
 ## Crítica de diseño (SCR-80 y fila de Ajustes)
 - **Lo que funciona:** jerarquía clara (carátula → título → botón principal en acento); colores del tema, no de la carátula (PEND-08 A); fila de Ajustes igual a Figma 40:1781; hoja de pasos legible.
 - **Diferencias con Figma 41:1906 / 51:5652:**
-  1. Alto: Figma dibuja 380×132; el Pixel Launcher da 4×2 celdas (~360×223 dp) y queda aire debajo del contenido. Se podría centrar mejor o permitir 4×1 en launchers grandes; no lo cambié.
+  1. Alto: Figma dibuja 380×132; el Pixel Launcher da 4×2 celdas (~360×223 dp) y queda aire debajo del contenido. Resuelto después con el ajuste de dos tamaños (ver arriba).
   2. Botones anterior/siguiente en 48 dp (Figma 44) por INV-06.
   3. Texto en la fuente del sistema: Glance no admite fuentes propias (Geist).
   4. En Android 11 las esquinas del widget no recortan (`cornerRadius` solo desde API 31); la carátula sí lleva esquinas en el bitmap.
@@ -68,4 +89,5 @@ Sin hallazgos que bloqueen. Uno «nice to have»: al abrir la sesión del widget
 - TEC-GLANCE: anotar la regla de R8 para WorkManager mientras Glance traiga una versión < 2.10.
 
 ## Preguntas
-1. ¿Aceptamos el aire debajo del contenido en 4×2, o se rediseña la tarjeta para el alto real de dos celdas?
+1. ~~Aire debajo del contenido en 4×2~~: resuelta con el ajuste de tamaños (contenido centrado).
+2. ¿Se acepta 48 dp en anterior/siguiente del mediano aunque Figma dibuje 40/36 (título más corto a 280 dp)?
