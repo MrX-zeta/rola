@@ -59,6 +59,7 @@ import com.luis.rola.feature.player.PlayerSheet
 import com.luis.rola.feature.player.PlayerSheetState
 import com.luis.rola.feature.player.QueueScreen
 import com.luis.rola.feature.player.SleepTimerSheet
+import com.luis.rola.feature.player.cerrarDeslizando
 import com.luis.rola.feature.player.rememberCoverColors
 import com.luis.rola.feature.player.rememberPlayerSheetState
 import com.luis.rola.feature.player.rememberPosition
@@ -812,6 +813,7 @@ private fun PlayerOverlay(
                 onPickFolder = elegirCarpeta,
                 onSearchOnline = { lyrics.searchOnline(song) },
                 onChange = { lyrics.openChange(song) },
+                modifier = Modifier.cerrarDeslizando { sheet.lyricsOpen = false },
                 onOffset = lyrics::adjustOffset,
                 lrclibEnabled = lrclib,
             )
@@ -854,6 +856,7 @@ private fun PlayerOverlay(
                         aviso(res.getString(R.string.limpiaste), res.getString(R.string.deshacer)) { player.undoClear(c) }
                     }
                 },
+                modifier = Modifier.cerrarDeslizando { sheet.queueOpen = false },
             )
         }
         if (temporizador) {

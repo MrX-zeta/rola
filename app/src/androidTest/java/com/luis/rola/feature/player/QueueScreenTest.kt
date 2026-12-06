@@ -8,13 +8,17 @@ import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.Modifier
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import com.luis.rola.core.data.Song
 import com.luis.rola.core.designsystem.RolaTheme
 import com.luis.rola.core.media.QueueEntry
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipe
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.geometry.Offset
 import org.junit.Rule
@@ -96,11 +100,14 @@ class QueueScreenTest {
     private var cola by mutableStateOf(larga)
     private var orden: Pair<Int, Int>? = null
 
+    private var cerrada = false
+
     private fun mostrar() = compose.setContent {
         RolaTheme {
             QueueScreen(
                 Song(1, "Madrugada", "Ana Vela", null, 0), coloresDePrueba(), cola,
                 onBack = {}, onMove = { a, b -> orden = a to b; true }, onRemove = {}, onPlay = {}, onClear = {},
+                modifier = Modifier.cerrarDeslizando { cerrada = true },
             )
         }
     }
@@ -152,5 +159,42 @@ class QueueScreenTest {
         mostrar()
         arrastrar("Canción 0", dy = 300f, sostener = 500) { cola = larga.drop(1) }
         assertEquals(null, orden)
+    }
+
+    /** Desliza [dy] dp en vertical empezando a [y] dp del borde superior, en [ms] milisegundos. */
+    private fun deslizar(y: Float, dy: Float, ms: Long) = compose.onRoot().performTouchInput {
+        swipe(Offset(centerX, y.dp.toPx()), Offset(centerX, (y + dy).dp.toPx()), ms)
+    }
+
+    @Test
+    fun deslizarDesdeLaBarraCierraYCortoNo() {
+        mostrar()
+        deslizar(y = 60f, dy = 40f, ms = 1_000) // 40 dp a 40 dp/s: no llega al umbral (DEC-35)
+        compose.waitForIdle()
+        assertFalse(cerrada)
+        deslizar(y = 60f, dy = 200f, ms = 300)
+        compose.waitForIdle()
+        assertTrue(cerrada)
+    }
+
+    @Test
+    fun arrastrarElAsaNoCierra() {
+        mostrar()
+        arrastrar("Canción 0", dy = 300f, sostener = 300)
+        assertEquals(true, orden != null)
+        assertFalse(cerrada) // reordenar gana (DEC-24)
+    }
+
+    @Test
+    fun conLaListaDesplazadaSoloCierraDesdeArriba() {
+        mostrar()
+        deslizar(y = 500f, dy = -150f, ms = 400) // baja un poco la lista
+        compose.waitForIdle()
+        deslizar(y = 300f, dy = 400f, ms = 400) // sube la lista hasta arriba y sigue: no cierra en este gesto
+        compose.waitForIdle()
+        assertFalse(cerrada)
+        deslizar(y = 300f, dy = 300f, ms = 300) // ya arriba: ahora sí
+        compose.waitForIdle()
+        assertTrue(cerrada)
     }
 }

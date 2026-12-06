@@ -17,7 +17,16 @@ import com.luis.rola.core.lyrics.SavedLyrics
 import com.luis.rola.core.lyrics.parseLrc
 import com.luis.rola.core.media.PlayerState
 import com.luis.rola.feature.player.coloresDePrueba
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipe
+import androidx.compose.ui.unit.dp
+import com.luis.rola.feature.player.cerrarDeslizando
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 
@@ -62,5 +71,28 @@ class LyricsScreenTest {
         compose.onAllNodesWithTag("lineaActiva").assertCountEquals(0)
         compose.onNodeWithText("Teléfono").assertIsDisplayed()
         compose.onNodeWithText("Solo texto").assertIsDisplayed()
+    }
+
+    @Test
+    fun seCierraDeslizandoSoloConLaLetraArriba() {
+        var cerrada = false
+        val letra = SavedLyrics(parseLrc((1..80).joinToString("\n") { "verso $it" }), FUENTE_LOCAL, 0, null)
+        compose.setContent {
+            RolaTheme {
+                LyricsScreen(
+                    estado, coloresDePrueba(), posicion60, LyricsUiState.Showing(1, letra), onClose = {}, onToggle = {}, onSeek = {},
+                    modifier = Modifier.cerrarDeslizando { cerrada = true },
+                )
+            }
+        }
+        val deslizar = { y: Float, dy: Float -> compose.onRoot().performTouchInput { swipe(Offset(centerX, y.dp.toPx()), Offset(centerX, (y + dy).dp.toPx()), 300) } }
+        deslizar(400f, -300f) // baja la letra
+        compose.waitForIdle()
+        deslizar(200f, 250f) // el scroll de la letra no cierra (DEC-35)
+        compose.waitForIdle()
+        assertFalse(cerrada)
+        deslizar(60f, 200f) // desde la barra superior, siempre
+        compose.waitForIdle()
+        assertTrue(cerrada)
     }
 }
