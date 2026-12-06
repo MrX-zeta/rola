@@ -163,7 +163,9 @@ class SettingsScreenTest {
     @Test
     fun resaltadaSeDesplazaALaVistaYSigueSiendoUnInterruptor() {
         montar(resaltar = true)
-        compose.onNodeWithTag("lrclib").assertIsDisplayed().assertIsOff()
+        // El desplazamiento es animado: se espera a que la fila llegue en lugar de mirar en el primer cuadro.
+        compose.waitUntil(5_000) { runCatching { compose.onNodeWithTag("lrclib").assertIsDisplayed() }.isSuccess }
+        compose.onNodeWithTag("lrclib").assertIsOff()
     }
 
     @Test
