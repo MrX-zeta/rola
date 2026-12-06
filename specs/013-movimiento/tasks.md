@@ -44,10 +44,10 @@ Las fases siguen el orden de commits de la tarea 13 (de lo más usado a lo menos
 
 ## Fase 6 · Chips de Biblioteca (`feat(library)`)
 
-- [ ] T024 [US5] Función pura `direccionChip(de, a)` y `AnimatedContent` del contenido (fundido + 16 dp, 250 ms; reducir movimiento: fundido 100 ms); la cascada se guarda como «ya desplegada» y no se repite al cambiar de chip, en `feature/library/LibraryScreen.kt`
-- [ ] T025 [US5] Fondo y texto del chip con transición de 200 ms en `feature/library/LibraryScreen.kt`
-- [ ] T026 [P] [US5] Prueba JUnit de `direccionChip` en `app/src/test/java/com/luis/rola/feature/library/ChipsTest.kt`
-- [ ] T027 [US5] Prueba Compose: con reducir movimiento cambiar de chip no desplaza el contenido, en `app/src/androidTest/java/com/luis/rola/feature/library/LibraryScreenTest.kt`
+- [X] T024 [US5] Función pura `direccionChip(de, a)` y `AnimatedContent` del contenido (fundido + 16 dp, 250 ms; reducir movimiento: fundido 100 ms); la cascada se guarda como «ya desplegada» y no se repite al cambiar de chip, en `feature/library/LibraryScreen.kt`
+- [X] T025 [US5] Fondo y texto del chip con transición de 200 ms en `feature/library/LibraryScreen.kt`
+- [X] T026 [P] [US5] Prueba JUnit de `direccionChip` en `app/src/test/java/com/luis/rola/feature/library/ChipsTest.kt`
+- [X] T027 [US5] Prueba Compose: con reducir movimiento cambiar de chip no desplaza el contenido, en `app/src/androidTest/java/com/luis/rola/feature/library/LibraryScreenTest.kt`
 
 ## Fase 7 · Entrar a lista, álbum y artista (`feat(nav)`)
 

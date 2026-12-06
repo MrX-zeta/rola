@@ -3,6 +3,7 @@ package com.luis.rola.feature.library
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.getBoundsInRoot
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
@@ -115,6 +116,35 @@ class LibraryScreenTest {
     fun sinReducirMovimientoLasFilasEntranDesdeAbajo() {
         val (primerCuadro, final) = posiciones(reduce = false)
         assertNotEquals(final, primerCuadro) // la prueba de arriba sí distingue una cascada
+    }
+
+    /** Posición de «Nueva lista» en los primeros cuadros al pasar de Canciones a Listas, y al final. */
+    private fun cambioDeChip(reduce: Boolean): Pair<List<Float>, Float> {
+        compose.setContent {
+            RolaTheme {
+                CompositionLocalProvider(LocalReduceMotion provides reduce) {
+                    LibraryScreen(titulos.mapIndexed { i, t -> Song(i + 1L, t, "Ana Vela", null, 1000) }, null, {}, {})
+                }
+            }
+        }
+        compose.mainClock.autoAdvance = false
+        compose.onNodeWithTag("chip_listas").performClick()
+        val x = { compose.onNodeWithText("Nueva lista").getBoundsInRoot().left.value }
+        val cuadros = (1..4).map { compose.mainClock.advanceTimeBy(16); x() }
+        compose.mainClock.advanceTimeBy(1_000)
+        return cuadros to x()
+    }
+
+    @Test
+    fun alCambiarDeChipElContenidoLlegaDesdeElLado() {
+        val (cuadros, final) = cambioDeChip(reduce = false)
+        assertTrue("$cuadros → $final", cuadros.first() < final) // Listas queda a la izquierda: llega desde ahí
+    }
+
+    @Test
+    fun conReducirMovimientoCambiarDeChipNoDesplaza() {
+        val (cuadros, final) = cambioDeChip(reduce = true)
+        assertTrue("$cuadros → $final", cuadros.all { it == final })
     }
 
     @Test

@@ -1,5 +1,16 @@
 package com.luis.rola.feature.library
 
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.togetherWith
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.IntOffset
+import kotlin.math.sign
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.tween
@@ -82,7 +93,8 @@ enum class LibraryTab(val label: Int, val tag: String) {
 /**
  * Biblioteca con los chips Listas (SCR-23), Álbumes (SCR-21), Artistas (SCR-22) y Canciones (SCR-20); abre en Canciones.
  * Canciones: ⋮ y pulsación larga abren el menú (SCR-54); el botón de filtros abre la hoja de orden (SCR-26).
- * Cada vez que [visible] pasa a `true` o se cambia de chip, las filas visibles entran en cascada (DEC-28).
+ * Cada vez que [visible] pasa a `true`, las filas visibles entran en cascada; al cambiar de chip, el contenido se
+ * funde con un desplazamiento hacia el lado del chip nuevo, sin cascada (DEC-28 `chips`).
  * Cada chip guarda su posición mientras la app esté abierta (FR-002).
  */
 @Composable
@@ -126,22 +138,22 @@ fun LibraryScreen(
         LibraryTab.Artistas -> !artists.isNullOrEmpty()
         LibraryTab.Canciones -> !songs.isNullOrEmpty()
     }
-    // Chip ya desplegado (se guarda para que al rotar no se repita la cascada); null al salir de Biblioteca.
-    var desplegada by rememberSaveable { mutableStateOf<LibraryTab?>(null) }
+    // Ya desplegada al entrar (se guarda para que al rotar no se repita); cambiar de chip no la repite.
+    var desplegada by rememberSaveable { mutableStateOf(false) }
     // Milisegundos de la cascada; arranca en 0 para que el primer cuadro ya muestre las filas en su inicio.
-    val reloj = remember { Animatable(if (reduce || desplegada != null) CASCADA_MS.toFloat() else 0f) }
+    val reloj = remember { Animatable(if (reduce || desplegada) CASCADA_MS.toFloat() else 0f) }
     var primera by remember { mutableIntStateOf(0) }
-    LaunchedEffect(visible, listo, reduce, pestana) {
+    LaunchedEffect(visible, listo, reduce) {
         when {
             reduce -> reloj.snapTo(CASCADA_MS.toFloat())
             !visible -> {
-                desplegada = null
+                desplegada = false
                 delay(RolaMotion.RAPIDA.toLong()) // tras el fundido de salida, ya sin dibujarse
                 primera = primeraVisible()
                 reloj.snapTo(0f) // así la próxima entrada arranca en su inicio desde el primer cuadro
             }
-            listo && desplegada != pestana -> {
-                desplegada = pestana
+            listo && !desplegada -> {
+                desplegada = true
                 primera = primeraVisible()
                 reloj.snapTo(0f)
                 withFrameNanos {} // DEC-28 arranque_en_primer_cuadro: cuenta desde que las filas ya están dibujadas
@@ -167,14 +179,31 @@ fun LibraryScreen(
         ) {
             LibraryTab.entries.forEach { t -> Chip(t.label, pestana == t, t.tag) { pestana = t } }
         }
+        val desplaza = with(LocalDensity.current) { RolaMotion.CHIPS_DESPLAZA_DP.dp.roundToPx() }
+        AnimatedContent(
+            pestana,
+            Modifier.weight(1f),
+            transitionSpec = {
+                if (reduce) {
+                    fadeIn(tween(RolaMotion.REDUCIDA)) togetherWith fadeOut(tween(RolaMotion.REDUCIDA))
+                } else {
+                    // Llega desde el lado del chip nuevo y la anterior se va al contrario.
+                    val lado = direccionChip(initialState, targetState) * desplaza
+                    val curva = tween<IntOffset>(RolaMotion.CHIPS, easing = RolaMotion.EaseOut)
+                    (fadeIn(tween(RolaMotion.CHIPS, easing = RolaMotion.EaseOut)) + slideInHorizontally(curva) { lado })
+                        .togetherWith(fadeOut(tween(RolaMotion.RAPIDA)) + slideOutHorizontally(curva) { -lado })
+                }.using(null) // todas llenan el alto: sin animar tamaño
+            },
+            label = "chips",
+        ) { pestanaVista -> // la que se dibuja (durante el cambio, ambas)
         when {
-            pestana == LibraryTab.Listas ->
+            pestanaVista == LibraryTab.Listas ->
                 PlaylistsTab(favorites, playlists, onCreatePlaylist, onOpenPlaylist, onPlaylistAction, contentPadding, listaListas, enCascada)
             songs == null -> ListaCargando()
             songs.isEmpty() -> Box(Modifier.fillMaxSize().padding(RolaSpacing.xl), Alignment.Center) {
                 Text(stringResource(R.string.sin_canciones), style = MaterialTheme.typography.bodyLarge, color = c.onSurfaceVariant)
             }
-            pestana == LibraryTab.Albumes -> if (albums == null) {
+            pestanaVista == LibraryTab.Albumes -> if (albums == null) {
                 ListaCargando()
             } else {
                 ConAbecedario(
@@ -183,7 +212,7 @@ fun LibraryScreen(
                     { i -> scope.launch { cuadricula.scrollToItem(i) } },
                 ) { AlbumsTab(albums, cuadricula, onOpenAlbum, { primera }, reloj, contentPadding) }
             }
-            pestana == LibraryTab.Artistas -> if (artists == null) {
+            pestanaVista == LibraryTab.Artistas -> if (artists == null) {
                 ListaCargando()
             } else {
                 ConAbecedario(
@@ -229,9 +258,13 @@ fun LibraryScreen(
                 }
             }
         }
+        }
     }
     if (ordenando) SortSheet(sort, onSortChange) { ordenando = false }
 }
+
+/** -1, 0 o 1: hacia qué lado queda [a] respecto de [de] en la fila de chips (orden de DEC-05). */
+internal fun direccionChip(de: LibraryTab, a: LibraryTab) = (a.ordinal - de.ordinal).sign
 
 /** Contenido con el abecedario encima a la derecha (DEC-05); [activa] se lee al desplazar. */
 @Composable
@@ -276,17 +309,20 @@ private fun ListaCargando() {
     }
 }
 
-/** Chip de Biblioteca (Figma 32:1147): lima si está elegido, `surfaceContainer` si no. */
+/** Chip de Biblioteca (Figma 32:1147): lima si está elegido, `surfaceContainer` si no; cambia en 200 ms. */
 @Composable
 private fun Chip(texto: Int, elegido: Boolean, tag: String, onClick: () -> Unit) {
+    val ms = tween<Color>(if (LocalReduceMotion.current) RolaMotion.REDUCIDA else RolaMotion.CHIP_FONDO)
+    val fondo by animateColorAsState(if (elegido) RolaTheme.colors.accent else MaterialTheme.colorScheme.surfaceContainer, ms, label = "chip")
+    val tinta by animateColorAsState(if (elegido) RolaTheme.colors.onAccent else MaterialTheme.colorScheme.onSurfaceVariant, ms, label = "chip")
     Text(
         stringResource(texto),
         style = MaterialTheme.typography.labelLarge.copy(fontWeight = if (elegido) FontWeight.SemiBold else FontWeight.Medium),
-        color = if (elegido) RolaTheme.colors.onAccent else MaterialTheme.colorScheme.onSurfaceVariant,
+        color = tinta,
         modifier = Modifier
             .minimumInteractiveComponentSize() // toque de 48 dp (INV-06); el chip se ve de 36 dp
             .clip(MaterialTheme.shapes.pill)
-            .background(if (elegido) RolaTheme.colors.accent else MaterialTheme.colorScheme.surfaceContainer)
+            .background(fondo)
             .selectable(elegido, role = Role.Tab, onClick = onClick)
             .padding(horizontal = RolaSpacing.md, vertical = RolaSpacing.xs)
             .testTag(tag),
