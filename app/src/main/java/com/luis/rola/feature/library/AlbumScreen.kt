@@ -46,6 +46,7 @@ import com.luis.rola.R
 import com.luis.rola.core.data.Album
 import com.luis.rola.core.data.Song
 import com.luis.rola.core.designsystem.RolaSpacing
+import com.luis.rola.core.designsystem.filaAnimada
 import com.luis.rola.core.designsystem.RolaTheme
 import com.luis.rola.core.designsystem.pill
 import com.luis.rola.core.designsystem.time
@@ -77,7 +78,7 @@ fun AlbumScreen(
         item { DetailHeader(album.songs.first(), 200.dp, MaterialTheme.shapes.large, nombre, datos) }
         item { PlayShuffle({ onPlay(0) }, onShuffle) }
         itemsIndexed(album.songs, key = { _, s -> s.id }) { i, song ->
-            TrackItem(song, i + 1, song.id == currentId, song.id in favoriteIds, { onSongAction(song, it) }) { onPlay(i) }
+            TrackItem(song, i + 1, song.id == currentId, song.id in favoriteIds, { onSongAction(song, it) }, filaAnimada()) { onPlay(i) }
         }
     }
 }
@@ -164,11 +165,19 @@ internal fun PlayShuffle(onPlay: () -> Unit, onShuffle: () -> Unit) {
 /** Pista del álbum (Figma 33:884): número, título, duración y ⋮; pulsación larga abre el menú (SCR-54). */
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
-private fun TrackItem(song: Song, numero: Int, isCurrent: Boolean, favorite: Boolean, onAction: (SongAction) -> Unit, onClick: () -> Unit) {
+private fun TrackItem(
+    song: Song,
+    numero: Int,
+    isCurrent: Boolean,
+    favorite: Boolean,
+    onAction: (SongAction) -> Unit,
+    modifier: Modifier,
+    onClick: () -> Unit,
+) {
     val c = MaterialTheme.colorScheme
     var abierto by remember { mutableStateOf(false) }
     Row(
-        Modifier
+        modifier
             .fillMaxWidth()
             .heightIn(min = 64.dp)
             .combinedClickable(onLongClick = { abierto = true }, onClick = onClick)

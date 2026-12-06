@@ -55,7 +55,7 @@ import androidx.compose.ui.unit.dp
 import com.luis.rola.R
 import com.luis.rola.core.data.Song
 import com.luis.rola.core.designsystem.EqualizerBars
-import com.luis.rola.core.designsystem.LocalReduceMotion
+import com.luis.rola.core.designsystem.filaAnimada
 import com.luis.rola.core.designsystem.RolaSpacing
 import com.luis.rola.core.designsystem.timeSmall
 import com.luis.rola.core.media.QueueEntry
@@ -82,7 +82,6 @@ fun QueueScreen(
     modifier: Modifier = Modifier,
 ) {
     val m = MaterialTheme.colorScheme
-    val reduce = LocalReduceMotion.current
     val lista = rememberLazyListState()
     // Orden de la vista mientras se arrastra y hasta que el reproductor publica la cola movida.
     var orden by remember { mutableStateOf<List<Long>?>(null) }
@@ -169,7 +168,7 @@ fun QueueScreen(
                             add(CustomAccessibilityAction(quitar) { onRemove(i); true })
                         }
                     },
-                    animateItemModifier = if (reduce) Modifier else Modifier.animateItem(),
+                    animateItemModifier = filaAnimada(),
                 ) { esta ->
                     SwipeToDismissBox(
                         swipe,

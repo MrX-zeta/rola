@@ -28,6 +28,7 @@ import com.luis.rola.core.data.Album
 import com.luis.rola.core.data.Artist
 import com.luis.rola.core.data.Song
 import com.luis.rola.core.designsystem.RolaSpacing
+import com.luis.rola.core.designsystem.filaAnimada
 
 /** Detalle de artista (SCR-25, Figma 33:950): foto redonda, Reproducir/Aleatorio, carrusel de álbumes y canciones. */
 @Composable
@@ -66,6 +67,7 @@ fun ArtistScreen(
                 song.id in favoriteIds,
                 { onSongAction(song, it) },
                 subtitle = song.album ?: desconocido,
+                modifier = filaAnimada(),
             ) { onPlay(i) }
         }
     }

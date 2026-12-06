@@ -56,9 +56,9 @@ Las fases siguen el orden de commits de la tarea 13 (de lo más usado a lo menos
 
 ## Fase 8 · Borrado (`feat(motion)`)
 
-- [ ] T030 [US4] `LazyItemScope.filaAnimada()` (salida 240 ms `EaseInOut`, colocación con resorte, entrada 250 ms; nada con reducir movimiento) en `core/designsystem/Motion.kt`
-- [ ] T031 [US4] Usarla en la cola (`animateItemModifier`) de `feature/player/QueueScreen.kt`, en `feature/playlists/PlaylistScreen.kt`, `feature/settings/SavedLyricsScreen.kt`, Biblioteca · Canciones en `feature/library/LibraryScreen.kt`, `feature/library/AlbumScreen.kt` y `feature/library/ArtistScreen.kt`
-- [ ] T032 [US4] Prueba Compose: con reducir movimiento, quitar una letra descargada la saca sin cuadros intermedios, en `app/src/androidTest/java/com/luis/rola/feature/settings/SavedLyricsScreenTest.kt`; `QueueScreenTest` sigue verde
+- [X] T030 [US4] `LazyItemScope.filaAnimada()` (salida 240 ms `EaseInOut`, colocación con resorte, entrada 250 ms; nada con reducir movimiento) en `core/designsystem/Motion.kt`
+- [X] T031 [US4] Usarla en la cola (`animateItemModifier`) de `feature/player/QueueScreen.kt`, en `feature/playlists/PlaylistScreen.kt`, `feature/settings/SavedLyricsScreen.kt`, Biblioteca · Canciones en `feature/library/LibraryScreen.kt`, `feature/library/AlbumScreen.kt` y `feature/library/ArtistScreen.kt`
+- [X] T032 [US4] Prueba Compose: al quitar una letra descargada las demás suben con animación y, con reducir movimiento, al instante, en `app/src/androidTest/java/com/luis/rola/feature/settings/SavedLyricsScreenTest.kt`; `QueueScreenTest` sigue verde
 
 ## Fase final · Comprobaciones
 

@@ -4,6 +4,10 @@ import androidx.compose.animation.core.CubicBezierEasing
 import androidx.compose.animation.core.FiniteAnimationSpec
 import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.lazy.LazyItemScope
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
 import androidx.compose.runtime.staticCompositionLocalOf
 
 /** Movimiento de DEC-28: ≤ 300 ms, salidas más cortas que entradas, resortes interrumpibles. */
@@ -90,6 +94,21 @@ object RolaMotion {
 
     /** Con «reducir movimiento», salto instantáneo; si no, [spec]. */
     fun <T> o(reduce: Boolean, spec: FiniteAnimationSpec<T>): FiniteAnimationSpec<T> = if (reduce) snap() else spec
+}
+
+/**
+ * Fila de lista que sale fundiéndose al quitarla mientras las demás suben con resorte, y que «Deshacer»
+ * devuelve con un fundido (DEC-28 `borrado`). Con reducir movimiento, sin animación.
+ */
+@Composable
+fun LazyItemScope.filaAnimada(): Modifier = if (LocalReduceMotion.current) {
+    Modifier
+} else {
+    Modifier.animateItem(
+        fadeInSpec = tween(RolaMotion.DESHACER_FILA, easing = RolaMotion.EaseOut),
+        placementSpec = RolaMotion.resorte(),
+        fadeOutSpec = tween(RolaMotion.BORRAR_FILA, easing = RolaMotion.EaseInOut),
+    )
 }
 
 /** «Quitar animaciones» de Android pone la escala del animador en 0 (INV-06). */

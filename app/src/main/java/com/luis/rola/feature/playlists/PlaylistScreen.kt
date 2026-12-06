@@ -36,6 +36,7 @@ import com.luis.rola.R
 import com.luis.rola.core.data.PlaylistDetail
 import com.luis.rola.core.data.Song
 import com.luis.rola.core.designsystem.RolaSpacing
+import com.luis.rola.core.designsystem.filaAnimada
 import com.luis.rola.core.designsystem.RolaTheme
 import com.luis.rola.core.designsystem.pill
 import com.luis.rola.core.media.formatTotal
@@ -116,7 +117,7 @@ fun PlaylistScreen(
             }
         }
         itemsIndexed(detail.songs, key = { _, s -> s.id }) { i, song ->
-            SongItem(song, song.id == currentId, MenuPlace.Playlist, favorite = false, onAction = { onSongAction(song, it) }) { onPlay(i) }
+            SongItem(song, song.id == currentId, MenuPlace.Playlist, favorite = false, onAction = { onSongAction(song, it) }, modifier = filaAnimada()) { onPlay(i) }
         }
     }
 }

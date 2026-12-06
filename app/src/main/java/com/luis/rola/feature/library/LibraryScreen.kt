@@ -76,6 +76,7 @@ import com.luis.rola.feature.playlists.PlaylistAction
 import com.luis.rola.feature.playlists.PlaylistsTab
 import com.luis.rola.core.data.Song
 import com.luis.rola.core.designsystem.LocalReduceMotion
+import com.luis.rola.core.designsystem.filaAnimada
 import com.luis.rola.core.designsystem.RolaMotion
 import com.luis.rola.core.designsystem.RolaSpacing
 import com.luis.rola.core.designsystem.RolaTheme
@@ -251,7 +252,7 @@ fun LibraryScreen(
                                 favorite = song.id in favoriteIds,
                                 onAction = { onSongAction(song, it) },
                                 // 22 + 8 de la fila = 30 dp a la derecha: deja libre el abecedario (Figma 33:1090).
-                                modifier = enCascada(i).padding(end = 22.dp),
+                                modifier = filaAnimada().then(enCascada(i)).padding(end = 22.dp),
                             ) { onSongClick(i) }
                         }
                     }

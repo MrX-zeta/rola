@@ -38,6 +38,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.luis.rola.R
 import com.luis.rola.core.designsystem.RolaSpacing
+import com.luis.rola.core.designsystem.filaAnimada
 import com.luis.rola.core.designsystem.RolaTheme
 import com.luis.rola.core.designsystem.pill
 import com.luis.rola.core.lyrics.SavedEntry
@@ -100,7 +101,7 @@ fun SavedLyricsScreen(
             }
         }
         LazyColumn(Modifier.testTag("lista_letras"), contentPadding = PaddingValues(top = RolaSpacing.xxs, bottom = contentPadding.calculateBottomPadding())) {
-            items(entries, key = { it.song.id }) { e -> Fila(e) { onRemove(e) } }
+            items(entries, key = { it.song.id }) { e -> Fila(e, filaAnimada()) { onRemove(e) } }
         }
     }
     if (confirmar) {
@@ -124,11 +125,11 @@ fun SavedLyricsScreen(
 }
 
 @Composable
-private fun Fila(e: SavedEntry, onRemove: () -> Unit) {
+private fun Fila(e: SavedEntry, modifier: Modifier, onRemove: () -> Unit) {
     val c = MaterialTheme.colorScheme
     val tipo = stringResource(if (e.synced) R.string.letra_sincronizada else R.string.letra_solo_texto)
     Row(
-        Modifier.fillMaxWidth().padding(start = 20.dp, end = RolaSpacing.xs, top = RolaSpacing.xs, bottom = RolaSpacing.xs).testTag("fila_letra"),
+        modifier.fillMaxWidth().padding(start = 20.dp, end = RolaSpacing.xs, top = RolaSpacing.xs, bottom = RolaSpacing.xs).testTag("fila_letra"),
         horizontalArrangement = Arrangement.spacedBy(14.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
