@@ -1,6 +1,6 @@
 # Tarea 10 · Widget
 
-**Estado:** lista
+**Estado:** esperando revisión
 **Escrita:** 2026-12-03 · sesión de diseño
 **Rama:** `development`. En worktree: actualízalo con `origin/development` antes de empezar y al final sube tu rama a `origin development`.
 **Grafo:** 1.14.0 · **Spec Kit:** Parte A, arreglos pequeños (sin spec nueva); Parte B, función nueva en `specs/009-widget/`.

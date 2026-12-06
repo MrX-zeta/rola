@@ -1,68 +1,71 @@
-# Reporte · Tarea 09 · Letras
+# Reporte · Tarea 10 · Widget
 
-**Estado:** esperando revisión · **Spec:** `specs/008-letras/` · **Grafo leído:** 1.13.0
+**Estado:** esperando revisión · **Spec:** `specs/009-widget/` · **Grafo leído:** 1.14.0
 
 ## Parte A · Arreglos (Ponytail full)
-1. **Símbolo de Rola en claro:** `8cafe90 fix(home): símbolo de Rola legible en claro`. La «r» ya se pinta con `onSurface` y el punto con el color de marca (dos capas). Captura `t09-simbolo-claro.png`.
-2. **`PlaybackStoreTest`:** era el entorno, no el código. En Windows, DataStore falla al renombrar `preferences_pb.tmp` sobre un archivo que ya existe. `3fd1307 test(media): DataStore de pruebas que reemplaza el archivo en Windows` arregla `PlaybackStoreTest` y `PreferencesRepositoryTest`. Unitarias ahora: **131 pruebas, 0 fallos**.
+1. **SCR-61 se cierra mientras busca:** `7ab0b4b fix(lyrics): la hoja se cierra mientras busca`. Sin conexión desde la hoja, se queda en SCR-63 con «Sin conexión» y «Reintentar» a la vista.
+2. **`forgetSong` y pruebas:** `f27b72d test(lyrics): pruebas del ViewModel y de borrar canción`. `forgetSong` borra la letra en la misma transacción (`PlaylistDao`). `kotlinx-coroutines-test` 1.10.2 solo como `testImplementation` (aprobada). 5 pruebas nuevas de `LyricsViewModel`; la prueba de Room de borrar canción ahora revisa también la letra.
+3. **Todas las Compose (A3):** en la corrida de la Parte A falló solo `resaltadaSeDesplazaALaVistaYSigueSiendoUnInterruptor`, al cerrar la actividad y no en una comprobación; su clase sola pasó completa. Parece inestable en el emulador. La corrida completa del final de la tarea pasó entera (ver Comprobaciones).
 
-## Parte B · Letras
+## Parte B · Widget
 ### Pasos B1–B5 (Ponytail off)
-Spec Kit completo (`specify`, `clarify`, `plan`, `tasks`, `analyze`). Commit `d2ba936 docs(spec): 008 letras`. Aclaraciones: las propuestas de la tarea, más tres respuestas de Brian: sin botón ⋮ ni ícono central en Letras; quitar una letra solo con el bote y «Deshacer»; Ponytail a full para implementar.
+Spec Kit completo. Commit `9138d47 docs(spec): 009 widget`. Respuestas de Brian: 1A (tocar abre la app como estaba), 2A («Ya está» con aviso y palomita), 3A (aviso «Confirma en tu inicio» con «Ver pasos»; si el inicio rechaza, la hoja directo), 4A (vacío sin botones, toda la tarjeta abre Rola).
 
 ### Paso B6 (Ponytail full)
 | Commit | Qué |
 |---|---|
-| `b2213f6` feat(database) | Tabla `lyrics` con migración automática v2→v3 y prueba de migración. |
-| `933fefb` feat(data) | `lrclib_enabled` y `lyrics_folder_uri` en `rola_ajustes`. |
-| `c4b4a6c` feat(lyrics) | Parser LRC, línea activa con desfase, limpieza de título, cliente LRCLIB tras una interfaz (`HttpURLConnection` + `org.json`, sin dependencias nuevas), carpeta SAF y repositorio. |
-| `635aafa` feat(lyrics) | SCR-60: ver la letra guardada o del teléfono; seguimiento y pausa de 4 s al desplazar. |
-| `0a750b0` feat(lyrics) | SCR-61 y SCR-63: buscar en el teléfono o en LRCLIB. |
-| `af4c0a8` feat(settings) | Sección LETRAS: interruptor de LRCLIB y resaltado SCR-75. |
-| `1f9a7be` feat(lyrics) | SCR-62 «Cambiar letra» y desfase ±0.5 s (tope ±10 s). |
-| `cb5ada7` feat(settings) | «Carpeta de letras» y SCR-71 «Letras descargadas». |
-| `5c9dd73` fix(lyrics) | Lint, «0 KB» en cero y aviso de privacidad con la versión. |
-| (último) fix(lyrics) | Borrar la letra de la canción que suena desde SCR-71 ya no deja la letra vieja en pantalla (hallazgo de ponytail-review). |
+| `4c4f4a4` build(deps) | Glance 1.2.0 y la regla de R8 para WorkManager (ver abajo). |
+| `75b2be3` feat(widget) | `widgetState()` (sonando, guardada en pausa, vacío, sin permiso) con pruebas; `PlaybackService` publica lo que suena. |
+| `5e6d751` feat(widget) | SCR-80 en Glance: tarjeta, carátula con Coil, tres botones que mandan la orden a la sesión de `PlaybackService`, colores del tema, vista inicial propia, se redibuja al cambiar canción, estado o tema. |
+| `3c9f832` feat(settings) | Fila «Agregar widget» (APARIENCIA), aviso «Confirma en tu inicio» con «Ver pasos», «Ya está en tu inicio» con palomita y hoja de pasos; pruebas JUnit y Compose. |
+
+**Fallo encontrado en el Redmi y corregido:** con `perfil` el widget se quedaba cargando para siempre, con el indicador de Glance en color dinámico (naranja). Causa: Glance 1.2.0 trae WorkManager 2.7.1, cuya regla de R8 guarda la clase `OverwritingInputMerger` pero no su constructor; R8 lo quita y WorkManager no puede dibujar el widget (`InstantiationException` en el registro). En debug no pasa porque no hay R8. Arreglo: una regla en `app/proguard-rules.pro` (WorkManager 2.10 ya la trae; no agregué la dependencia). Además, la vista inicial ya no es la de Glance: `layout/widget_cargando.xml` dibuja la tarjeta con la paleta (sigue el modo del sistema), el hueco con la marca y dos barras quietas de esqueleto.
 
 ## Comprobaciones reales
-- `.\gradlew :app:assembleDebug :app:lintDebug :app:testDebugUnitTest`: **BUILD SUCCESSFUL**. Unitarias: **131, 0 fallos**. Lint: **0 errores, 7 avisos, 1 nota**.
-- `:app:assemblePerfil`: **BUILD SUCCESSFUL** (con el último arreglo).
-- Compose e instrumentadas (`connectedAndroidTest`) en el emulador: pasaron **todas** en la última corrida completa, que fue antes del último arreglo de una línea (`LyricsViewModel.reset()`). No la repetí: el emulador se congeló varias veces y la prueba desinstala la app. Pendiente de repetir.
-- Pruebas de interpretación de LRCLIB con respuestas **inventadas** (`LrclibParseTest`, instrumentada: `org.json` no funciona en JVM). No hay letras reales en pruebas ni en el repositorio.
-- **Prueba manual en el emulador:**
-  - Carpeta de letras = `/sdcard/Music` con `.lrc` inventados: la letra se encuentra, se guarda y se ve sincronizada (oscuro y claro). Con las letras guardadas, Ajustes dice «3 letras · 1 KB» y SCR-71 las lista.
-  - LRCLIB con red: canción inventada → «Buscando la letra…» → «No encontramos la letra» (SCR-63). El cliente sí llegó al servidor y respondió «no hay».
-  - Sin red (wifi y datos apagados): desde SCR-63 sale «Sin conexión. No pudimos buscar la letra.» con «Reintentar» (`t09-sin-conexion.png`).
-  - **No probado:** una letra real de LRCLIB (las canciones del emulador tienen datos inventados y no devuelven resultados), así que tampoco pude abrir SCR-62 en vivo, y «reducir movimiento» no se probó a mano.
+- `.\gradlew :app:assembleDebug :app:assemblePerfil :app:testDebugUnitTest :app:lintDebug`: **BUILD SUCCESSFUL**. Unitarias: **141, 0 fallos**. Lint: **0 errores, 17 avisos** (los del widget: `targetCellWidth/Height` solo cuentan desde API 31, se compensa con `minWidth`/`minHeight`; corregí `DisableBaselineAlignment`).
+- Compose e instrumentadas (`connectedDebugAndroidTest`, solo emulador): **122 de 122** en el emulador (todas las de `androidTest`), 0 fallos.
+- **Prueba manual, emulador (Pixel Launcher, `com.google.android.apps.nexuslauncher`), versión `perfil`:**
+  - Agregar desde Ajustes: aparece «Add to home screen»; al aceptar, el widget queda en el inicio. Con widget, la fila dice «Ya está en tu inicio» con palomita y el aviso.
+  - Estados: vacío («Elige una canción»), sonando (pausa en el botón, carátula real) y guardada en pausa tras cerrar la app (reproducir en el botón).
+  - Botones: anterior, reproducir/pausar y siguiente funcionan con la app abierta y con el proceso detenido (`am stop-app`): el primer toque arranca el servicio, espera a que restaure y suena.
+  - Tema: claro y oscuro cambian el widget al momento.
+  - Quitar y volver a agregar: funciona; «Ver pasos» abre la hoja.
+  - Límite del sistema: tras «Forzar detención», el Pixel Launcher reemplaza el widget por su ícono gris hasta que la app vuelve a abrirse. No es nuestra vista.
+- **Redmi (HyperOS, `com.miui.home`), `perfil`:** el widget se agrega y ya carga (lo confirmó Brian tras el arreglo de R8). No pude tocar el inicio por adb: HyperOS bloquea la inyección de toques. Los botones con la app cerrada en el Redmi quedan para Brian.
 
 ## Capturas (`ai/handoff/capturas/`)
-`t09-simbolo-claro`, `t09-letras`, `t09-letras-claro`, `t09-opciones-letra`, `t09-opciones-letra-claro`, `t09-sin-letra`, `t09-sin-letra-claro`, `t09-sin-conexion`, `t09-letras-descargadas`, `t09-ajustes-letras`, `t09-ajustes-resaltado`.
-**Falta `t09-cambiar-letra.png`** (SCR-62): no se pudo abrir en vivo (ver arriba). Está cubierta por `LyricsSheetsTest`. En oscuro, `t09-letras-descargadas` y `t09-ajustes-letras`; en claro no capturé SCR-71 ni Ajustes.
+`t10-widget` (oscuro, sonando), `t10-widget-claro`, `t10-widget-sin-nada`, `t10-ajustes-widget`, `t10-pasos-widget`.
 
-## design-critique (capturas del emulador contra Figma: SCR-60 claro 51:4780 y SCR-71 claro 51:5439 vistos de nuevo; SCR-61, 62 y 63 y las filas de Ajustes, contra lo leído al implementarlas)
-- **Bien:** SCR-71 coincide con Figma (resumen con «Borrar todas», filas con portada de 48 dp, «Artista · Sincronizada · N KB», bote a la derecha); SCR-63 con relieve solo ahí (DEC-27); SCR-61 con las dos opciones; contraste correcto en claro y oscuro (la línea activa, `onSurface` y el acento verifican ≥ 4.5:1 con `Contrast.kt`).
-- **Diferencias (para decidir):**
-  1. **Desfase:** Figma dibuja dos píldoras con texto «−0.5» y «+0.5»; la app usa botones de ícono (− y +) de 48 dp (INV-06). Mismo comportamiento.
-  2. **Líneas de la letra:** en Figma todas las líneas son oscuras y solo la activa cambia de color y tamaño; la app además atenúa las líneas según su distancia a la activa.
-  3. **Barra de progreso en claro:** en Figma el tramo restante es negro; en la app, gris claro.
-  4. **Fila de chips:** Figma pone «Cambiar letra» en la misma fila que «LRCLIB · Sincronizada»; la app lo pone como botón de texto aparte y solo cuando la duración difiere más de 2 s. El chip de origen dice «Teléfono» o «LRCLIB» según de dónde salió.
-  5. **⋮ en la cabecera:** Figma lo dibuja; la app no (decisión de Brian: sin acción definida).
-  6. **Fondo:** Figma tiñe el fondo con el color de la portada; con canciones sin portada (las del emulador) la app queda neutra; con portada usa `CoverColors`.
-- **Texto mío (no está en Figma):** el subtítulo de «En internet» («Con LRCLIB, letras de la comunidad.») y «Busca un archivo .lrc en SnapTube Audio, Music o Download.» Confirmar redacción.
+## Crítica de diseño (SCR-80 y fila de Ajustes)
+- **Lo que funciona:** jerarquía clara (carátula → título → botón principal en acento); colores del tema, no de la carátula (PEND-08 A); fila de Ajustes igual a Figma 40:1781; hoja de pasos legible.
+- **Diferencias con Figma 41:1906 / 51:5652:**
+  1. Alto: Figma dibuja 380×132; el Pixel Launcher da 4×2 celdas (~360×223 dp) y queda aire debajo del contenido. Se podría centrar mejor o permitir 4×1 en launchers grandes; no lo cambié.
+  2. Botones anterior/siguiente en 48 dp (Figma 44) por INV-06.
+  3. Texto en la fuente del sistema: Glance no admite fuentes propias (Geist).
+  4. En Android 11 las esquinas del widget no recortan (`cornerRadius` solo desde API 31); la carátula sí lleva esquinas en el bitmap.
+- **Contraste:** título y artista pasan 4.5:1 en ambos temas. La marca pequeña (acento sobre `surfaceContainer` claro) tiene bajo contraste, pero es decorativa y así está en Figma.
+- **Hoja de pasos:** los números «1», «2», «3» no tienen ancho fijo y el texto queda apenas desalineado. Menor.
 
-## Ponytail
-Revisión antes de cada commit hasta US4. Para US5 y el pulido no la corrí antes del commit; la corrí ahora sobre `cb5ada7` y `5c9dd73`:
-- **Corregido:** al borrar en SCR-71 la letra de la canción que suena, Letras seguía mostrándola (el estado vive en el `ViewModel` de actividad y `load` ignoraba la misma canción). Ahora SCR-71 llama a `LyricsViewModel.reset()`.
-- **Sin corregir (inofensivo):** `LibraryRepository.forgetSong` borra la fila de la playlist y la letra en dos pasos, sin transacción; si se interrumpe entre ambos queda una letra huérfana que SCR-71 no muestra (solo lista canciones que existen). Sin prueba propia.
+## Ponytail review (diff de B6)
+Sin hallazgos que bloqueen. Uno «nice to have»: al abrir la sesión del widget los datos se calculan dos veces (`datos.first()` y `collectAsState`); ~100 ms, no lo cambié. La regla de R8 no tiene prueba automática; se comprobó a mano con `perfil`.
 
-## Dudas y propuestas
-1. **REQUIERE REVISIÓN HUMANA · red:** primera vez que la app usa `INTERNET` (`AndroidManifest.xml`). Solo con el interruptor encendido; solo salen título, artista, álbum y duración, con `User-Agent: Rola/<versión>`. Probar en el Redmi con una canción real conocida y con LRCLIB encendido, y abrir «Cambiar letra».
-2. **Aviso «Sin conexión» detrás de la hoja:** al buscar en internet desde SCR-61 (hoja «Buscar letra») sin red, la hoja vuelve a salir y no vi el aviso: el `ModalBottomSheet` tapa el área del `SnackbarHost`. Desde SCR-63 sí se ve. Propuesta: que la hoja se cierre mientras busca (como al elegir carpeta) o poner el aviso dentro de la hoja. No lo cambié: es una decisión de diseño. Sin confirmar con el ojo; faltó una captura.
-3. **Pruebas que faltan:** el `LyricsViewModel` y el flujo de navegación no tienen pruebas automáticas. Para el `ViewModel` hace falta `kotlinx-coroutines-test` (dependencia nueva: **espero aprobación**). `forgetSong` no tiene prueba propia.
-4. **Grafo (propuestas, no lo edité):** (a) `privacidad_2_texto` ahora dice la versión del `User-Agent`: anotar en DEC-23 y TEC-LRCLIB; (b) SCR-61 se muestra directo como hoja sin pasar por la pantalla de Letras (la pantalla no se asoma mientras se resuelve); (c) SCR-71 quita una letra con el bote y «Deshacer», sin deslizar; (d) «Cambiar letra» solo si la letra viene de LRCLIB y la duración difiere más de 2 s.
-5. **Figma:** actualizar el desfase (ícono o texto) y la barra de progreso en claro según la decisión de las diferencias 1–3.
-6. Emulador inestable (ANR del sistema por falta de disco y lentitud); lo reinicié en frío. El Redmi no está en adb (solo `emulator-5554`): no instalé `perfil`.
-7. Pendiente del dueño (de la tarea 08): probar `perfil` en el Redmi.
+## Hallazgos de `analyze` (B5)
+- **M1 (media):** «Reproducir» con Rola cerrada depende de que Android deje arrancar la música en segundo plano. En el emulador funciona (Android lo permite por venir de un toque en el widget). En el Redmi falta que Brian lo pruebe a mano.
+- **L1:** en Android 11 la tarjeta no redondea esquinas (la carátula sí).
+- **L2:** fuente del sistema en lugar de Geist.
+- **L3:** el selector de widgets muestra el ícono de Rola, no una vista previa de la tarjeta.
 
-## Git
-Rama `development`. Commits atómicos, en español, sin autoría de IA (revisado con `git log`). Sin PR, sin tocar `main`.
+## REQUIERE REVISIÓN HUMANA
+- `app/proguard-rules.pro` (nuevo) y `proguardFiles(...)` en `release`: configuración de R8. Una sola regla `-keepclassmembers` para el constructor de `InputMerger`.
+- `<receiver>` exportado `RolaWidgetReceiver` en el manifiesto: lo exige Android para los widgets; solo acepta `APPWIDGET_UPDATE`.
+
+## Dependencias nuevas
+- `androidx.glance:glance-appwidget` 1.2.0 (pedida por la tarea, TEC-GLANCE). Trae WorkManager 2.7.1 (ver el arreglo de R8).
+- `kotlinx-coroutines-test` 1.10.2 solo pruebas (aprobada en la tarea 09).
+
+## Para el grafo (propuestas, no editado)
+- SCR-80: anotar el límite de «Forzar detención» y la vista inicial propia (`widget_cargando`).
+- TEC-GLANCE: anotar la regla de R8 para WorkManager mientras Glance traiga una versión < 2.10.
+
+## Preguntas
+1. ¿Aceptamos el aire debajo del contenido en 4×2, o se rediseña la tarjeta para el alto real de dos celdas?

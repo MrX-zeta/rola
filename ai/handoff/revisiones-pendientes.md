@@ -66,3 +66,9 @@ Lo que necesita una decisión del dueño o revisión humana. Cuando se resuelva,
 - Sin probar a mano: «reducir movimiento» en Letras; SCR-62 en vivo.
 - Aviso «Sin conexión» tapado por la hoja de SCR-61: se arregla en la tarea 10, Parte A.
 - `forgetSong` sin transacción (puede dejar una letra huérfana): se arregla en la tarea 10, Parte A.
+
+### Tarea 10 (2026-12-05)
+- **REQUIERE REVISIÓN HUMANA · configuración de R8:** `app/proguard-rules.pro` nuevo con una regla para WorkManager (sin ella el widget se queda cargando en `perfil`/`release`). Se puede quitar cuando Glance traiga WorkManager ≥ 2.10.
+- `<receiver>` exportado del widget (`RolaWidgetReceiver`), como exige Android.
+- Falta que Brian pruebe en el Redmi los tres botones del widget con Rola cerrada (HyperOS no deja tocar el inicio por adb).
+- Alto del widget en 4×2 (~223 dp) contra 132 dp de Figma: queda aire debajo del contenido. Decidir si se rediseña.
