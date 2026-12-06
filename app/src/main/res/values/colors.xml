@@ -3,4 +3,7 @@
     <color name="ic_launcher_background">#C7FF2E</color>
     <color name="marca_tinta">#10100E</color>
     <color name="splash_fondo">#10100E</color>
+    <!-- Vista inicial del widget (sigue el modo del sistema): surfaceContainer y surface de Color.kt. -->
+    <color name="widget_tarjeta">#ECEBE6</color>
+    <color name="widget_hueco">#FFFFFF</color>
 </resources>

@@ -358,4 +358,18 @@
     <string name="sin_letras_titulo">Aún no hay letras guardadas</string>
     <string name="sin_letras_texto">Las letras que encuentres aparecerán aquí.</string>
     <string name="letra_fila">%1$s · %2$s · %3$d KB</string>
+    <!-- Widget (SCR-80) y «Agregar widget» (SCR-70) -->
+    <string name="widget_descripcion">Lo que suena, con anterior, reproducir y siguiente.</string>
+    <string name="widget_elige">Elige una canción</string>
+    <string name="widget_toca_abrir">Toca para abrir Rola</string>
+    <string name="widget_cancion">%1$s, %2$s</string>
+    <string name="agregar_widget">Agregar widget</string>
+    <string name="agregar_widget_texto">Ponlo en tu pantalla de inicio</string>
+    <string name="widget_ya_esta">Ya está en tu inicio</string>
+    <string name="widget_confirma">Confirma en tu inicio</string>
+    <string name="widget_ver_pasos">Ver pasos</string>
+    <string name="widget_paso_1">Mantén pulsado un espacio libre de tu pantalla de inicio.</string>
+    <string name="widget_paso_2">Toca Widgets.</string>
+    <string name="widget_paso_3">Busca Rola y arrastra el widget.</string>
+    <string name="entendido">Entendido</string>
 </resources>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- «Marca» del widget (Figma 41:1925): la r y el disco en un solo color. Se tiñe con el acento. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="18dp"
+    android:height="18dp"
+    android:viewportWidth="18"
+    android:viewportHeight="18">
+    <path
+        android:pathData="M3.9375 14.625V9C3.9375 7.80653 4.41161 6.66193 5.25552 5.81802C6.09943 4.97411 7.24403 4.5 8.4375 4.5"
+        android:strokeColor="@android:color/white"
+        android:strokeWidth="2.8125"
+        android:strokeLineCap="round" />
+    <path
+        android:fillColor="@android:color/white"
+        android:fillType="evenOdd"
+        android:pathData="M15.4688 10.6875C15.4688 11.7318 15.0539 12.7333 14.3155 13.4717C13.5771 14.2102 12.5755 14.625 11.5312 14.625C10.487 14.625 9.48544 14.2102 8.74702 13.4717C8.00859 12.7333 7.59375 11.7318 7.59375 10.6875C7.59375 9.64321 8.00859 8.64169 8.74702 7.90327C9.48544 7.16484 10.487 6.75 11.5312 6.75C12.5755 6.75 13.5771 7.16484 14.3155 7.90327C15.0539 8.64169 15.4688 9.64321 15.4688 10.6875ZM12.5156 10.6875C12.5156 10.4264 12.4119 10.176 12.2273 9.99144C12.0427 9.80684 11.7923 9.70312 11.5312 9.70312C11.2702 9.70312 11.0198 9.80684 10.8352 9.99144C10.6506 10.176 10.5469 10.4264 10.5469 10.6875C10.5469 10.9486 10.6506 11.199 10.8352 11.3836C11.0198 11.5682 11.2702 11.6719 11.5312 11.6719C11.7923 11.6719 12.0427 11.5682 12.2273 11.3836C12.4119 11.199 12.5156 10.9486 12.5156 10.6875Z" />
+</vector>
