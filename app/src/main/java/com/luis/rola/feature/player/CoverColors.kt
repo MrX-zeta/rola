@@ -18,6 +18,7 @@ import coil3.request.SuccessResult
 import coil3.request.allowHardware
 import coil3.toBitmap
 import com.luis.rola.core.data.Song
+import com.luis.rola.core.designsystem.LocalReduceMotion
 import com.luis.rola.core.designsystem.RolaMotion
 import com.luis.rola.core.designsystem.RolaTheme
 import com.luis.rola.core.designsystem.ensureContrast
@@ -88,15 +89,16 @@ fun rememberCoverColors(song: Song): CoverColors {
     )
     val oscuro = c.background.luminance() < 0.5f
     val context = LocalContext.current
+    // Se quedan los colores de la canción anterior hasta tener los nuevos: sin paso por el neutro entre portadas.
     val colors by produceState(fallback, song.id, fallback) {
-        value = fallback
         // Con tamaño fijo: si la portada grande ya está en caché, la reutiliza en vez de decodificarla otra vez.
         val request = ImageRequest.Builder(context).data(song).size(512).allowHardware(false).build()
         val bitmap = (context.imageLoader.execute(request) as? SuccessResult)?.image?.toBitmap()
-        if (bitmap != null) value = withContext(Dispatchers.Default) { coverColors(bitmap, fallback, oscuro) }
+        value = if (bitmap != null) withContext(Dispatchers.Default) { coverColors(bitmap, fallback, oscuro) } else fallback
     }
-    // FR-042: el cambio de color entre canciones es un fundido corto.
-    @Composable fun Color.fundido() = animateColorAsState(this, tween(RolaMotion.MEDIA), label = "portada").value
+    // DEC-28 `reproduciendo`: los colores pasan a los nuevos en 400 ms; con reducir movimiento, fundido corto.
+    val ms = if (LocalReduceMotion.current) RolaMotion.REDUCIDA else RolaMotion.COLORES_PORTADA
+    @Composable fun Color.fundido() = animateColorAsState(this, tween(ms), label = "portada").value
     return CoverColors(
         container = colors.container.fundido(),
         accent = colors.accent.fundido(),

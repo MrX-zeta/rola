@@ -4,6 +4,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.test.getBoundsInRoot
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.performTouchInput
 import com.luis.rola.core.designsystem.LocalReduceMotion
 import androidx.compose.runtime.Composable
@@ -164,5 +165,19 @@ class NowPlayingTest {
         estado = estado.copy(repeat = Repeat.ONE)
         val anchos = (1..6).map { compose.mainClock.advanceTimeBy(16); ancho("repetir_uno") }
         assertTrue("$anchos", anchos.all { it == anchos.last() })
+    }
+
+    @Test
+    fun conReducirMovimientoLaCaratulaNoSeMueveAlCambiarDeCancion() {
+        var estado by mutableStateOf(PlayerState(current = cancion))
+        montar(reduce = true) { estado }
+        val caratulas = { compose.onAllNodesWithTag("caratula", useUnmergedTree = true).fetchSemanticsNodes().map { it.boundsInRoot } }
+        val antes = caratulas().single()
+        compose.mainClock.autoAdvance = false
+        estado = estado.copy(current = Song(2, "Neón", "Ana Vela", null, 0))
+        repeat(8) {
+            compose.mainClock.advanceTimeBy(16)
+            caratulas().forEach { assertEquals(antes, it) } // fundido corto: ni desplazamiento ni escala
+        }
     }
 }

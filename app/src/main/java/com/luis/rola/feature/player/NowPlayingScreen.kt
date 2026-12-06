@@ -2,6 +2,7 @@ package com.luis.rola.feature.player
 
 import android.os.SystemClock
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.Crossfade
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateFloatAsState
@@ -104,6 +105,7 @@ fun NowPlayingScreen(
 ) {
     val song = state.current ?: return
     val c = colors
+    val reduce = LocalReduceMotion.current
     val fondo = MaterialTheme.colorScheme.background
     Box(modifier.fillMaxSize().background(fondo).testTag("reproduciendo")) {
         // Fondo dinámico desde la portada (FR-039).
@@ -152,15 +154,27 @@ fun NowPlayingScreen(
             }
             // Título y «Añadir a una lista» a la derecha (36:1465, FR-041).
             Row(Modifier.padding(start = RolaSpacing.xxl, end = RolaSpacing.md), verticalAlignment = Alignment.CenterVertically) {
-                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                    Text(song.title, style = MaterialTheme.typography.headlineMedium, color = c.content, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                    Text(
-                        song.artist ?: stringResource(R.string.artista_desconocido),
-                        style = MaterialTheme.typography.bodyLarge,
-                        color = c.contentVariant,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
+                // Al cambiar de canción, título y artista se funden (DEC-28 `reproduciendo`).
+                AnimatedContent(
+                    song,
+                    Modifier.weight(1f),
+                    transitionSpec = {
+                        fadeIn(tween(if (reduce) RolaMotion.REDUCIDA else RolaMotion.TEXTO_CANCION))
+                            .togetherWith(fadeOut(tween(RolaMotion.RAPIDA)))
+                    },
+                    contentKey = { it.id },
+                    label = "texto_cancion",
+                ) { s ->
+                    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                        Text(s.title, style = MaterialTheme.typography.headlineMedium, color = c.content, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        Text(
+                            s.artist ?: stringResource(R.string.artista_desconocido),
+                            style = MaterialTheme.typography.bodyLarge,
+                            color = c.contentVariant,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    }
                 }
                 IconButton(onAddToPlaylist) {
                     Icon(painterResource(R.drawable.ic_playlist_add), stringResource(R.string.anadir_a_lista), tint = c.content)
@@ -265,21 +279,23 @@ private fun SwipeableCover(song: Song, hasNext: Boolean, onNext: () -> Unit, onP
                         if (arrastre < 0) onNext() else onPrevious()
                         offsetX.snapTo(0f)
                         entrada.snapTo(0f)
-                        entrada.animateTo(1f, tween(RolaMotion.MEDIA))
+                        entrada.animateTo(1f, tween(if (reduce) RolaMotion.REDUCIDA else RolaMotion.CARATULA))
                     } else {
                         offsetX.animateTo(0f, RolaMotion.o(reduce, RolaMotion.resorte()))
                     }
                 },
             ),
     ) {
-        Cover(
+        // La carátula nueva entra con fundido cruzado sobre la anterior (DEC-28 `reproduciendo`).
+        Crossfade(
             song,
             Modifier.fillMaxSize().graphicsLayer {
                 translationX = offsetX.value
                 alpha = entrada.value
             },
-            shape = MaterialTheme.shapes.extraLarge,
-        )
+            tween(if (reduce) RolaMotion.REDUCIDA else RolaMotion.CARATULA),
+            label = "caratula",
+        ) { s -> Cover(s, Modifier.fillMaxSize().testTag("caratula"), shape = MaterialTheme.shapes.extraLarge) }
     }
 }
 

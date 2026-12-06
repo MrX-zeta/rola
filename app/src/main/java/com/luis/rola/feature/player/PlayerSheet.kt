@@ -86,7 +86,7 @@ class PlayerSheetState(abierto: Boolean, colaAbierta: Boolean, letraAbierta: Boo
 
     suspend fun open(reduce: Boolean, velocity: Float = 0f) {
         try {
-            expansion.animateTo(1f, if (reduce) tween(RolaMotion.MEDIA) else RolaMotion.resorte(), velocity)
+            expansion.animateTo(1f, if (reduce) tween(RolaMotion.REDUCIDA) else RolaMotion.resorte(), velocity)
         } finally {
             opening = false
         }
@@ -100,9 +100,9 @@ class PlayerSheetState(abierto: Boolean, colaAbierta: Boolean, letraAbierta: Boo
     /** Flecha o Atrás: salida más corta que la entrada; al soltar un arrastre, resorte con su velocidad. */
     suspend fun close(reduce: Boolean, velocity: Float = 0f, fromDrag: Boolean = false) {
         val spec = when {
-            reduce -> tween<Float>(RolaMotion.RAPIDA)
+            reduce -> tween<Float>(RolaMotion.REDUCIDA)
             fromDrag -> RolaMotion.resorte()
-            else -> tween(200, easing = RolaMotion.EaseOut)
+            else -> tween(RolaMotion.CERRAR_REPRODUCIENDO, easing = RolaMotion.EaseOut)
         }
         expansion.animateTo(0f, spec, velocity)
         queueOpen = false

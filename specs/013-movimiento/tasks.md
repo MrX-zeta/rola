@@ -21,10 +21,10 @@ Las fases siguen el orden de commits de la tarea 13 (de lo más usado a lo menos
 
 ## Fase 3 · Reproduciendo (`feat(player)`)
 
-- [ ] T010 [US2] Carátula en `Crossfade` de 350 ms por canción dentro de `SwipeableCover`, y título/artista en `AnimatedContent` de 200 ms, en `feature/player/NowPlayingScreen.kt`
-- [ ] T011 [US2] Colores de portada a 400 ms y sin volver al neutro entre portadas en `feature/player/CoverColors.kt`
-- [ ] T012 [US2] Tiempos de abrir/cerrar desde las constantes; con reducir movimiento, 100 ms, en `feature/player/PlayerSheet.kt`
-- [ ] T013 [US2] Prueba Compose: con reducir movimiento, cambiar de canción no desplaza ni escala la carátula, en `app/src/androidTest/java/com/luis/rola/feature/player/NowPlayingTest.kt`
+- [X] T010 [US2] Carátula en `Crossfade` de 350 ms por canción dentro de `SwipeableCover`, y título/artista en `AnimatedContent` de 200 ms, en `feature/player/NowPlayingScreen.kt`
+- [X] T011 [US2] Colores de portada a 400 ms y sin volver al neutro entre portadas en `feature/player/CoverColors.kt`
+- [X] T012 [US2] Tiempos de abrir/cerrar desde las constantes; con reducir movimiento, 100 ms, en `feature/player/PlayerSheet.kt`
+- [X] T013 [US2] Prueba Compose: con reducir movimiento, cambiar de canción no desplaza ni escala la carátula, en `app/src/androidTest/java/com/luis/rola/feature/player/NowPlayingTest.kt`
 - [ ] T014 [US2] Medir en `perfil` abrir/cerrar Reproduciendo (`gfxinfo`) y anotar la decisión del elemento compartido para el reporte
 
 ## Fase 4 · Corazón (`feat(player)`)
