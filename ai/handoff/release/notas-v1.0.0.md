@@ -17,8 +17,8 @@ Descarga `Rola-1.0.0.apk` de esta página, ábrelo en el teléfono y da permiso 
 Si tenías una versión de prueba con otra firma, desinstálala antes (se perderán sus datos).
 
 ### Verificación
-- SHA-256 del APK: `REEMPLAZAR_POR_LA_SUMA`
-- Huella del certificado de firma (SHA-256): `REEMPLAZAR_POR_LA_HUELLA`
+- SHA-256 del APK: `1c0d8be56c6d740728f2464172c4ef162f1e986a9aa23cde6526271acab9a057`
+- Huella del certificado de firma (SHA-256): `c90439e5fc8e22039d5e27d39edf5c7f354e13392729fb41e3bf3a8730a305b1`
 
 ### Conocido
 - Probada principalmente en un Redmi Note 13 Pro+ (HyperOS) y en el emulador de Android. Si algo falla en tu teléfono, abre un issue con el modelo y la versión de Android.
