@@ -103,6 +103,7 @@ class LyricsRepositoryTest {
     fun `apagado no llama a la red`() = runBlocking {
         prefs.lrclibEnabled.value = false
         assertEquals(OnlineOutcome.Disabled, repo().online(cancion))
+        assertEquals(LrclibOutcome.Offline, repo().alternatives(cancion)) // «Cambiar letra» de una letra ya guardada
         assertTrue(cliente.pedidos.isEmpty())
     }
 

@@ -68,6 +68,7 @@ class LyricsRepository(
 
     /** Versiones para «Cambiar letra» (SCR-62), de la más parecida a la menos. */
     suspend fun alternatives(song: Song): LrclibOutcome {
+        if (!preferences.lrclibEnabled.first()) return LrclibOutcome.Offline // INV-01: apagado no sale nada a la red
         val (titulo, artista) = cleanTitle(song.title, song.artist)
         return when (val r = client.search(titulo, artista)) {
             is LrclibOutcome.Found -> LrclibOutcome.Found(sortByMatch(r.results, song.durationMs))
