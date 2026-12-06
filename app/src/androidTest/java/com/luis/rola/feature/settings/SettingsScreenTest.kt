@@ -59,6 +59,7 @@ class SettingsScreenTest {
                 highlightLrclib = resaltar,
                 lyricsFolder = carpeta,
                 onLyricsFolder = { toques += "carpeta" },
+                onClearHistory = { toques += "historial" },
                 savedLyrics = 34,
                 savedLyricsKb = 156,
                 onSavedLyrics = { toques += "guardadas" },
@@ -173,6 +174,14 @@ class SettingsScreenTest {
         compose.onNodeWithText("Carpeta de letras").performClick()
         compose.onNodeWithText("Letras descargadas").performClick()
         assertEquals(listOf("carpeta", "guardadas"), toques)
+    }
+
+    @Test
+    fun borrarHistorialSeVeConSuTextoYLlamaASuAccion() {
+        montar()
+        compose.onNodeWithText("Quita «Escuchado hace poco» y los conteos").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Borrar historial").performClick()
+        assertEquals(listOf("historial"), toques)
     }
 
     @Test

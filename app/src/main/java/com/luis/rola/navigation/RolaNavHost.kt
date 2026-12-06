@@ -560,6 +560,13 @@ fun RolaNavHost(container: AppContainer) {
                     highlightLrclib = entrada.arguments?.getString("resaltar") == "lrclib",
                     lyricsFolder = carpeta,
                     onLyricsFolder = elegirCarpeta,
+                    onClearHistory = {
+                        avisos.launch {
+                            val deshacer = container.history.clear()
+                            if (deshacer != null) avisar(res.getString(R.string.historial_borrado), res.getString(R.string.deshacer), deshacer)
+                            else avisar(res.getString(R.string.historial_no_borrado))
+                        }
+                    },
                     savedLyrics = guardadas.size,
                     savedLyricsKb = kb(guardadas.sumOf { it.bytes }),
                     onSavedLyrics = { nav.navigate("$RUTA_AJUSTES/$RUTA_LETRAS") },

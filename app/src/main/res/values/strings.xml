@@ -338,6 +338,10 @@
     <string name="lib_lrclib">LRCLIB</string>
     <!-- Carpeta y letras descargadas (SCR-70, SCR-71) -->
     <string name="carpeta_de_letras">Carpeta de letras</string>
+    <string name="borrar_historial">Borrar historial</string>
+    <string name="borrar_historial_texto">Quita «Escuchado hace poco» y los conteos</string>
+    <string name="historial_borrado">Historial borrado</string>
+    <string name="historial_no_borrado">No se pudo borrar el historial</string>
     <string name="sin_carpeta">Sin carpeta</string>
     <string name="letras_descargadas">Letras descargadas</string>
     <plurals name="n_letras">

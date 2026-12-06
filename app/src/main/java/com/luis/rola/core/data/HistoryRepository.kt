@@ -27,6 +27,19 @@ class HistoryRepository(
         } catch (_: SQLiteException) {
         }
     }
+
+    /** Borra el historial y devuelve cómo deshacerlo; `null` si el disco falló (no se borró nada). */
+    suspend fun clear(): (suspend () -> Unit)? = try {
+        val rows = dao.takeAll()
+        suspend {
+            try {
+                dao.restore(rows)
+            } catch (_: SQLiteException) { // disco lleno: se pierde el «Deshacer», no la app
+            }
+        }
+    } catch (_: SQLiteException) {
+        null
+    }
 }
 
 internal fun listened(stats: List<PlayStats>, songs: List<Song>): Listened {

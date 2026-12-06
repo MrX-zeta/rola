@@ -2,10 +2,13 @@ package com.luis.rola.core.database
 
 import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
+import com.luis.rola.core.data.HistoryRepository
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /** Base en memoria para las pruebas de Room. */
@@ -119,5 +122,41 @@ class RolaDatabaseTest {
         playlists.restore(antes, filas)
         assertEquals(antes, playlists.get(id))
         assertEquals(listOf(3L, 1L, 2L), ids(id))
+    }
+
+    @Test
+    fun borrarElHistorialNoTocaLoDemasYDeshacerLoDevuelve() = runBlocking {
+        val history = db.history()
+        val repo = HistoryRepository(history, flowOf(emptyList()), clock = { 100 })
+        history.add(PlayHistoryEntity(mediaId = 1, playedAt = 10))
+        history.add(PlayHistoryEntity(mediaId = 2, playedAt = 20))
+        favorites.add(FavoriteEntity(1, addedAt = 1))
+        val lista = playlists.create(PlaylistEntity(name = "Viaje", createdAt = 1, updatedAt = 1))
+        playlists.append(lista, listOf(1, 2), now = 2)
+        db.queue().replace(listOf(QueueEntity(0, 1, 0)))
+        db.lyrics().upsert(LyricsEntity(1, "local", false, "x", savedAt = 1))
+        val antes = history.stats().first().toSet()
+
+        val deshacer = repo.clear()!!
+        assertEquals(0, history.stats().first().sumOf { it.plays })
+        assertEquals(listOf(1L), favorites.ids().first())
+        assertEquals(listOf(1L, 2L), ids(lista))
+        assertEquals(1, db.queue().rows().size)
+        assertEquals("x", db.lyrics().get(1)?.content)
+
+        repo.record(3) // escucha nueva mientras se ve el aviso
+        deshacer()
+        assertEquals(antes + PlayStats(3, 1, 100), history.stats().first().toSet())
+    }
+
+    @Test
+    fun elHistorialSeQuedaConLasUltimas5000() = runBlocking {
+        val history = db.history()
+        repeat(HISTORIAL_MAXIMO) { history.add(PlayHistoryEntity(mediaId = it.toLong(), playedAt = it + 1L)) }
+        assertEquals(HISTORIAL_MAXIMO, history.stats().first().sumOf { it.plays }) // con menos o justo 5 000 no se borra nada
+        history.add(PlayHistoryEntity(mediaId = 9_999, playedAt = 99_999))
+        assertEquals(HISTORIAL_MAXIMO, history.stats().first().sumOf { it.plays })
+        val ids = history.stats().first().map { it.mediaId }.toSet()
+        assertTrue(0L !in ids && 1L in ids && 9_999L in ids)
     }
 }

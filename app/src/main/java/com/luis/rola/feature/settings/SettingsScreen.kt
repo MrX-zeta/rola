@@ -100,6 +100,7 @@ fun SettingsScreen(
     /** Nombre de la carpeta de letras; `null` si no hay (FR-031). */
     lyricsFolder: String? = null,
     onLyricsFolder: () -> Unit = {},
+    onClearHistory: () -> Unit = {},
     savedLyrics: Int = 0,
     savedLyricsKb: Int = 0,
     onSavedLyrics: () -> Unit = {},
@@ -125,6 +126,8 @@ fun SettingsScreen(
             Fila(R.drawable.ic_refresh, R.string.escanear_medios, lastScanText(lastScanAt), ocupado = scanning, onClick = onScan)
             Divisor()
             Fila(R.drawable.ic_folder, R.string.carpeta_de_letras, lyricsFolder ?: stringResource(R.string.sin_carpeta), onClick = onLyricsFolder)
+            Divisor()
+            Fila(R.drawable.ic_delete, R.string.borrar_historial, stringResource(R.string.borrar_historial_texto), flecha = false, onClick = onClearHistory)
         }
         Seccion(R.string.seccion_letras)
         Tarjeta {
@@ -268,6 +271,7 @@ private fun Fila(
     ocupado: Boolean = false,
     /** Ícono en lugar del chevron (la palomita de «Ya está en tu inicio»). */
     final: Int? = null,
+    flecha: Boolean = true,
     onClick: (() -> Unit)? = null,
 ) {
     val c = MaterialTheme.colorScheme
@@ -292,7 +296,7 @@ private fun Fila(
             ocupado -> CircularProgressIndicator(Modifier.size(24.dp), color = c.onSurfaceVariant, strokeWidth = 2.dp)
             final != null -> Icon(painterResource(final), null, Modifier.size(24.dp), tint = c.onSurfaceVariant)
             valor != null -> Text(valor, style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Medium), color = c.onSurfaceVariant)
-            onClick != null -> Icon(painterResource(R.drawable.ic_chevron_forward), null, tint = c.onSurfaceVariant)
+            onClick != null && flecha -> Icon(painterResource(R.drawable.ic_chevron_forward), null, tint = c.onSurfaceVariant)
         }
     }
 }
