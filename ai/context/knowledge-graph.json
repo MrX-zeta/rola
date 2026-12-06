@@ -1,9 +1,9 @@
 {
   "meta": {
     "nombre": "Grafo de conocimiento — Rola",
-    "version": "1.14.1",
+    "version": "1.15.0",
     "actualizado": "2026-12-05",
-    "fase": "Letras hechas (tarea 09). Siguiente: tarea 10, Widget.",
+    "fase": "Widget hecho (tarea 10, falta probarlo en el Redmi). Siguiente: tarea 11, correcciones finales y Maestro.",
     "historial": [
       {
         "version": "1.0.0",
@@ -119,6 +119,11 @@
         "version": "1.14.1",
         "fecha": "2026-12-05",
         "cambio": "Widget: dos tamaños (4×2 y 4×1) con tres botones, carátula que se achica, botón principal con color de la carátula; frames de comparación en Figma. Límites de altura (1–2 filas) y botones de 48 dp en 4×1."
+      },
+      {
+        "version": "1.15.0",
+        "fecha": "2026-12-05",
+        "cambio": "Revisión tarea 10: widget 4×1 por defecto y tope de dos filas en dos capas (DEC-14), regla de R8 (TEC-GLANCE), vista inicial y «Forzar detención» (SCR-80). DEC-32 Historial: fila «Borrar historial» en Ajustes (Figma 117:3520 / 117:3532) y tope de reproducciones; PEND-10 resuelto."
       }
     ],
     "proposito": "Fuente de verdad del contexto, decisiones y restricciones de Rola, para personas y agentes de IA.",
@@ -182,15 +187,15 @@
       "invoca": "pantalla → operación"
     },
     "estadisticas": {
-      "nodos": 168,
-      "aristas": 292,
+      "nodos": 169,
+      "aristas": 295,
       "por_tipo": {
         "proyecto": 1,
         "objetivo": 4,
         "restriccion": 5,
         "actor": 3,
         "tecnologia": 20,
-        "decision": 31,
+        "decision": 32,
         "invariante": 11,
         "pregunta_abierta": 11,
         "fuera_de_alcance": 7,
@@ -207,8 +212,8 @@
       "07": "Inicio y Buscar, historial y persistencia de la reproducción (hecha, revisada 2026-11-26)",
       "08": "Ajustes y legal (hecha, revisada 2026-11-26)",
       "09": "Letras (hecha, revisada 2026-12-03)",
-      "10": "Widget: SCR-80 y fila «Agregar widget» en Ajustes; arreglos: aviso detrás de la hoja SCR-61, pruebas del ViewModel de letras y de forgetSong",
-      "11": "Correcciones finales y Maestro"
+      "10": "Widget: SCR-80 y fila «Agregar widget» en Ajustes; arreglos de letras (hecha, revisada 2026-12-05; falta probarla en el Redmi)",
+      "11": "Correcciones finales y Maestro: DEC-32 Borrar historial y tope, PEND-11 reanudar desde audífonos, Maestro (primera vez), limpieza de avisos, notas de fluidez en el Redmi"
     }
   },
   "nodos": [
@@ -352,7 +357,7 @@
       "id": "TEC-GLANCE",
       "tipo": "tecnologia",
       "nombre": "Jetpack Glance",
-      "descripcion": "Widget de pantalla de inicio.",
+      "descripcion": "Widget de pantalla de inicio. Glance 1.2.0 trae WorkManager 2.7.1: hace falta la regla de R8 de app/proguard-rules.pro (-keepclassmembers de InputMerger) o el widget se queda cargando en perfil/release. Quitar la regla cuando Glance traiga WorkManager ≥ 2.10.",
       "estado": "decidido"
     },
     {
@@ -563,7 +568,7 @@
       "id": "DEC-14",
       "tipo": "decision",
       "nombre": "Widget",
-      "descripcion": "Widget con Glance: carátula, título, anterior, reproducir/pausa, siguiente. «Agregar widget» usa requestPinAppWidget; es idempotente: si ya hay uno (AppWidgetManager.getAppWidgetIds), el botón dice «Ya está en tu inicio». Si el launcher no admite agregarlo desde la app, se muestran instrucciones. AJUSTE (2026-12-05, a partir de la prueba en el Redmi): dos tamaños, completo 4×2 y mediano 4×1, siempre con anterior, reproducir/pausa y siguiente. Al bajar el ancho primero se achica la carátula (122→86 dp en 4×2; 60→52 dp en 4×1; botones 36/44/36 en 4×1 angosto); nunca se muestran botones a medias. Contenido centrado en vertical. El botón de reproducir/pausa toma el color de la carátula como el mini reproductor (sin carátula, verde de marca). Figma: frames «Widget · tamaños (oscuro/claro)» 112:3470 / 112:3549. LÍMITES (2026-12-05): alto de una a dos filas, sin crecer más (evita el widget vacío); ancho = el de las 4 columnas de la pantalla (280–360 dp), sin encoger a 3 columnas. 4×1: fila de 73 dp, carátula 49 dp, anterior/siguiente con zona de 48 dp (INV-06) y reproducir 44 dp; el título se corta mucho en 280 dp (aceptado).",
+      "descripcion": "Widget con Glance: carátula, título, anterior, reproducir/pausa, siguiente. «Agregar widget» usa requestPinAppWidget; es idempotente: si ya hay uno (AppWidgetManager.getAppWidgetIds), el botón dice «Ya está en tu inicio». Si el launcher no admite agregarlo desde la app, se muestran instrucciones. AJUSTE (2026-12-05, a partir de la prueba en el Redmi): dos tamaños, completo 4×2 y mediano 4×1, siempre con anterior, reproducir/pausa y siguiente. Al bajar el ancho primero se achica la carátula (122→86 dp en 4×2; 60→52 dp en 4×1; botones 36/44/36 en 4×1 angosto); nunca se muestran botones a medias. Contenido centrado en vertical. El botón de reproducir/pausa toma el color de la carátula como el mini reproductor (sin carátula, verde de marca). Figma: frames «Widget · tamaños (oscuro/claro)» 112:3470 / 112:3549. LÍMITES FINALES (implementados en la tarea 10): se agrega en 4×1 por defecto y se puede estirar a 4×2; solo cambia el alto, de una a dos filas (el ancho es el de las 4 columnas, 250–360 dp, sin 3 columnas). Tope en dos capas: (1) maxResizeHeight 180 dp y resizeMode horizontal|vertical con minResizeWidth 250 dp, para inicios que lo respetan; (2) si el inicio lo ignora (HyperOS dejaba llegar a ~3 filas), la tarjeta no pasa de 230 dp (ALTO_MAXIMO, ≈2 filas del Pixel), queda pegada arriba y el resto es transparente y sin toque. ALTO_MAXIMO es un valor fijo: si en el Redmi 2 filas miden más de 230 dp, hay que subirlo. 4×1: fila de 73 dp, carátula 49 dp, anterior/siguiente con zona de 48 dp (INV-06) y reproducir 44 dp; el título se corta mucho en 280 dp (aceptado). Un widget que ya estaba en 4×2 no cambia solo: se achica con el asa de abajo. Pendiente: que Brian lo estire hacia abajo y use los tres botones con Rola cerrada en el Redmi.",
       "estado": "decidido"
     },
     {
@@ -1722,7 +1727,7 @@
         "requiere_red": false,
         "tema": "oscuro y claro listos",
         "figma_nodo_claro": "51:5129",
-        "nota": "Sin fila «Otros avisos» (descartada 2026-11-26). Las secciones Letras y Agregar widget se muestran hasta las tareas 09 y 10."
+        "nota": "Sin fila «Otros avisos» (descartada 2026-11-26). Fila «Agregar widget» en APARIENCIA (tarea 10). Fila «Borrar historial» en BIBLIOTECA, tras «Carpeta de letras» (DEC-32; Figma 117:3520 oscuro / 117:3532 claro)."
       }
     },
     {
@@ -1790,7 +1795,8 @@
         "figma_nodo": "41:1888",
         "requiere_red": false,
         "tema": "oscuro y claro listos",
-        "figma_nodo_claro": "51:5648"
+        "figma_nodo_claro": "51:5648",
+        "nota": "Implementada en la tarea 10 con Glance. Vista inicial propia (layout/widget_cargando) con la marca y esqueleto. Tras «Forzar detención» el Pixel Launcher pone un ícono gris hasta que la app se abre (límite del sistema). En Android 11 las esquinas de la tarjeta no recortan (la carátula sí). Fuente del sistema, no Geist (Glance no admite fuentes propias). El selector de widgets muestra el ícono de Rola, no una vista previa."
       }
     },
     {
@@ -1958,8 +1964,8 @@
       "id": "PEND-10",
       "tipo": "pregunta_abierta",
       "nombre": "Historial sin límite ni borrado",
-      "descripcion": "play_history crece sin tope y no hay forma de borrarlo. Propuesta: fila «Borrar historial» en Ajustes (hay que diseñarla) y tope razonable. Se decide al final.",
-      "estado": "propuesto"
+      "descripcion": "play_history crece sin tope y no hay forma de borrarlo. Propuesta: fila «Borrar historial» en Ajustes (hay que diseñarla) y tope razonable. Se decide al final. RESUELTO 2026-12-05 por DEC-32.",
+      "estado": "resuelto"
     },
     {
       "id": "PEND-11",
@@ -1967,6 +1973,18 @@
       "nombre": "Reanudar desde audífonos con la app cerrada",
       "descripcion": "Pulsar play desde audífonos o la notificación con la app cerrada no restaura la cola (Media3 onPlaybackResumption). Propuesta: hacerlo en la tarea 11.",
       "estado": "propuesto"
+    },
+    {
+      "id": "DEC-32",
+      "tipo": "decision",
+      "nombre": "Borrar historial y tope",
+      "descripcion": "Fila «Borrar historial» en Ajustes › BIBLIOTECA (después de «Carpeta de letras»; ícono de bote, sin flecha; subtítulo «Quita «Escuchado hace poco» y los conteos»). Al tocarla se borra al instante, sin diálogo, y sale el aviso «Historial borrado» con «Deshacer» (como SCR-71, DEC-09); al agotarse el aviso ya no se puede recuperar. No toca favoritas, listas, cola ni letras. Tope: play_history conserva las últimas 5 000 reproducciones; al registrar una nueva se borran las más viejas. Con el historial vacío la fila sigue visible y el aviso dice «Historial borrado» igual.",
+      "estado": "propuesto",
+      "detalles": {
+        "figma_nodo": "117:3520",
+        "figma_nodo_claro": "117:3532",
+        "tarea": "11"
+      }
     }
   ],
   "aristas": [
@@ -3459,6 +3477,21 @@
       "de": "PEND-11",
       "a": "DEC-31",
       "relacion": "afina"
+    },
+    {
+      "de": "DEC-32",
+      "a": "TBL-HISTORY",
+      "relacion": "usa"
+    },
+    {
+      "de": "DEC-32",
+      "a": "DEC-30",
+      "relacion": "depende_de"
+    },
+    {
+      "de": "SCR-70",
+      "a": "DEC-32",
+      "relacion": "regida_por"
     }
   ]
 }

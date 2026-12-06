@@ -72,3 +72,9 @@ Lo que necesita una decisión del dueño o revisión humana. Cuando se resuelva,
 - `<receiver>` exportado del widget (`RolaWidgetReceiver`), como exige Android.
 - Falta que Brian pruebe en el Redmi los tres botones del widget con Rola cerrada (HyperOS no deja tocar el inicio por adb).
 - Alto del widget en 4×2 (~223 dp) contra 132 dp de Figma: queda aire debajo del contenido. Decidir si se rediseña.
+
+### Tarea 10 (2026-12-05) · revisada
+- **Aprobados:** `app/proguard-rules.pro` (regla de WorkManager) y el `<receiver>` exportado del widget.
+- **Pendiente de Brian en el Redmi (`perfil`):** estirar el widget hacia abajo (tope de dos filas; si 2 filas miden más de 230 dp, subir `ALTO_MAXIMO`), usar anterior / reproducir / siguiente con Rola cerrada, y confirmar que «Reproducir» arranca la música en segundo plano (M1).
+- Pendiente de Brian desde antes: fundido del tema, deslizar la tarea de recientes, «Escanear de nuevo» con un archivo nuevo, fluidez con 2 000 canciones, una letra real de LRCLIB con «Cambiar letra», «reducir movimiento» en Letras.
+
