@@ -264,6 +264,11 @@
     <!-- Buscar (SCR-40, SCR-41) -->
     <string name="buscar_ayuda">Canciones, álbumes, artistas o listas</string>
     <string name="borrar_busqueda">Borrar búsqueda</string>
+    <string name="recientes">Recientes</string>
+    <string name="quitar_de_recientes">Quitar «%1$s» de recientes</string>
+    <string name="quitaste_de_recientes">Quitaste «%1$s» de recientes</string>
+    <string name="recientes_borrados">Recientes borrados</string>
+    <string name="recientes_no_borrados">No se pudieron borrar los recientes</string>
     <string name="sin_resultados_para">Sin resultados para «%1$s»</string>
     <string name="sin_resultados_consejo">Revisa cómo se escribe o prueba con el nombre del artista o del álbum.</string>
 

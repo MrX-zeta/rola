@@ -14,6 +14,7 @@ import com.luis.rola.core.data.LibraryRepository
 import com.luis.rola.core.data.LibraryScanner
 import com.luis.rola.core.data.MediaStoreSongRepository
 import com.luis.rola.core.data.PreferencesRepository
+import com.luis.rola.core.data.SearchRecents
 import com.luis.rola.core.data.Song
 import com.luis.rola.core.data.SongRepository
 import com.luis.rola.core.database.RolaDatabase
@@ -59,6 +60,7 @@ class AppContainer(context: Context) {
     val scanner = LibraryScanner(songRepository, preferences)
     val library = LibraryRepository(db, songs)
     val history = HistoryRepository(db.history(), songs)
+    val searchRecents = SearchRecents(db.searchRecents(), songs)
     val lyrics = LyricsRepository(
         db.lyrics(),
         HttpLrclibClient("Rola/${BuildConfig.VERSION_NAME}"),

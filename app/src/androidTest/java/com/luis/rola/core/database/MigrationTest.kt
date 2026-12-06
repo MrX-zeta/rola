@@ -10,7 +10,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** v1 → v2 → v3 (FR-046; letras, tarea 09): las sentencias son las de `schemas/1.json`. Room valida el esquema al abrir. */
+/** v1 → v2 → v3 → v4 (FR-046; letras, tarea 09; recientes de Buscar, tarea 12): las sentencias son las de `schemas/1.json`. Room valida el esquema al abrir. */
 class MigrationTest {
 
     private val context = ApplicationProvider.getApplicationContext<Context>()
@@ -38,6 +38,7 @@ class MigrationTest {
             assertTrue(db.history().stats().first().isEmpty())
             assertTrue(db.queue().rows().isEmpty())
             assertTrue(db.lyrics().saved().first().isEmpty())
+            assertTrue(db.searchRecents().ids().first().isEmpty()) // 3 → 4 solo agrega la tabla
         } finally {
             db.close()
         }

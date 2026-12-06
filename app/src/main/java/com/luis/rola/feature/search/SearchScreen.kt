@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
@@ -30,6 +31,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -70,12 +72,16 @@ import com.luis.rola.feature.library.Cover
 import com.luis.rola.feature.library.MenuPlace
 import com.luis.rola.feature.library.SongAction
 import com.luis.rola.feature.library.SongItem
+import com.luis.rola.feature.library.SongRow
 import com.luis.rola.feature.library.cascada
 import com.luis.rola.feature.library.rememberRelojCascada
 import com.luis.rola.feature.playlists.PlaylistCover
 import com.luis.rola.feature.playlists.countText
 
-/** Buscar (SCR-40, Figma 35:1288) y sin resultados (SCR-41, 35:1392). Sin texto, solo el campo (DEC-25). */
+/**
+ * Buscar (SCR-40, Figma 35:1288) y sin resultados (SCR-41, 35:1392). Sin texto: el campo y, si hay, «Recientes»
+ * (DEC-33, 123:3520 / 123:3618). El teclado no se abre solo: sale al tocar el campo.
+ */
 @Composable
 fun SearchScreen(
     query: String,
@@ -88,11 +94,12 @@ fun SearchScreen(
     onOpenPlaylist: (Long) -> Unit,
     favoriteIds: Set<Long> = emptySet(),
     contentPadding: PaddingValues = PaddingValues(),
+    recents: List<Song> = emptyList(),
+    onRemoveRecent: (Song) -> Unit = {},
+    onClearRecents: () -> Unit = {},
 ) {
     val foco = remember { FocusRequester() }
     val focos = LocalFocusManager.current
-    // Al volver con texto no se abre el teclado: taparía los resultados.
-    LaunchedEffect(Unit) { if (query.isEmpty()) foco.requestFocus() }
     val teclado = WindowInsets.ime.asPaddingValues().calculateBottomPadding()
     val abajo = PaddingValues(bottom = maxOf(contentPadding.calculateBottomPadding(), teclado))
     val visibles = results.takeIf { query.isNotBlank() }
@@ -106,6 +113,7 @@ fun SearchScreen(
         )
         SearchField(query, onQuery, foco)
         when {
+            query.isBlank() && recents.isNotEmpty() -> Recents(recents, abajo, onPlay, onRemoveRecent, onClearRecents)
             visibles == null -> {}
             visibles.isEmpty -> NoResults(visibles.query, abajo)
             else -> {
@@ -158,6 +166,43 @@ fun SearchScreen(
                     }
                 }
             }
+        }
+    }
+}
+
+/** «Recientes» (Figma 123:3531): encabezado con «Borrar» y filas con ×. Tocar una la reproduce como un resultado (DEC-30). */
+@Composable
+private fun Recents(
+    recents: List<Song>,
+    contentPadding: PaddingValues,
+    onPlay: (Song) -> Unit,
+    onRemove: (Song) -> Unit,
+    onClear: () -> Unit,
+) {
+    val c = MaterialTheme.colorScheme
+    LazyColumn(Modifier.testTag("recientes"), contentPadding = contentPadding) {
+        item(key = "encabezado") {
+            Row(
+                Modifier.fillMaxWidth().padding(start = RolaSpacing.lg, end = RolaSpacing.xs, top = RolaSpacing.xxs),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(
+                    stringResource(R.string.recientes),
+                    Modifier.weight(1f).semantics { heading() },
+                    style = MaterialTheme.typography.titleLarge,
+                    color = c.onSurface,
+                )
+                TextButton(onClear) {
+                    Text(stringResource(R.string.borrar), style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.SemiBold), color = c.primary)
+                }
+            }
+        }
+        items(recents, key = { it.id }) { song ->
+            SongRow(song, isCurrent = false, trailing = {
+                IconButton({ onRemove(song) }) {
+                    Icon(painterResource(R.drawable.ic_close), stringResource(R.string.quitar_de_recientes, song.title), tint = c.onSurfaceVariant)
+                }
+            }) { onPlay(song) }
         }
     }
 }

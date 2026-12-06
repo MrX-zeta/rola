@@ -410,17 +410,36 @@ fun RolaNavHost(container: AppContainer) {
                 val resultados by buscador.results.collectAsStateWithLifecycle()
                 var texto by rememberSaveable { mutableStateOf("") }
                 LaunchedEffect(texto) { buscador.search(texto) }
+                val recientes by container.searchRecents.songs.collectAsStateWithLifecycle(emptyList())
                 SearchScreen(
                     texto,
                     resultados,
                     onQuery = { texto = it },
-                    onPlay = ::reproducir,
+                    onPlay = {
+                        avisos.launch { container.searchRecents.record(it.id) } // sube aunque ya estuviera (DEC-33)
+                        reproducir(it)
+                    },
                     onSongAction = { s, a -> onSongAction(s, a, null) },
                     onOpenAlbum = { nav.navigate("$RUTA_ALBUM/$it") },
                     onOpenArtist = { nav.navigate(rutaArtista(it)) },
                     onOpenPlaylist = { nav.navigate("$RUTA_LISTA/$it") },
                     favoriteIds = favoriteIds,
                     contentPadding = PaddingValues(bottom = abajo),
+                    recents = recientes,
+                    onRemoveRecent = { song ->
+                        avisos.launch {
+                            val deshacer = container.searchRecents.remove(song.id)
+                            if (deshacer != null) avisar(res.getString(R.string.quitaste_de_recientes, song.title), res.getString(R.string.deshacer), deshacer)
+                            else avisar(res.getString(R.string.recientes_no_borrados))
+                        }
+                    },
+                    onClearRecents = {
+                        avisos.launch {
+                            val deshacer = container.searchRecents.clear()
+                            if (deshacer != null) avisar(res.getString(R.string.recientes_borrados), res.getString(R.string.deshacer), deshacer)
+                            else avisar(res.getString(R.string.recientes_no_borrados))
+                        }
+                    },
                 )
             }
             // Favoritas (id -1) y las listas.

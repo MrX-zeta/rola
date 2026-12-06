@@ -8,6 +8,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsFocused
+import androidx.compose.ui.test.assertIsNotFocused
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
@@ -47,7 +48,7 @@ class SearchScreenTest {
     private val toques = mutableListOf<Any?>()
     private var primario = Color.Unspecified
 
-    private fun montar(inicial: String) {
+    private fun montar(inicial: String, recientes: List<Song> = emptyList()) {
         var texto by mutableStateOf(inicial)
         compose.setContent {
             RolaTheme {
@@ -61,6 +62,9 @@ class SearchScreenTest {
                     onOpenAlbum = { toques += it },
                     onOpenArtist = { toques += it },
                     onOpenPlaylist = { toques += it },
+                    recents = recientes,
+                    onRemoveRecent = { toques += "quitar ${it.title}" },
+                    onClearRecents = { toques += "borrar" },
                 )
             }
         }
@@ -69,8 +73,11 @@ class SearchScreenTest {
     private fun arriba(texto: String) = compose.onNodeWithText(texto).getUnclippedBoundsInRoot().top
 
     @Test
-    fun sinTextoSoloElCampoConElCursorListo() {
+    fun sinTextoSoloElCampoYSinTecladoHastaTocarlo() {
         montar("")
+        compose.onNodeWithTag("campo_buscar").assertIsNotFocused() // sin teclado al entrar (DEC-33)
+        compose.onNodeWithTag("recientes").assertDoesNotExist() // sin recientes, ni la sección ni texto de vacío
+        compose.onNodeWithTag("campo_buscar").performClick()
         compose.onNodeWithTag("campo_buscar").assertIsFocused()
         compose.onNodeWithText("Canciones, álbumes, artistas o listas").assertIsDisplayed()
         listOf("resultados", "sin_resultados").forEach { compose.onNodeWithTag(it).assertDoesNotExist() }
@@ -126,5 +133,21 @@ class SearchScreenTest {
         listOf("Añadir a una lista", "Favorita", "Borrar del dispositivo").forEach { compose.onNodeWithText(it).assertExists() }
         compose.onNodeWithText("Añadir a la cola").performClick()
         assertEquals(listOf("Mar adentro", 2L, "Marea Alta", 5L, "Agua de mar AddToQueue"), toques)
+    }
+
+    @Test
+    fun recientesConElCampoVacioYDanPasoALosResultados() {
+        montar("", recientes = listOf(songs[2], songs[0]))
+        compose.onNodeWithText("Recientes").assertIsDisplayed()
+        assertTrue(arriba("Brillo") < arriba("Agua de mar"))
+        compose.onNodeWithText("Brillo").performClick()
+        compose.onNodeWithContentDescription("Quitar «Agua de mar» de recientes").performClick()
+        compose.onNodeWithText("Borrar").performClick()
+        assertEquals(listOf<Any?>("Brillo", "quitar Agua de mar", "borrar"), toques)
+        compose.onNodeWithTag("campo_buscar").performTextInput("mar")
+        compose.onNodeWithTag("recientes").assertDoesNotExist()
+        compose.onNodeWithTag("resultados").assertIsDisplayed()
+        compose.onNodeWithContentDescription("Borrar búsqueda").performClick()
+        compose.onNodeWithTag("recientes").assertIsDisplayed()
     }
 }

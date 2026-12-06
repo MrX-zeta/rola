@@ -51,6 +51,13 @@ data class PlayHistoryEntity(
     @ColumnInfo(name = "played_at") val playedAt: Long,
 )
 
+/** TBL-SEARCH-RECENTS: canciones reproducidas desde Buscar (DEC-33); una fila por canción. */
+@Entity(tableName = "search_recents")
+data class SearchRecentEntity(
+    @PrimaryKey @ColumnInfo(name = "media_id") val mediaId: Long,
+    @ColumnInfo(name = "played_at") val playedAt: Long,
+)
+
 /** TBL-QUEUE: la cola guardada (DEC-31). [position]: lugar en la lista de Media3; [playOrder]: lugar en que suena. */
 @Entity(tableName = "playback_queue")
 data class QueueEntity(
