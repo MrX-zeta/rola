@@ -1,8 +1,8 @@
 {
   "meta": {
     "nombre": "Grafo de conocimiento — Rola",
-    "version": "1.14.0",
-    "actualizado": "2026-11-26",
+    "version": "1.14.1",
+    "actualizado": "2026-12-05",
     "fase": "Letras hechas (tarea 09). Siguiente: tarea 10, Widget.",
     "historial": [
       {
@@ -114,6 +114,11 @@
         "version": "1.14.0",
         "fecha": "2026-12-03",
         "cambio": "Revisión tarea 09: notas de implementación de letras (DEC-10, DEC-11, TEC-LRCLIB, SCR-71, SCR-60, DEC-23, DEC-24); Figma sin ⋮ ni ícono central de letras en Reproduciendo/Letras."
+      },
+      {
+        "version": "1.14.1",
+        "fecha": "2026-12-05",
+        "cambio": "Widget: dos tamaños (4×2 y 4×1) con tres botones, carátula que se achica, botón principal con color de la carátula; frames de comparación en Figma."
       }
     ],
     "proposito": "Fuente de verdad del contexto, decisiones y restricciones de Rola, para personas y agentes de IA.",
@@ -558,7 +563,7 @@
       "id": "DEC-14",
       "tipo": "decision",
       "nombre": "Widget",
-      "descripcion": "Widget con Glance: carátula, título, anterior, reproducir/pausa, siguiente. «Agregar widget» usa requestPinAppWidget; es idempotente: si ya hay uno (AppWidgetManager.getAppWidgetIds), el botón dice «Ya está en tu inicio». Si el launcher no admite agregarlo desde la app, se muestran instrucciones.",
+      "descripcion": "Widget con Glance: carátula, título, anterior, reproducir/pausa, siguiente. «Agregar widget» usa requestPinAppWidget; es idempotente: si ya hay uno (AppWidgetManager.getAppWidgetIds), el botón dice «Ya está en tu inicio». Si el launcher no admite agregarlo desde la app, se muestran instrucciones. AJUSTE (2026-12-05, a partir de la prueba en el Redmi): dos tamaños, completo 4×2 y mediano 4×1, siempre con anterior, reproducir/pausa y siguiente. Al bajar el ancho primero se achica la carátula (122→86 dp en 4×2; 60→52 dp en 4×1; botones 36/44/36 en 4×1 angosto); nunca se muestran botones a medias. Contenido centrado en vertical. El botón de reproducir/pausa toma el color de la carátula como el mini reproductor (sin carátula, verde de marca). Figma: frames «Widget · tamaños (oscuro/claro)» 112:3470 / 112:3549.",
       "estado": "decidido"
     },
     {
@@ -1849,7 +1854,7 @@
       "id": "PEND-08",
       "tipo": "pregunta_abierta",
       "nombre": "Alcance del color de la portada",
-      "descripcion": "Propuesta: el color sacado de la portada solo se usa en Reproduciendo, Cola, Letras y mini reproductor; el lima en el resto. Alternativas: (B) toda la app cambia de acento con la canción; (C) lima siempre y la portada solo tiñe el fondo del reproductor. RESUELTO (2026-11-14): opción A.",
+      "descripcion": "Propuesta: el color sacado de la portada solo se usa en Reproduciendo, Cola, Letras y mini reproductor; el lima en el resto. Alternativas: (B) toda la app cambia de acento con la canción; (C) lima siempre y la portada solo tiñe el fondo del reproductor. RESUELTO (2026-11-14): opción A. AMPLIADO 2026-12-05: también el botón de reproducir/pausa del widget.",
       "estado": "resuelto"
     },
     {
