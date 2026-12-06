@@ -40,6 +40,8 @@ Brian vio que al achicar el widget se cortaba «Siguiente». Spec actualizada co
 
 **Una sola fila (pedido de Brian, reemplaza los límites de arriba):** el widget queda solo en 4×1. `rola_widget_info.xml`: `minHeight` 40 dp, `targetCellHeight` 1 y `resizeMode="none"` (spec FR-002 y Fase 10, T030–T031). En el emulador, agregado desde Ajustes, entra como 4×1 (`t10-widget-una-fila.png`). Límite del inicio: un widget que ya estaba en 4×2 conserva su tamaño y no se puede achicar (el Pixel Launcher no muestra asas porque el alto actual supera el máximo); hay que quitarlo y volver a agregarlo. Probé dejar redimensionar en vertical con tope de 60 dp para poder achicarlo, pero tampoco muestra asas, así que lo dejé en `none`. El código de 4×2 en `widgetLayout` queda sin uso salvo en inicios que ignoren el tamaño; no lo borré.
 
+**Vuelta al ajuste vertical (pedido de Brian, reemplaza «una sola fila»):** se revirtió `a341d10`: otra vez 4×2 por defecto, redimensionable solo en vertical de 1 a 2 filas (`maxResizeHeight="180dp"`); el ancho sigue fijo en 4 columnas porque en 3 no caben los tres botones (Brian eligió «solo vertical»). Spec FR-002 y Fase 11 (T032–T033). En el emulador: de 1 fila se estira a 2 y ahí se detiene (`t10-widget-tope-2-filas.png`), y vuelve a 1 fila.
+
 **Diferencias con Figma 112:3470 / 112:3549:**
 - Botones anterior/siguiente: zona de 48 dp sin hueco entre ellos (Figma: 44 + 4 dp, mismo ancho total en completo). En mediano Figma dibuja 40/36 dp; aquí son 48 por INV-06, así que a 280 dp el título queda más corto que en Figma.
 - En el Pixel Launcher la fila de 4×1 mide 73 dp (Figma 84): la carátula queda en 49 dp en lugar de 52.
