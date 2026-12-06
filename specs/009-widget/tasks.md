@@ -96,3 +96,8 @@ MVP = Fases 1–3 (el widget que muestra y controla). Luego US2 (verificación),
 
 - [X] T030 Dejar el widget en una fila: `targetCellHeight` 1, `minHeight` 40 dp y `resizeMode="none"` en `res/xml/rola_widget_info.xml` per FR-002 (contradicts)
 - [X] T031 Comprobar a mano que se agrega en 4×1 y no se estira; reporte per FR-002 (missing)
+
+## Phase 11: Convergence
+
+- [X] T032 Volver a redimensionar en vertical de una a dos filas (`resizeMode="vertical"`, `minResizeHeight` 40 dp, `maxResizeHeight` 180 dp, 4×2 por defecto) en `res/xml/rola_widget_info.xml` per FR-002 (contradicts)
+- [X] T033 Comprobar a mano que baja a 1 fila y no pasa de 2; reporte per FR-002 (missing)
