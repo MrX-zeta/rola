@@ -1,65 +1,70 @@
-# Tarea 12 · Experiencia y cierre
+# Tarea 13 · Movimiento
 
-**Estado:** esperando revisión
+**Estado:** lista
 **Escrita:** 2026-12-06 · sesión de diseño
 **Rama:** `development`. En worktree: actualízalo con `origin/development` antes de empezar y al final sube tu rama a `origin development`.
-**Grafo:** 1.17.0 · **Spec Kit:** una sola spec `specs/012-experiencia/` para las Partes A a D (cuatro mejoras de uso); la Parte E (Maestro) y la F no llevan spec.
+**Grafo:** 1.18.0 · **Spec Kit:** una sola spec `specs/013-movimiento/`.
 **Ponytail:** off del `/speckit-specify` al `/speckit-analyze`; full el resto. Detente y pide a Brian que lo cambie en cada vuelta.
-**Dispositivo:** emulador; si el Redmi aparece en adb, instálale `perfil` al final.
-**Después de esta viene la tarea 13 (movimiento):** aquí no se animan cosas nuevas. Si una mejora necesita movimiento, déjala sin animar y anótalo en el reporte.
+**Dispositivo:** emulador; si el Redmi aparece en adb, instálale `perfil` al final. **Las animaciones se juzgan en `perfil`, nunca en `debug`** (DEC-28 `fluidez`).
+**Skills:** `animate` para construir cada animación (sus ejemplos son web: aplica sus decisiones —si animar, curva, duración, interrupción, salida— con las APIs de Compose); `review-animations` sobre el diff al final. No uses `improve-animations`.
 
-## Respuestas a la tarea 11
-- **`MediaButtonReceiver` exportado, `PlaybackService` exportado y el arreglo de «Cambiar letra» sin red:** revisados y **aprobados**.
-- **Dudas del clarify de DEC-32:** confirmadas por Brian. DEC-32 y PEND-11 ya están como «decidido» y «resuelto» en el grafo.
-- **`RolaNavHost.kt` (896 líneas):** se queda así hasta después del lanzamiento. No lo separes en esta tarea.
-- **Notas para el grafo (DataStore, repetir, permisos):** ya aplicadas en 1.16.0.
-- Falta, y es de Brian: instalar Maestro y las pruebas en el Redmi (ver `revisiones-pendientes.md`).
+## Respuestas a la tarea 12
+- **Aprobada** sin cambios. «Cambiar letra» queda en Letras (SCR-60); DEC-11, DEC-33, DEC-34 y DEC-35 ya llevan lo implementado (grafo 1.18.0).
+- Brian aún no corre Maestro ni probó el cierre deslizando en el Redmi; no es parte de esta tarea.
 
 ## Paso 0 · Comprobación
-- `git log --oneline -3` incluye `docs: sesión de diseño tarea 12`. Si no, detente.
+- `git log --oneline -3` incluye `docs: sesión de diseño tarea 13`. Si no, detente.
 
 ---
 ## Lectura obligatoria
-- Grafo: DEC-11 (nota del 2026-12-06), DEC-33, TBL-SEARCH-RECENTS, DEC-34, DEC-35, DEC-30 (tocar una canción arma la cola), DEC-24 (arrastre de la cola), DEC-04 (umbrales de gesto), DEC-09, INV-06, INV-10.
-- Figma (archivo `SgqjjZGWGQKXuJVtv5VmNf`, usa `figma-design-to-code`): **Buscar · recientes** oscuro **123:3520** y claro **123:3618**; Buscar con resultados 35:1288 / 51:4081; Opciones de letra SCR-61 38:1690 / 51:4894; Cola SCR-52 36:1557 / 51:4570; Letras SCR-60 38:1574 / 51:4780; Lista con canciones SCR-32 34:1345 / 51:3943.
+- Grafo: **DEC-28** (en especial `detalles.pulido_2026_12`: ahí está cada animación con sus valores), **DEC-36** (barras), DEC-29 (corazón), DEC-04 (gestos de Reproduciendo), DEC-24, DEC-09, INV-06 (reducir movimiento), INV-11.
+- Código existente: `core/designsystem/Motion.kt` (`RolaMotion`, `LocalReduceMotion`), `feature/library/Cascada.kt`, `feature/player/` (`PlayerSheet`, `NowPlayingScreen`, `FavoriteButton`, `MiniPlayer`, `QueueScreen`, `CoverColors`), `navigation/RolaNavHost.kt`. Reutiliza tokens, curvas y el reloj de la cascada; no inventes otros.
+- Figma: barras de «sonando» en la fila actual de Biblioteca (oscuro 32:691, claro 51:2428), de lista (34:1401 / 51:3969) y en la cola (36:1590). Usa `figma-design-to-code`.
+- Contexto de Brian: la cascada «sale muy rápido y brusco»; el cambio de canción en Reproduciendo es brusco y sin animación; el corazón dura muy poco; faltan animaciones al borrar, al entrar a una lista, al tocar repetir y aleatorio, y al cambiar de chip en Biblioteca; las barras de la cola no se mueven y no hay barras en Biblioteca.
 
 ---
 ## Pasos 1 a 5 · Spec (Ponytail off)
 `/speckit-specify` con este texto:
-> 1) Si el interruptor «Buscar letras en internet» está apagado, la opción «Cambiar letra» desaparece de las opciones de letra; al encenderlo vuelve. 2) Los tiempos totales de una lista, álbum o artista se muestran en horas y minutos: «19 h 34 min» en lugar de «1174 min»; con menos de una hora solo «32 min»; con horas exactas solo «2 h». 3) Las hojas de la cola y de las letras se cierran deslizando hacia abajo. 4) En Buscar el teclado no se abre solo; sale al tocar el campo. Con el campo vacío veo «Recientes»: las últimas canciones que reproduje desde Buscar, con un × para quitar cada una y «Borrar» para quitarlas todas, con aviso y «Deshacer».
+> Quiero que los movimientos de Rola se sientan suaves y claros, sin ser lentos: 1) la cascada de canciones al entrar a Biblioteca es más pausada; 2) en Reproduciendo, al cambiar de canción la carátula, el título, el artista y los colores se funden, y la pantalla sube y baja con suavidad desde la mini tarjeta; 3) el ícono de reproducir/pausa se transforma y el botón responde al toque; 4) el corazón de favoritos dura lo suficiente para apreciarse; 5) al borrar una fila (cola, lista, letras descargadas, canción) sale con animación y las demás suben, y «Deshacer» la devuelve con animación; 6) al entrar a una lista, álbum o artista la pantalla entra deslizando; 7) los botones repetir y aleatorio responden al toque y cambian de estado con animación; 8) al cambiar entre Listas, Álbumes, Artistas y Canciones el contenido se funde con un pequeño desplazamiento; 9) la canción que suena lleva tres barras que se mueven, en la cola y en Biblioteca, listas, álbum, artista, Favoritas y Buscar. Con «reducir movimiento» todo es instantáneo o un fundido muy corto.
 
-`/speckit-clarify` (propuestas; confirma lo dudoso con Brian):
-- **A.** Con el interruptor apagado, «Cambiar letra» **no se dibuja** (no queda atenuado ni con aviso). Lo que ya está guardado se sigue mostrando. Si el interruptor se enciende con la hoja abierta, aparece sin cerrarla.
-- **B.** Reglas de DEC-34: suma en segundos y redondea una sola vez al minuto; menos de 1 min muestra «1 min». Se aplica a **todo** total de duración de la app (revisa lista, álbum, artista, Favoritas, Inicio). La duración de una canción sigue en m:ss. Se centraliza en una función con pruebas.
-- **C.** Reglas de DEC-35: cerrar desde la barra superior o el asa siempre; desde el contenido solo con la lista arriba del todo; umbral 96 dp o 400 dp/s; sigue al dedo y nunca queda a medias. En la cola, arrastrar una fila para reordenar tiene prioridad (DEC-24). Revisa **cómo está hecha hoy** cada hoja (`ModalBottomSheet`, pantalla propia u otra) y dilo en la spec. Si una ya cierra deslizando, solo se comprueba y se prueba.
-- **D.** Reglas de DEC-33: sin enfoque automático (sin teclado al entrar); últimas 8 canciones reproducidas desde resultados de Buscar; sin repetidas (si se repite, sube); tabla nueva `search_recents` (`media_id`, `played_at`) en Room **v4 con migración automática**; una canción borrada del teléfono sale de recientes; sin recientes no se muestra la sección ni texto de vacío; × y «Borrar» con aviso y «Deshacer» (mismo patrón de DEC-32); tocar una reciente reproduce igual que un resultado (DEC-30). Al escribir, los recientes dan paso a los resultados. **No se guardan textos de búsqueda.**
-- Duda para Brian: si prefiere que el teclado se abra solo con un retraso de 600 ms en lugar de no abrirse, se cambia; la propuesta es que no se abra.
+`/speckit-clarify`: usa los valores de `pulido_2026_12` de DEC-28 como propuesta y no preguntes lo que ya dice el grafo. Pregunta a Brian solo lo que de verdad cambie el resultado. Propuestas:
+- **Todos los valores van en un solo lugar** (`Motion.kt`, constantes con nombre, un comentario con el pedido de Brian) para poder ajustar tiempos en una línea después de verlos en el Redmi. Sin números mágicos en las pantallas.
+- **Cascada:** reemplaza `ESCALON_MS`/`FILA_MS` por 40 ms de escalón y 300 ms por fila, subida de 12 dp, `EaseOut`, máximo 8 filas. El «tope de 300 ms» de DEC-28 es **por elemento**; documéntalo. Sigue sin repetirse al cambiar de chip y sin cascada con reducir movimiento.
+- **Reproduciendo:** el cambio de canción con `Crossfade`/`AnimatedContent` sobre la carátula (350 ms) y el texto (200 ms); los colores de `CoverColors` con `animateColorAsState` (400 ms). Abrir y cerrar sigue al dedo, es interrumpible y respeta DEC-04; si hoy ya sube desde la mini tarjeta, ajusta tiempos (300 ms entrada, 200 ms salida) y no la rehagas. **Decide con medición** si un elemento compartido cuesta lo razonable; si no, deslizamiento vertical + fundido.
+- **Reproducir/pausa:** fundido + escala 0.8→1 en 180 ms (`AnimatedContent` o `Crossfade` del ícono) en la mini tarjeta y en Reproduciendo; al pulsar, escala 0.92 con resorte y vuelve al soltar.
+- **Corazón:** al marcar, escala 0.6→1.25→1 con resorte (`dampingRatio` ≈ 0.45), ≈ 450 ms, más la ráfaga existente alargada a ≈ 600 ms; al desmarcar, 250 ms sin ráfaga. Es la excepción documentada a los 300 ms. Mantén la vibración ligera y el cambio simple con reducir movimiento.
+- **Borrado:** `Modifier.animateItem()` con salida de fundido + colapso de altura de 240 ms (curva de entrada y salida) y reubicación de las demás con resorte; «Deshacer» devuelve la fila con entrada de 250 ms. Aplica a quitar de la cola, quitar de una lista, letras descargadas (SCR-71) y canción borrada del teléfono. Revisa que el arrastre para reordenar la cola (DEC-24) no se rompa.
+- **Entrar a una lista/álbum/artista:** transiciones del `NavHost` solo para pantallas hijas: entran 24 dp desde la derecha con fundido en 280 ms; salen en 200 ms; al volver, al revés. Con reducir movimiento, fundido de 100 ms. La raíz de Biblioteca **no se anima ni se saca de la composición** (DEC-28 `biblioteca_fuera_del_navhost`); el fundido entre pestañas que ya existe no cambia.
+- **Repetir y aleatorio:** pulso de escala 1→0.85→1 con resorte al tocar y cambio de color/fondo en 200 ms; repetir (OFF→ALL→ONE): el «1» entra con escala 0.6→1 y fundido de 150 ms; vibración ligera.
+- **Chips de Biblioteca:** `AnimatedContent` con fundido cruzado + desplazamiento horizontal de 16 dp hacia el lado del chip nuevo (según el orden Listas, Álbumes, Artistas, Canciones), 250 ms; el fondo lima del chip cambia en 200 ms; sin cascada. La barra de abecedario y el scroll de cada pestaña conservan su posición.
+- **Barras (DEC-36):** un componente `EqualizerBars` (3 barras de 3 dp, 4 a 16 dp de alto, ciclo de 800 a 1 100 ms desfasado por barra con `rememberInfiniteTransition`, `EaseInOut`) con color del título de la fila; **solo la fila actual lo lleva** y solo anima mientras suena; en pausa quedan quietas a media altura; con reducir movimiento, quietas. Se coloca a la izquierda del ⋮ con 4 dp de separación (el título se acorta antes). Reemplaza el ecualizador estático actual de la cola.
 
-`/speckit-plan`, `/speckit-tasks`, `/speckit-analyze`. Commit `docs(spec): 012 experiencia`. Detente y pide a Brian que pase Ponytail a **full**.
+`/speckit-plan`, `/speckit-tasks`, `/speckit-analyze`. Commit `docs(spec): 013 movimiento`. Detente y pide a Brian que pase Ponytail a **full**.
 
 ---
 ## Paso 6 · `/speckit-implement` (Ponytail full)
-Un commit por parte, en este orden:
-1. **A · «Cambiar letra» oculto** (`fix(lyrics)`). Pruebas: JUnit/Compose de que no se dibuja con el interruptor apagado y sí con él encendido. Corrige también el aviso «Sin conexión» que salía en ese caso.
-2. **B · Duración en horas** (`feat(core)`). Pruebas JUnit de la función: 0 s, 59 s, 60 s, 32 min, 59 min 40 s, 1 h exacta, 120 min, 1174 min → «19 h 34 min», 1 min 29 s sumados de canciones que redondeadas por separado darían otro total.
-3. **C · Cerrar hojas deslizando** (`feat(player)`). Pruebas Compose si es posible; si no, prueba manual con capturas. Comprueba que arrastrar una fila de la cola no cierre la hoja y que el scroll de la lista de letras no cierre la hoja cuando no está arriba.
-4. **D · Buscar con recientes** (`feat(search)`). Pruebas: Room (máximo 8, sin repetidas y la repetida sube, borrar una canción del teléfono la quita, «Deshacer» devuelve), migración v3→v4, Compose (sin teclado al entrar, aparecen y desaparecen los recientes al escribir). Compara con Figma 123:3520 / 123:3618.
+Un commit por grupo, en este orden (de lo más usado a lo menos), cada uno con `review-animations` antes de hacer commit:
+1. **Tokens y cascada** (`feat(motion)`): constantes nuevas en `Motion.kt`; cascada más pausada.
+2. **Reproducir/pausa y botones repetir/aleatorio** (`feat(player)`).
+3. **Reproduciendo** (`feat(player)`): cambio de canción, colores, abrir/cerrar.
+4. **Corazón** (`feat(player)`).
+5. **Barras de «sonando»** (`feat(player)`, `feat(library)`): componente, cola y todas las listas de DEC-36.
+6. **Chips de Biblioteca** (`feat(library)`).
+7. **Entrar a lista, álbum y artista** (`feat(nav)`).
+8. **Borrado** (`feat(motion)`): cola, listas, letras descargadas, canción borrada.
 
-`design-critique` de Buscar con recientes (oscuro y claro) contra Figma.
-
----
-## Parte E · Maestro (Ponytail full)
-- `maestro --version`. Si **no** está instalado, no lo instales por tu cuenta: anótalo en el reporte y sigue. Si **sí** está:
-  1. Corre los tres flujos de `.maestro/` en el emulador (`debug`, onboarding hecho, música de prueba escaneada) y arregla textos o coordenadas de los que fallen. Anota cuáles pasaron.
-  2. Agrega `.maestro/buscar-recientes.yaml`: entrar a Buscar (no sale teclado), buscar «mar», tocar una canción, volver a Buscar con el campo vacío y ver «Recientes» con esa canción, quitarla con × y «Deshacer».
-- Los flujos viven fuera de Gradle; no agregues dependencias.
-
----
-## Parte F · Hallazgos de Brian en el Redmi
-- Lee `ai/handoff/revisiones-pendientes.md`: si Brian anotó resultados nuevos en «Tarea 11», arréglalos si son errores claros y pequeños; lo demás va al reporte como propuesta. Si no anotó nada, sáltala.
+Reglas para todas:
+- **Qué se anima:** `transform` y `opacity` (`graphicsLayer`); nunca propiedades de layout por cuadro salvo el colapso de altura del borrado, que debe usar `animateItem`/`AnimatedVisibility` y no medir cada cuadro a mano.
+- **Interrumpibles:** si el usuario toca otra vez a medias, sigue desde donde va (resortes), sin saltos.
+- **Reducir movimiento (INV-06):** una prueba por grupo que verifique que con `LocalReduceMotion = true` no hay desplazamiento ni escala (instantáneo o fundido ≤ 100 ms).
+- **Fluidez:** nada de recomposiciones por cuadro (lee los valores animados en `graphicsLayer {}`/`drawBehind {}` y no en el cuerpo del composable); las barras no recomponen la fila. Compruébalo en `perfil` con la biblioteca de 2 000 canciones del emulador y anota si notas saltos.
+- **No rompas** el arrastre de la cola, los gestos de DEC-04, el cierre deslizando de DEC-35 ni que la música siga sonando al abrir y cerrar capas (INV-11).
+- **Pruebas:** JUnit de las funciones puras (por ejemplo cuántas filas entran en cascada y su retraso por índice, el desplazamiento según el orden de los chips); Compose de que las barras solo existen en la fila actual y de reducir movimiento. Las animaciones en sí se prueban a mano.
+- Registra en el reporte, por animación, el valor final (duración y curva) y cualquier decisión que hayas tomado midiendo.
 
 ---
 ## Paso final · Comprobaciones y reporte
 - `./gradlew :app:assembleDebug :app:assemblePerfil :app:testDebugUnitTest :app:lintDebug` y todas las pruebas de Compose tras el último cambio (si el emulador se cae por falta de espacio, dilo y córrelas por partes).
-- Capturas en `ai/handoff/capturas/`: `t12-buscar-recientes.png` (oscuro y claro), `t12-buscar-sin-teclado.png`, `t12-lista-horas.png`, `t12-cola-cerrar.png`, `t12-letras-cerrar.png`, `t12-letra-sin-cambiar.png`.
-- `/ponytail:ponytail-review`, `git log` sin autoría de IA, push a `origin development`. Reporte con decisiones, dudas, lo que no se pudo probar y estado «esperando revisión».
+- A mano en `perfil` (Redmi si aparece en adb; si no, emulador): cascada, cambio de canción con la pantalla Reproduciendo abierta, reproducir/pausa, corazón, quitar una canción de la cola con «Deshacer», entrar a una lista y volver, repetir y aleatorio, cambiar entre los cuatro chips, barras en la cola y en Biblioteca (con la música sonando y en pausa), y todo con «Quitar animaciones» activado.
+- Capturas en `ai/handoff/capturas/`: `t13-barras-biblioteca.png`, `t13-barras-cola.png`, `t13-repetir-uno.png`. (Las animaciones no se capturan en imagen: Brian las juzga en su teléfono.)
+- `/ponytail:ponytail-review`, `git log` sin autoría de IA, push a `origin development`. Reporte con la tabla de valores finales por animación, decisiones, lo que no se pudo probar y estado «esperando revisión».

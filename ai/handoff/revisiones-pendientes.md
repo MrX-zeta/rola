@@ -97,3 +97,9 @@ Lo que necesita una decisión del dueño o revisión humana. Cuando se resuelva,
 - Maestro sigue sin instalar: no se corrieron los flujos ni se agregó `buscar-recientes.yaml`.
 - Pendiente de Brian en el Redmi: cerrar la cola y las letras deslizando con el dedo; lo pendiente de la tarea 11.
 - Propuestas al grafo en el reporte: DEC-11 → SCR-60; esquema de `search_recents`.
+
+### Tarea 12 (2026-12-06) · revisada
+- **Aprobada** sin cambios. «Cambiar letra» queda en Letras (SCR-60).
+- **Pendiente de Brian:** instalar Maestro y correr los flujos de `.maestro/` (aún no se corrieron ni existe `buscar-recientes.yaml`); en el Redmi, probar con el dedo cerrar la cola y las letras deslizando hacia abajo, y Buscar sin teclado con «Recientes».
+- Sin probar: el gesto de cerrar con TalkBack (se cierra con el botón de la barra).
+

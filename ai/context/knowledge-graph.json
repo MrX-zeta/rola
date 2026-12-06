@@ -1,9 +1,9 @@
 {
   "meta": {
     "nombre": "Grafo de conocimiento — Rola",
-    "version": "1.17.0",
+    "version": "1.18.0",
     "actualizado": "2026-12-06",
-    "fase": "Tarea 11 revisada. Siguen la tarea 12 (experiencia y cierre) y la 13 (movimiento).",
+    "fase": "Tarea 12 revisada. Siguiente: tarea 13, movimiento.",
     "historial": [
       {
         "version": "1.0.0",
@@ -134,6 +134,11 @@
         "version": "1.17.0",
         "fecha": "2026-12-06",
         "cambio": "Pedidos de Brian tras la tarea 11: «Cambiar letra» desaparece con LRCLIB apagado (DEC-11); DEC-33 Buscar con recientes y sin teclado automático (TBL-SEARCH-RECENTS); DEC-34 duración total en horas y minutos; DEC-35 cerrar hojas deslizando; DEC-36 indicador «sonando» con barras; DEC-28 con la lista de animaciones por pulir. Figma: Buscar · recientes (123:3520 oscuro / 123:3618 claro) y barras en la fila sonando de Biblioteca y listas."
+      },
+      {
+        "version": "1.18.0",
+        "fecha": "2026-12-06",
+        "cambio": "Revisión tarea 12: «Cambiar letra» vive en Letras (SCR-60), formatTotal (DEC-34), cerrarDeslizando (DEC-35, la cola y las letras son capas dentro de PlayerSheet), recientes de Buscar con search_recents en Room v4 (DEC-33)."
       }
     ],
     "proposito": "Fuente de verdad del contexto, decisiones y restricciones de Rola, para personas y agentes de IA.",
@@ -224,7 +229,7 @@
       "09": "Letras (hecha, revisada 2026-12-03)",
       "10": "Widget: SCR-80 y fila «Agregar widget» en Ajustes; arreglos de letras (hecha, revisada 2026-12-05; falta probarla en el Redmi)",
       "11": "Correcciones finales y Maestro (hecha, revisada 2026-12-06). Cierre pendiente: pruebas de Brian, Maestro y «Cambiar letra» con el interruptor apagado.",
-      "12": "Experiencia y cierre: «Cambiar letra» oculto con LRCLIB apagado, DEC-33 Buscar con recientes, DEC-34 duración en horas, DEC-35 cerrar hojas deslizando, Maestro y arreglos de las pruebas de Brian",
+      "12": "Experiencia y cierre (hecha, revisada 2026-12-06)",
       "13": "Movimiento: cascada, Reproduciendo, reproducir/pausa, corazón, borrado, entrar a listas, repetir/aleatorio, chips, DEC-36 barras (ver DEC-28 pulido_2026_12)"
     }
   },
@@ -559,7 +564,7 @@
       "id": "DEC-11",
       "tipo": "decision",
       "nombre": "Coincidencia y desfase con LRCLIB",
-      "descripcion": "Antes de buscar se limpia el título (quita «(Official Video)», «[Lyrics]», «Artista - » al inicio, etc.). Se intenta /api/get con duración; si falla, /api/search. Si la duración de la letra difiere más de 2 s de la canción, aparece el botón «Cambiar letra» (hoja con otras opciones de /api/search). El usuario puede ajustar el desfase en pasos de 0.5 s; se guarda por canción. IMPLEMENTADO: «Cambiar letra» solo si la letra viene de LRCLIB y la duración difiere más de 2 s. Desfase con botones de ícono − y + de 48 dp (INV-06); Figma dibuja píldoras con texto (diferencia aceptada). Las líneas se atenúan según su distancia a la activa (aceptado). CAMBIO (2026-12-06, Brian): con el interruptor de LRCLIB apagado, «Cambiar letra» desaparece de SCR-61 (no queda atenuado ni con aviso); reaparece al encenderlo.",
+      "descripcion": "Antes de buscar se limpia el título (quita «(Official Video)», «[Lyrics]», «Artista - » al inicio, etc.). Se intenta /api/get con duración; si falla, /api/search. Si la duración de la letra difiere más de 2 s de la canción, aparece el botón «Cambiar letra» (hoja con otras opciones de /api/search). El usuario puede ajustar el desfase en pasos de 0.5 s; se guarda por canción. IMPLEMENTADO: «Cambiar letra» solo si la letra viene de LRCLIB y la duración difiere más de 2 s. Desfase con botones de ícono − y + de 48 dp (INV-06); Figma dibuja píldoras con texto (diferencia aceptada). Las líneas se atenúan según su distancia a la activa (aceptado). CAMBIO (2026-12-06, Brian): con el interruptor de LRCLIB apagado, «Cambiar letra» desaparece de SCR-61 (no queda atenuado ni con aviso); reaparece al encenderlo. El botón vive en Letras (SCR-60), no en SCR-61 (confirmado en la tarea 12).",
       "estado": "decidido"
     },
     {
@@ -2013,7 +2018,7 @@
       "id": "DEC-33",
       "tipo": "decision",
       "nombre": "Buscar: recientes y teclado",
-      "descripcion": "Buscar no abre el teclado al entrar (sin enfoque automático): sale cuando se toca el campo. Con el campo vacío y con recientes, debajo del campo aparece «Recientes» con las últimas 8 canciones que se reprodujeron desde los resultados de Buscar (la más reciente arriba, sin repetidas: si se repite sube), cada una con ×, y «Borrar» arriba a la derecha. × quita una y «Borrar» quita todas, las dos con aviso y «Deshacer» (DEC-09). Tocar una reciente la reproduce igual que un resultado (DEC-30). Al escribir, los recientes dan paso a los resultados. Sin recientes no se muestra la sección ni texto de vacío. Si una canción se borra del teléfono, sale de recientes. No se guardan textos de búsqueda, solo canciones. Alternativa si Brian prefiere abrir el teclado solo: esperar 600 ms tras la entrada.",
+      "descripcion": "Buscar no abre el teclado al entrar (sin enfoque automático): sale cuando se toca el campo. Con el campo vacío y con recientes, debajo del campo aparece «Recientes» con las últimas 8 canciones que se reprodujeron desde los resultados de Buscar (la más reciente arriba, sin repetidas: si se repite sube), cada una con ×, y «Borrar» arriba a la derecha. × quita una y «Borrar» quita todas, las dos con aviso y «Deshacer» (DEC-09). Tocar una reciente la reproduce igual que un resultado (DEC-30). Al escribir, los recientes dan paso a los resultados. Sin recientes no se muestra la sección ni texto de vacío. Si una canción se borra del teléfono, sale de recientes. No se guardan textos de búsqueda, solo canciones. Alternativa si Brian prefiere abrir el teclado solo: esperar 600 ms tras la entrada. IMPLEMENTADO (tarea 12): tabla search_recents(media_id PK, played_at) en Room v4 con AutoMigration(3,4); tope de 8; una canción borrada fuera de Rola se oculta pero cuenta para el tope hasta que otras la empujen; el campo dice «Canciones, álbumes, artistas o listas».",
       "estado": "decidido",
       "detalles": {
         "figma_nodo": "123:3520",
@@ -2033,21 +2038,22 @@
           "media_id",
           "played_at"
         ],
-        "regla": "Máximo 8; se repite la misma canción: se actualiza played_at; se limpia al borrar la canción del teléfono."
+        "regla": "Máximo 8; se repite la misma canción: se actualiza played_at; se limpia al borrar la canción del teléfono.",
+        "esquema": "search_recents(media_id PK, played_at), tope 8, Room v4 AutoMigration(3,4)"
       }
     },
     {
       "id": "DEC-34",
       "tipo": "decision",
       "nombre": "Duración total en horas y minutos",
-      "descripcion": "Toda duración total (lista, álbum, artista y donde aparezca) se suma en segundos y se redondea una sola vez al minuto. Menos de 60 min: «N min» (menos de 1 min: «1 min»). Horas exactas: «N h». Si no: «N h M min». Ejemplo: 1 174 min → «19 h 34 min»; 32 min → «32 min»; 120 min → «2 h». Nunca «0 h N min». La duración de una canción sigue en m:ss.",
+      "descripcion": "Toda duración total (lista, álbum, artista y donde aparezca) se suma en segundos y se redondea una sola vez al minuto. Menos de 60 min: «N min» (menos de 1 min: «1 min»). Horas exactas: «N h». Si no: «N h M min». Ejemplo: 1 174 min → «19 h 34 min»; 32 min → «32 min»; 120 min → «2 h». Nunca «0 h N min». La duración de una canción sigue en m:ss. IMPLEMENTADO (tarea 12): función formatTotal; 0 s se muestra «1 min»; una lista vacía no muestra total; las unidades h y min viven en Kotlin, no en strings.xml.",
       "estado": "decidido"
     },
     {
       "id": "DEC-35",
       "tipo": "decision",
       "nombre": "Cerrar hojas deslizando",
-      "descripcion": "La hoja de la cola (SCR-52) y la de letras (SCR-60) se cierran deslizando hacia abajo: siempre desde la barra superior o el asa, y desde el contenido solo cuando la lista está arriba del todo. Sigue al dedo, cierra con 96 dp o 400 dp/s (como DEC-04), nunca queda a medias y se puede interrumpir. En la cola, arrastrar una fila para reordenar tiene prioridad sobre cerrar (DEC-24). Los botones y el atrás del sistema siguen funcionando.",
+      "descripcion": "La hoja de la cola (SCR-52) y la de letras (SCR-60) se cierran deslizando hacia abajo: siempre desde la barra superior o el asa, y desde el contenido solo cuando la lista está arriba del todo. Sigue al dedo, cierra con 96 dp o 400 dp/s (como DEC-04), nunca queda a medias y se puede interrumpir. En la cola, arrastrar una fila para reordenar tiene prioridad sobre cerrar (DEC-24). Los botones y el atrás del sistema siguen funcionando. IMPLEMENTADO (tarea 12): Modifier.cerrarDeslizando en la cola y las letras, que son capas dentro de PlayerSheet y no hojas modales; sin TalkBack se cierra con el botón de la barra. Con reducir movimiento la capa no sigue al dedo.",
       "estado": "decidido"
     },
     {
