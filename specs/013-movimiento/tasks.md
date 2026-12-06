@@ -6,10 +6,10 @@ Las fases siguen el orden de commits de la tarea 13 (de lo más usado a lo menos
 
 ## Fase 1 · Tokens y cascada (`feat(motion)`)
 
-- [ ] T001 Agregar a `RolaMotion` las constantes con nombre de DEC-28 `pulido_2026_12` y DEC-36 (cascada, Reproduciendo, reproducir/pausa, corazón, borrado, entrar a lista, repetir/aleatorio, chips, barras, reducido 100 ms) y la curva `EaseInOut`, con una línea que cita el pedido de Brian, en `core/designsystem/Motion.kt`
-- [ ] T002 [US6] Cambiar la cascada a escalón 40 ms, 300 ms por fila y subida 12 dp; sacar el cálculo por fila a la función pura `progresoCascada(k, ms)` en `feature/library/Cascada.kt`
-- [ ] T003 [P] [US6] Prueba JUnit de `progresoCascada` (inicio, fila 0 a 300 ms, fila 7 con su retraso, fuera de las 8, `CASCADA_MS` = 580) en `app/src/test/java/com/luis/rola/feature/library/CascadaTest.kt`
-- [ ] T004 [US6] Prueba Compose: con `LocalReduceMotion = true` la fila de la cascada ya está en su sitio y opaca en el primer cuadro, en `app/src/androidTest/java/com/luis/rola/feature/library/LibraryScreenTest.kt`
+- [X] T001 Agregar a `RolaMotion` las constantes con nombre de DEC-28 `pulido_2026_12` y DEC-36 (cascada, Reproduciendo, reproducir/pausa, corazón, borrado, entrar a lista, repetir/aleatorio, chips, barras, reducido 100 ms) y la curva `EaseInOut`, con una línea que cita el pedido de Brian, en `core/designsystem/Motion.kt`
+- [X] T002 [US6] Cambiar la cascada a escalón 40 ms, 300 ms por fila y subida 12 dp; sacar el cálculo por fila a la función pura `progresoCascada(k, ms)` en `feature/library/Cascada.kt`
+- [X] T003 [P] [US6] Prueba JUnit de `progresoCascada` (inicio, fila 0 a 300 ms, fila 7 con su retraso, fuera de las 8, `CASCADA_MS` = 580) en `app/src/test/java/com/luis/rola/feature/library/CascadaTest.kt`
+- [X] T004 [US6] Prueba Compose: con `LocalReduceMotion = true` la fila de la cascada ya está en su sitio y opaca en el primer cuadro, en `app/src/androidTest/java/com/luis/rola/feature/library/LibraryScreenTest.kt`
 
 ## Fase 2 · Reproducir/pausa, repetir y aleatorio (`feat(player)`)
 

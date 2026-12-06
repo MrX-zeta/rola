@@ -15,11 +15,15 @@ import androidx.compose.ui.unit.dp
 import com.luis.rola.core.designsystem.LocalReduceMotion
 import com.luis.rola.core.designsystem.RolaMotion
 
-// Despliegue al entrar (DEC-28 despliegue_listas): 7 escalones × 25 ms + 125 ms por fila = 300 ms.
-internal const val FILAS_CASCADA = 8
-private const val ESCALON_MS = 25
-private const val FILA_MS = 125
-internal const val CASCADA_MS = (FILAS_CASCADA - 1) * ESCALON_MS + FILA_MS
+// Despliegue al entrar (DEC-28 pulido_2026_12.cascada): 7 escalones × 40 ms + 300 ms por fila = 580 ms en total.
+internal const val CASCADA_MS = (RolaMotion.CASCADA_FILAS - 1) * RolaMotion.CASCADA_ESCALON + RolaMotion.CASCADA_FILA
+
+/** Avance (0..1, ya con la curva) de la fila [k] contada desde la primera visible, a los [ms] de la cascada. */
+internal fun progresoCascada(k: Int, ms: Float): Float {
+    if (k !in 0 until RolaMotion.CASCADA_FILAS) return 1f
+    val t = (ms - k * RolaMotion.CASCADA_ESCALON) / RolaMotion.CASCADA_FILA
+    return RolaMotion.EaseOut.transform(t.coerceIn(0f, 1f))
+}
 
 /**
  * Reloj de la cascada: corre una vez cuando [listo] pasa a `true` y vuelve a su inicio si deja de estarlo.
@@ -44,18 +48,13 @@ fun rememberRelojCascada(listo: Boolean): Animatable<Float, AnimationVector1D> {
 }
 
 /**
- * Fila o celda [indice] de la cascada: fundido + subida de 8 dp, a partir de la primera visible ([primera]).
+ * Fila o celda [indice] de la cascada: fundido + subida, a partir de la primera visible ([primera]).
  * [reloj] y [primera] solo se leen al dibujar: la cascada no recompone. Fuera de las 8, entran normales.
  */
 fun Modifier.cascada(indice: Int, primera: () -> Int, reloj: Animatable<Float, AnimationVector1D>): Modifier = graphicsLayer {
-    val k = indice - primera()
-    val p = if (k in 0 until FILAS_CASCADA) {
-        RolaMotion.EaseOut.transform(((reloj.value - k * ESCALON_MS) / FILA_MS).coerceIn(0f, 1f))
-    } else {
-        1f
-    }
+    val p = progresoCascada(indice - primera(), reloj.value)
     alpha = p
-    translationY = (1f - p) * 8.dp.toPx()
+    translationY = (1f - p) * RolaMotion.CASCADA_SUBIDA_DP.dp.toPx()
     // Sin capa fuera de pantalla por fila (8 por cuadro al entrar, medido en T02e).
     compositingStrategy = CompositingStrategy.ModulateAlpha
 }
