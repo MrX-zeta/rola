@@ -6,7 +6,7 @@
 **Grafo:** 1.18.0 · **Spec Kit:** una sola spec `specs/013-movimiento/`.
 **Ponytail:** off del `/speckit-specify` al `/speckit-analyze`; full el resto. Detente y pide a Brian que lo cambie en cada vuelta.
 **Dispositivo:** emulador; si el Redmi aparece en adb, instálale `perfil` al final. **Las animaciones se juzgan en `perfil`, nunca en `debug`** (DEC-28 `fluidez`).
-**Skills:** `animate` para construir cada animación (sus ejemplos son web: aplica sus decisiones —si animar, curva, duración, interrupción, salida— con las APIs de Compose); `review-animations` sobre el diff al final. No uses `improve-animations`.
+**Skills:** `figma-design-to-code` antes de leer las barras en Figma; `animate` para construir cada animación (sus ejemplos son web: aplica sus decisiones —si animar, curva, duración, interrupción, salida— con las APIs de Compose); `review-animations` sobre el diff de cada grupo; `design-critique` (plugin «design») para las barras de «sonando» y el estado activo de repetir y aleatorio, comparando tu captura con Figma y anotando las diferencias en el reporte. No uses `improve-animations`.
 
 ## Respuestas a la tarea 12
 - **Aprobada** sin cambios. «Cambiar letra» queda en Letras (SCR-60); DEC-11, DEC-33, DEC-34 y DEC-35 ya llevan lo implementado (grafo 1.18.0).
