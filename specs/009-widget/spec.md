@@ -33,6 +33,8 @@ Respondidas por la tarea 10 (Paso B2), salvo las cuatro últimas, que respondió
 
 - P: Al achicarlo se corta «Siguiente», ¿qué tamaños hay? → R: solo dos, completo 4×2 y mediano 4×1, siempre con los tres botones. Si baja el ancho, primero se achica la carátula (completo: 122 dp a 360 dp de ancho, 86 dp a 280; mediano: 60 y 52 dp); nunca se ven botones a medias. Contenido centrado en vertical, sin hueco abajo; el mediano no lleva logo (FR-001, FR-002).
 - P: ¿De qué color es el botón principal? → R: el de la carátula, como el mini reproductor; sin carátula, el lima de la marca; el ícono con contraste suficiente (PEND-08 ampliado) (FR-003).
+- P: ¿Se aceptan 48 dp en anterior/siguiente del mediano aunque Figma dibujaba 40/36? → R: sí; Figma actualizado: el 4×1 mide 73 dp de alto, carátula de 49 dp, anterior y siguiente de 48 dp, reproducir de 44 dp; el título muy cortado a 280 dp se acepta (FR-002).
+- P: ¿Hasta dónde se redimensiona? → R: alto de una a dos filas, sin crecer más (límites de redimensionado del widget); ancho el de las 4 columnas de la pantalla (280 a 360 dp), sin encogerse a 3. En 4×2 el contenido va centrado y la carátula escala con el alto (FR-002).
 
 ## Escenarios de usuario y pruebas *(obligatorio)*
 
@@ -128,7 +130,7 @@ En Ajustes quiero un atajo que ponga el widget en mi inicio o me diga cómo hace
 **Tarjeta (SCR-80, DEC-14)**
 
 - **FR-001**: El widget DEBE mostrar una tarjeta horizontal con, de izquierda a derecha: carátula cuadrada de esquinas redondeadas; título y artista; y los botones «Anterior», «Reproducir/Pausar» (principal, más grande) y «Siguiente». En completo (4×2) los botones van debajo del título y el símbolo pequeño de Rola arriba a la derecha; en mediano (4×1) los botones van a la derecha del título y no hay símbolo. El contenido va centrado en vertical (Figma 112:3470 / 112:3549).
-- **FR-002**: El widget DEBE tener solo dos tamaños: completo 4×2 (por defecto) y mediano 4×1. Si el ancho baja, primero se achica la carátula (completo 122 → 86 dp; mediano 60 → 52 dp); los tres botones se ven siempre enteros.
+- **FR-002**: El widget DEBE tener solo dos tamaños: completo 4×2 (por defecto) y mediano 4×1. Alto de una a dos filas, sin crecer más; ancho el de 4 columnas (280 a 360 dp), sin encogerse a 3. Si el ancho baja, primero se achica la carátula (completo 122 → 86 dp, y escala con el alto; mediano: 49 dp en una fila de 73 dp); los tres botones se ven siempre enteros (anterior y siguiente de 48 dp, reproducir de 44 dp en mediano).
 - **FR-003**: La tarjeta DEBE usar los colores del tema elegido en Ajustes (sistema/oscuro/claro). Solo el botón reproducir/pausa toma el color de la carátula, como el mini reproductor; sin carátula, el lima de la marca; su ícono con contraste suficiente (PEND-08 ampliado).
 - **FR-004**: Título y artista DEBEN mostrarse en una línea cada uno, cortados con «…» si no caben.
 

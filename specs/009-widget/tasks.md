@@ -86,3 +86,8 @@ MVP = Fases 1–3 (el widget que muestra y controla). Luego US2 (verificación),
 - [X] T025 Actualizar en `spec.md` FR-001, FR-002, FR-003 y las aclaraciones con lo del grafo 1.14.1 per FR-001–FR-003 (partial)
 - [X] T026 [P] `test/feature/widget/`: pruebas del cálculo de tamaños (360 y 280 dp, 4×2 y 4×1) per FR-050 (missing)
 - [X] T027 Probar a mano a 360 y 280 dp de ancho, en 4×2 y 4×1, oscuro y claro; capturas y reporte per T020 (missing)
+
+## Phase 9: Convergence
+
+- [X] T028 Limitar el alto a dos filas con `maxResizeHeight` (el ancho ya no se redimensiona: `resizeMode="vertical"`) en `res/xml/rola_widget_info.xml` per FR-002 (missing)
+- [X] T029 Comprobar a mano que no crece a 3 filas ni se encoge a 3 columnas, y anotarlo en el reporte per FR-002 (missing)
