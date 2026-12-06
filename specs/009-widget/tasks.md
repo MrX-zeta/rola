@@ -105,3 +105,10 @@ MVP = Fases 1–3 (el widget que muestra y controla). Luego US2 (verificación),
 ## Phase 12: Convergence
 
 - [X] T034 Agregar el widget en 4×1 por defecto (`minHeight` 40 dp, `targetCellHeight` 1), manteniendo el ajuste vertical a 4×2, en `res/xml/rola_widget_info.xml` per FR-002 (contradicts)
+
+## Phase 13: Convergence
+
+- [X] T035 Pedir el tope de alto con `maxResizeHeight` y `resizeMode="horizontal|vertical"` (ancho mínimo de 4 columnas con `minResizeWidth`) en `res/xml/rola_widget_info.xml` per FR-002 (partial)
+- [X] T036 Si el alto real pasa de 2 filas, dibujar la tarjeta con el alto de 2 filas, alineada arriba, y el resto transparente y sin clic en `java/feature/widget/RolaWidget.kt` y `WidgetState.kt` (`altoTarjeta`) per FR-002 (missing)
+- [X] T037 [P] Prueba JUnit de `altoTarjeta` (1 fila, 2 filas, 3 filas) per FR-002 (missing)
+- [ ] T038 Probar en el Redmi estirando hacia abajo y en el emulador; reporte per FR-002 (missing)

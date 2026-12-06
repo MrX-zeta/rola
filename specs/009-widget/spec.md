@@ -38,6 +38,7 @@ Respondidas por la tarea 10 (Paso B2), salvo las cuatro últimas, que respondió
 - P: ¿Se reduce una fila más? → R: sí, Brian pide máximo una fila: solo queda el 4×1 (73 dp en el Pixel), sin redimensionar; reemplaza los dos tamaños (FR-002).
 - P: ¿Se vuelve a poder ajustar? → R: sí, solo en vertical: de una a dos filas (4×1 y 4×2); el ancho sigue fijo en 4 columnas porque en 3 no caben los tres botones. Reemplaza la respuesta anterior (FR-002).
 - P: ¿Con qué tamaño se agrega? → R: 4×1; el 4×2 por defecto se ve muy vacío. Sigue pudiéndose estirar a 4×2 (FR-002).
+- P: En el Redmi (HyperOS) el inicio deja estirarlo a ~3 filas y queda vacío, ¿qué se hace? → R: alto mínimo 1 fila (4×1, 73 dp) y máximo 2 (4×2), pedido con `maxResizeHeight` y `resizeMode="horizontal|vertical"`; si el inicio lo ignora y el alto real pasa de 2 filas, la tarjeta se queda con el alto de 2 filas, alineada arriba, y el resto es transparente y no tapa nada. El 4×1 no cambia (FR-002).
 
 ## Escenarios de usuario y pruebas *(obligatorio)*
 
@@ -133,7 +134,7 @@ En Ajustes quiero un atajo que ponga el widget en mi inicio o me diga cómo hace
 **Tarjeta (SCR-80, DEC-14)**
 
 - **FR-001**: El widget DEBE mostrar una tarjeta horizontal con, de izquierda a derecha: carátula cuadrada de esquinas redondeadas; título y artista; y los botones «Anterior», «Reproducir/Pausar» (principal, más grande) y «Siguiente». En completo (4×2) los botones van debajo del título y el símbolo pequeño de Rola arriba a la derecha; en mediano (4×1) los botones van a la derecha del título y no hay símbolo. El contenido va centrado en vertical (Figma 112:3470 / 112:3549).
-- **FR-002**: El widget DEBE tener dos tamaños, mediano 4×1 (por defecto) y completo 4×2, y redimensionarse solo en vertical, de una a dos filas, sin crecer más; ancho fijo de 4 columnas (280 a 360 dp), sin encogerse a 3. Si el ancho baja, se achica la carátula (completo 122 → 86 dp, y escala con el alto; mediano: 49 dp en una fila de 73 dp); los tres botones se ven siempre enteros (anterior y siguiente de 48 dp, reproducir de 44 dp en mediano).
+- **FR-002**: El widget DEBE tener dos tamaños, mediano 4×1 (por defecto) y completo 4×2, y redimensionarse solo en vertical, de una a dos filas, sin crecer más; ancho fijo de 4 columnas (280 a 360 dp), sin encogerse a 3. Si el ancho baja, se achica la carátula (completo 122 → 86 dp, y escala con el alto; mediano: 49 dp en una fila de 73 dp); los tres botones se ven siempre enteros (anterior y siguiente de 48 dp, reproducir de 44 dp en mediano). Si el inicio deja estirarlo más de 2 filas, la tarjeta DEBE quedarse con el alto de 2 filas, alineada arriba, y el resto transparente sin tapar nada.
 - **FR-003**: La tarjeta DEBE usar los colores del tema elegido en Ajustes (sistema/oscuro/claro). Solo el botón reproducir/pausa toma el color de la carátula, como el mini reproductor; sin carátula, el lima de la marca; su ícono con contraste suficiente (PEND-08 ampliado).
 - **FR-004**: Título y artista DEBEN mostrarse en una línea cada uno, cortados con «…» si no caben.
 
