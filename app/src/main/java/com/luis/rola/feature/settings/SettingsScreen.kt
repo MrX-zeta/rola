@@ -82,7 +82,8 @@ import kotlinx.coroutines.delay
  */
 @Composable
 fun SettingsScreen(
-    theme: ThemeMode,
+    /** `null` mientras se lee la preferencia: así no se ve un tema equivocado en el primer cuadro. */
+    theme: ThemeMode?,
     lastScanAt: Long?,
     scanning: Boolean,
     timer: SleepTimerOption,
@@ -142,7 +143,7 @@ fun SettingsScreen(
         }
         Seccion(R.string.seccion_apariencia)
         Tarjeta {
-            Fila(R.drawable.ic_palette, R.string.tema, stringResource(theme.label())) { hojaTema = true }
+            Fila(R.drawable.ic_palette, R.string.tema, theme?.let { stringResource(it.label()) }) { hojaTema = true }
             Divisor()
             Fila(
                 R.drawable.ic_widgets,
@@ -165,7 +166,7 @@ fun SettingsScreen(
         Spacer(Modifier.height(40.dp))
     }
     if (hojaTema) {
-        ThemeSheet(theme, onChoose = { hojaTema = false; onTheme(it) }, onDismiss = { hojaTema = false })
+        ThemeSheet(theme ?: ThemeMode.DARK, onChoose = { hojaTema = false; onTheme(it) }, onDismiss = { hojaTema = false })
     }
     if (hojaTemporizador) {
         SleepTimerSheet(timer, timerEndsAtMs, onStart = { hojaTemporizador = false; onTimer(it) }, onDismiss = { hojaTemporizador = false })

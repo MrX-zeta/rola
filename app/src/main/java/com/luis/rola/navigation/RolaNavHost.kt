@@ -128,7 +128,6 @@ import com.luis.rola.feature.settings.canPinWidget
 import com.luis.rola.feature.settings.hasRolaWidget
 import com.luis.rola.feature.settings.requestRolaWidget
 import com.luis.rola.feature.player.timerMessage
-import com.luis.rola.core.data.ThemeMode
 
 /** Pestañas (DEC-03) con la mini tarjeta y la píldora abajo. Sin deslizar; fundido corto entre pestañas (DEC-28). */
 @Composable
@@ -525,7 +524,7 @@ fun RolaNavHost(container: AppContainer) {
                 "$RUTA_AJUSTES?resaltar={resaltar}",
                 listOf(navArgument("resaltar") { type = NavType.StringType; nullable = true; defaultValue = null }),
             ) { entrada ->
-                val tema by container.preferences.theme.collectAsStateWithLifecycle(ThemeMode.DARK)
+                val tema by container.preferences.theme.collectAsStateWithLifecycle(null)
                 val lrclib by container.preferences.lrclibEnabled.collectAsStateWithLifecycle(false)
                 val ultimo by container.preferences.lastScanAt.collectAsStateWithLifecycle(null)
                 val carpetaUri by container.preferences.lyricsFolderUri.collectAsStateWithLifecycle(null)
