@@ -53,6 +53,7 @@ object RolaMotion {
     const val CORAZON_PICO = 1.25f
     const val CORAZON_SUBIDA = 150
     const val CORAZON_REBOTE = 0.45f
+    const val CORAZON_RIGIDEZ = 800f // con el rebote de 0.45, ≈ 300 ms hasta asentarse
     const val CORAZON_RAFAGA = 600
     const val CORAZON_QUITAR = 250
     const val CORAZON_QUITAR_DESDE = 0.85f

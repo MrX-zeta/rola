@@ -29,8 +29,8 @@ Las fases siguen el orden de commits de la tarea 13 (de lo más usado a lo menos
 
 ## Fase 4 · Corazón (`feat(player)`)
 
-- [ ] T015 [US6] Marcar: 0.6 → 1.25 → 1 (≈ 450 ms) y ráfaga 600 ms; desmarcar 250 ms sin ráfaga, en `feature/player/FavoriteButton.kt`
-- [ ] T016 [US6] Ajustar `app/src/androidTest/java/com/luis/rola/feature/player/FavoriteButtonTest.kt` (pasa de más chico a más grande; con reducir movimiento no escala)
+- [X] T015 [US6] Marcar: 0.6 → 1.25 → 1 (≈ 450 ms) y ráfaga 600 ms; desmarcar 250 ms sin ráfaga, en `feature/player/FavoriteButton.kt`
+- [X] T016 [US6] Ajustar `app/src/androidTest/java/com/luis/rola/feature/player/FavoriteButtonTest.kt` (pasa de más chico a más grande; con reducir movimiento no escala)
 
 ## Fase 5 · Barras «sonando» (`feat(player)`, `feat(library)`)
 

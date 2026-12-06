@@ -35,7 +35,6 @@ import kotlin.math.cos
 import kotlin.math.sin
 
 private const val PARTICULAS = 7
-private const val RAFAGA_MS = 300
 
 /**
  * Corazón de Reproduciendo (DEC-29, Figma 78:3335). Al marcar: relleno lima, rebote, ráfaga y háptica;
@@ -77,21 +76,27 @@ fun FavoriteButton(favorite: Boolean, onToggle: () -> Unit, modifier: Modifier =
                 role = Role.Switch,
             ) { marcar ->
                 onToggle()
+                // DEC-28 `corazon`. Cada toque corta la animación anterior y empieza la suya: no se encolan.
                 if (!marcar) {
                     scope.launch { rafaga.snapTo(1f) }
-                    scope.launch { escala.animateTo(1f, RolaMotion.resorte()) }
+                    scope.launch {
+                        if (reduce) return@launch escala.snapTo(1f)
+                        escala.snapTo(RolaMotion.CORAZON_QUITAR_DESDE)
+                        escala.animateTo(1f, tween(RolaMotion.CORAZON_QUITAR, easing = RolaMotion.EaseOut))
+                    }
                     return@toggleable
                 }
                 haptic.performHapticFeedback(HapticFeedbackType.Confirm)
                 if (reduce) return@toggleable
-                // Cada toque retoma desde el valor actual: varios toques rápidos no se encolan.
+                // Crece de 0.6 a 1.25 y rebota hasta asentarse en 1 (≈ 450 ms): la excepción al tope de 300 ms.
                 scope.launch {
-                    escala.snapTo(0.8f)
-                    escala.animateTo(1f, spring(dampingRatio = 0.5f, stiffness = 800f)) // ≈ 330 ms
+                    escala.snapTo(RolaMotion.CORAZON_DESDE)
+                    escala.animateTo(RolaMotion.CORAZON_PICO, tween(RolaMotion.CORAZON_SUBIDA, easing = RolaMotion.EaseOut))
+                    escala.animateTo(1f, spring(RolaMotion.CORAZON_REBOTE, RolaMotion.CORAZON_RIGIDEZ))
                 }
                 scope.launch {
                     rafaga.snapTo(0f)
-                    rafaga.animateTo(1f, tween(RAFAGA_MS, easing = RolaMotion.EaseOut))
+                    rafaga.animateTo(1f, tween(RolaMotion.CORAZON_RAFAGA, easing = RolaMotion.EaseOut))
                 }
             }
             .semantics { contentDescription = descripcion }

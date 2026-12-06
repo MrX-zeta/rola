@@ -10,7 +10,7 @@ import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assert
-import androidx.compose.ui.test.getUnclippedBoundsInRoot
+import androidx.compose.ui.test.getBoundsInRoot
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
@@ -37,7 +37,7 @@ class FavoriteButtonTest {
 
     private fun estado(s: ToggleableState) = SemanticsMatcher.expectValue(SemanticsProperties.ToggleableState, s)
 
-    private fun anchoIcono() = compose.onNodeWithTag("favorita_icono", useUnmergedTree = true).getUnclippedBoundsInRoot().let { (it.right - it.left).value }
+    private fun anchoIcono() = compose.onNodeWithTag("favorita_icono", useUnmergedTree = true).getBoundsInRoot().let { (it.right - it.left).value }
 
     @Test
     fun esUnInterruptorQueCambiaDeEstado() {
@@ -56,8 +56,9 @@ class FavoriteButtonTest {
         val reposo = anchoIcono()
         compose.mainClock.autoAdvance = false
         compose.onNodeWithTag("favorita").performClick()
-        val anchos = (1..8).map { compose.mainClock.advanceTimeBy(16); anchoIcono() }
-        assertTrue("reposo $reposo, luego $anchos", anchos.any { it < reposo })
+        val anchos = (1..30).map { compose.mainClock.advanceTimeBy(16); anchoIcono() }
+        assertTrue("reposo $reposo, luego $anchos", anchos.first() < reposo) // desde 0.6
+        assertTrue("reposo $reposo, luego $anchos", anchos.any { it > reposo * 1.2f }) // pico de 1.25
     }
 
     @Test
