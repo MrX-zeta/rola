@@ -1,6 +1,6 @@
 # Reporte · Tarea 10 · Widget
 
-**Estado:** esperando revisión · **Spec:** `specs/009-widget/` · **Grafo leído:** 1.14.0
+**Estado:** esperando revisión · **Spec:** `specs/009-widget/` · **Grafo leído:** 1.14.1
 
 ## Parte A · Arreglos (Ponytail full)
 1. **SCR-61 se cierra mientras busca:** `7ab0b4b fix(lyrics): la hoja se cierra mientras busca`. Sin conexión desde la hoja, se queda en SCR-63 con «Sin conexión» y «Reintentar» a la vista.
@@ -36,6 +36,8 @@ Brian vio que al achicar el widget se cortaba «Siguiente». Spec actualizada co
 | 4×1 | 360 dp | 60 dp | sin logo, botón con color de la carátula (`t10-widget-mediano-360.png`, claro: `t10-widget-claro.png`) |
 | 4×1 | 281 dp | 49 dp (limitada por el alto de 73 dp de la fila) | título «Artist…» cortado, tres botones enteros (`t10-widget-mediano-280.png`) |
 
+**Límites de tamaño (aprobado por Brian; Figma actualizado: 4×1 de 73 dp, carátula 49, anterior/siguiente 48, reproducir 44):** spec al día con `/speckit-converge` (Fase 9, T028–T029). Alto de una a dos filas: `maxResizeHeight="180dp"` en `rola_widget_info.xml`. Con 250 dp el Pixel Launcher dejaba llegar a 3 filas (redondea hacia arriba); con 180 dp se detiene en 2 al arrastrar hasta abajo (`t10-widget-tope-2-filas.png`). El ancho no se redimensiona (`resizeMode="vertical"`, solo asas arriba y abajo): siempre las 4 columnas. En 4×2 el contenido va centrado y la carátula escala con el alto (ya lo hacía `widgetLayout`). Falta ver en el Redmi que el tope también sea de 2 filas (su celda puede medir distinto).
+
 **Diferencias con Figma 112:3470 / 112:3549:**
 - Botones anterior/siguiente: zona de 48 dp sin hueco entre ellos (Figma: 44 + 4 dp, mismo ancho total en completo). En mediano Figma dibuja 40/36 dp; aquí son 48 por INV-06, así que a 280 dp el título queda más corto que en Figma.
 - En el Pixel Launcher la fila de 4×1 mide 73 dp (Figma 84): la carátula queda en 49 dp en lugar de 52.
@@ -55,7 +57,7 @@ Brian vio que al achicar el widget se cortaba «Siguiente». Spec actualizada co
 - **Redmi (HyperOS, `com.miui.home`), `perfil`:** el widget se agrega y ya carga (lo confirmó Brian tras el arreglo de R8). No pude tocar el inicio por adb: HyperOS bloquea la inyección de toques. Los botones con la app cerrada en el Redmi quedan para Brian.
 
 ## Capturas (`ai/handoff/capturas/`)
-`t10-widget` (4×2, 360 dp), `t10-widget-280`, `t10-widget-mediano-360`, `t10-widget-mediano-280`, `t10-widget-claro` (4×1 claro), `t10-widget-sin-nada` (diseño anterior), `t10-ajustes-widget`, `t10-pasos-widget`.
+`t10-widget` (4×2, 360 dp), `t10-widget-280`, `t10-widget-mediano-360`, `t10-widget-mediano-280`, `t10-widget-claro` (4×1 claro), `t10-widget-tope-2-filas`, `t10-widget-sin-nada` (diseño anterior), `t10-ajustes-widget`, `t10-pasos-widget`.
 
 ## Crítica de diseño (SCR-80 y fila de Ajustes)
 - **Lo que funciona:** jerarquía clara (carátula → título → botón principal en acento); colores del tema, no de la carátula (PEND-08 A); fila de Ajustes igual a Figma 40:1781; hoja de pasos legible.
@@ -90,4 +92,4 @@ Sin hallazgos que bloqueen. Uno «nice to have»: al abrir la sesión del widget
 
 ## Preguntas
 1. ~~Aire debajo del contenido en 4×2~~: resuelta con el ajuste de tamaños (contenido centrado).
-2. ¿Se acepta 48 dp en anterior/siguiente del mediano aunque Figma dibuje 40/36 (título más corto a 280 dp)?
+2. ~~48 dp en anterior/siguiente del mediano~~: aceptado por Brian; Figma actualizado.
