@@ -24,6 +24,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -97,7 +98,7 @@ fun ChangeLyricsSheet(ui: ChangeUi, songDurationMs: Long, onUse: (LrclibResult) 
 @Composable
 private fun Versions(ui: ChangeUi.Ready, songDurationMs: Long, onUse: (LrclibResult) -> Unit) {
     // La actual, si sigue en la lista; si no, la más parecida.
-    var elegida by rememberSaveable { mutableStateOf(ui.results.firstOrNull { it.id == ui.currentId }?.id ?: ui.results.first().id) }
+    var elegida by rememberSaveable { mutableLongStateOf(ui.results.firstOrNull { it.id == ui.currentId }?.id ?: ui.results.first().id) }
     LazyColumn(Modifier.selectableGroup().heightIn(max = 420.dp)) {
         items(ui.results, key = { it.id }) { r -> Version(r, songDurationMs, r.id == elegida) { elegida = r.id } }
     }

@@ -4,6 +4,7 @@ import android.content.Context
 import android.net.Uri
 import android.provider.DocumentsContract
 import android.provider.DocumentsContract.Document
+import androidx.core.net.toUri
 
 /** Carpeta de letras elegida por el usuario (DEC-10). */
 interface LyricsFolder {
@@ -18,7 +19,7 @@ interface LyricsFolder {
 class SafLyricsFolder(private val context: Context) : LyricsFolder {
 
     override suspend fun find(folderUri: String, audioFileName: String): String? = runCatching {
-        val arbol = Uri.parse(folderUri)
+        val arbol = folderUri.toUri()
         val buscado = audioFileName.substringBeforeLast('.') + ".lrc"
         val hijos = DocumentsContract.buildChildDocumentsUriUsingTree(arbol, DocumentsContract.getTreeDocumentId(arbol))
         // shortcut: solo el primer nivel de la carpeta, sin subcarpetas; ampliar si Brian lo pide.
@@ -36,7 +37,7 @@ class SafLyricsFolder(private val context: Context) : LyricsFolder {
     }.getOrNull()
 
     override suspend fun name(folderUri: String): String? = runCatching {
-        val arbol = Uri.parse(folderUri)
+        val arbol = folderUri.toUri()
         val raiz = DocumentsContract.buildDocumentUriUsingTree(arbol, DocumentsContract.getTreeDocumentId(arbol))
         context.contentResolver.query(raiz, arrayOf(Document.COLUMN_DISPLAY_NAME), null, null, null)
             ?.use { if (it.moveToFirst()) it.getString(0) else null }

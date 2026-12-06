@@ -83,7 +83,6 @@
     <string name="desfase">DESFASE</string>
     <string name="desfase_atrasar">Atrasar medio segundo</string>
     <string name="desfase_adelantar">Adelantar medio segundo</string>
-    <string name="desfase_valor">Desfase: %1$s</string>
     <string name="seccion_letras">LETRAS</string>
     <string name="buscar_letras_internet">Buscar letras en internet</string>
     <string name="buscar_letras_internet_texto">Usa LRCLIB. Es la única conexión de Rola.</string>

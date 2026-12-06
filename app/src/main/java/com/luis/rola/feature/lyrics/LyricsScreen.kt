@@ -42,6 +42,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.State
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -203,7 +204,7 @@ private fun Lines(lyrics: SavedLyrics, position: State<Long>, c: CoverColors) {
     }
     // Arrastrar a mano pausa el seguimiento; vuelve tras 4 s sin tocar (FR-011).
     var siguiendo by remember { mutableStateOf(true) }
-    var ultimoArrastre by remember { mutableStateOf(0L) }
+    var ultimoArrastre by remember { mutableLongStateOf(0L) }
     LaunchedEffect(lista) {
         lista.interactionSource.interactions.collect {
             if (it is DragInteraction.Start) siguiendo = false
