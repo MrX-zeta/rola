@@ -78,3 +78,9 @@ Lo que necesita una decisión del dueño o revisión humana. Cuando se resuelva,
 - **Pendiente de Brian en el Redmi (`perfil`):** estirar el widget hacia abajo (tope de dos filas; si 2 filas miden más de 230 dp, subir `ALTO_MAXIMO`), usar anterior / reproducir / siguiente con Rola cerrada, y confirmar que «Reproducir» arranca la música en segundo plano (M1).
 - Pendiente de Brian desde antes: fundido del tema, deslizar la tarea de recientes, «Escanear de nuevo» con un archivo nuevo, fluidez con 2 000 canciones, una letra real de LRCLIB con «Cambiar letra», «reducir movimiento» en Letras.
 
+### Tarea 11 (2026-12-06)
+- **REQUIERE REVISIÓN HUMANA · manifiesto:** receptor exportado `androidx.media3.session.MediaButtonReceiver` (reanudar con la app cerrada, PEND-11).
+- **REQUIERE REVISIÓN HUMANA · red:** «Cambiar letra» ya no llama a LRCLIB con el interruptor apagado (`3ead1b7`).
+- Maestro no está instalado: los tres flujos de `.maestro/` nunca se corrieron.
+- Pendiente de Brian en el Redmi: play de audífonos y del widget con Rola cerrada.
+- Propuestas al grafo en el reporte (Parte D, nota 5): `min_duration_s`, claves de `rola_reproduccion`, «repetir una», `WAKE_LOCK` y `FOREGROUND_SERVICE`.

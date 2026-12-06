@@ -1,6 +1,6 @@
 # Tarea 11 · Correcciones finales y Maestro
 
-**Estado:** en curso
+**Estado:** esperando revisión
 **Escrita:** 2026-12-05 · sesión de diseño
 **Rama:** `development`. En worktree: actualízalo con `origin/development` antes de empezar y al final sube tu rama a `origin development`.
 **Grafo:** 1.15.0 · **Spec Kit:** Partes A y B con spec corta propia (`specs/010-historial/` y `specs/011-reanudar/`); Partes C a E sin spec.
