@@ -120,3 +120,11 @@ Lo que necesita una decisión del dueño o revisión humana. Cuando se resuelva,
 - `RestorePlaybackTest` falló dos veces en el emulador lleno (servicio en primer plano fuera de tiempo) y luego pasó 4 de 4; si vuelve a fallar con espacio libre, revisarlo.
 - Basura en el emulador: audios «Prueba … 1–4» en `Music/RolaPrueba`.
 
+
+### Tarea 14 (2026-12-06)
+- **REQUIERE REVISIÓN HUMANA · release 1.0.0:** revisar el reporte y publicar con los comandos de la sección B5 (mezclar en `main`, etiqueta `v1.0.0`, `gh release create` y `gh repo edit`). No se mezcló, no se etiquetó ni se publicó nada.
+- **Pendiente de Brian en el Redmi:** no estaba conectado a adb. Instalar `Rola-1.0.0.apk` (desinstalar antes las versiones de prueba: cambia la firma y se pierden sus datos) y repetir la pasada corta: widget y play de los audífonos con la app cerrada. Sentir el deslizar de la carátula y de la mini tarjeta (a los dos lados, dos veces seguidas y con «Quitar animaciones»).
+- **Pendiente de Brian:** instalar Maestro y correr los 3 flujos de `.maestro/` (no se corrieron: Maestro no está en esta máquina).
+- **Por decidir:** la línea «Pendiente» de «Estado» en el README se quitó porque no había nada que listar; agregarla si hace falta.
+- Sin probar: el widget en 4×2 (la captura del README es 4×1); la búsqueda en LRCLIB con resultado (las canciones de prueba son inventadas; la red respondió «sin letra»).
+- `RestorePlaybackTest` volvió a tumbar la corrida con el emulador saturado (94 %, dibujo por software). Tras reiniciar el emulador pasaron las 150. Si vuelve a fallar con el emulador sano, revisarlo como error propio.

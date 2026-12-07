@@ -1,6 +1,6 @@
 # Tarea 14 · Arreglo del deslizar y primera release
 
-**Estado:** lista
+**Estado:** esperando revisión
 **Escrita:** 2026-12-06 · sesión de diseño
 **Rama:** `development`. En worktree: actualízalo con `origin/development` antes de empezar y al final sube tu rama a `origin development`.
 **Grafo:** 1.20.0 · **Spec Kit:** Parte A es un error (spec corta: `/speckit-converge` sobre `specs/013-movimiento/`); la Parte B no lleva spec.
