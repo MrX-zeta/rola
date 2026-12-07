@@ -1,0 +1,20 @@
+# Con Biblioteca oculta (estando en Buscar), tocar donde estaría una canción no abre nada (revisión 02e).
+# Requiere: versión debug, onboarding hecho, música escaneada y nada sonando.
+appId: com.luis.rola
+---
+- launchApp
+- tapOn: "Biblioteca"
+- assertVisible: "Canciones"
+- tapOn: "Buscar"
+- assertVisible: "Canciones, álbumes, artistas o listas"
+# Zona donde Biblioteca muestra sus primeras filas.
+- tapOn:
+    point: "50%,45%"
+- assertNotVisible: "Cerrar reproductor"
+- assertNotVisible: "Pausar"
+- tapOn: "Inicio"
+- tapOn: "Ajustes"
+- tapOn:
+    point: "50%,45%"
+- assertNotVisible: "Cerrar reproductor"
+- assertNotVisible: "Pausar"

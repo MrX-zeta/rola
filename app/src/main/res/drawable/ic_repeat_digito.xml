@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Solo el «1» de ic_repeat_one, para animarlo encima de ic_repeat (DEC-28 pulido_2026_12.repetir_aleatorio). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:pathData="M13 15V9H12L10 10V11H11.5V15H13Z"
+        android:fillColor="@android:color/white" />
+</vector>

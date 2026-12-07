@@ -1,3 +1,385 @@
-<resources>
-    <string name="app_name">rola</string>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="app_name">Rola</string>
+    <string name="marca_palabra">rola</string>
+
+    <!-- Bienvenida (SCR-02, SCR-03, SCR-04) -->
+    <string name="omitir">Omitir</string>
+    <string name="empezar">Empezar</string>
+    <string name="pagina_de">Página %1$d de %2$d</string>
+    <string name="bienvenida_1_titulo">Tu música, sin vueltas.</string>
+    <string name="bienvenida_1_cuerpo">Rola reproduce las canciones que ya tienes en tu teléfono. Sin cuentas, sin anuncios.</string>
+    <string name="bienvenida_2_titulo">Canta al ritmo.</string>
+    <string name="bienvenida_2_cuerpo">Toca la portada para ver la letra. Usa tus archivos .lrc o búscala en internet, si tú quieres.</string>
+    <string name="bienvenida_3_titulo">Funciona sin internet.</string>
+    <string name="bienvenida_3_cuerpo">Todo vive en tu teléfono. Rola solo se conecta para buscar letras, y eso lo decides tú.</string>
+    <string name="ejemplo_cancion">Noches de verano</string>
+    <string name="ejemplo_artista">Artista local</string>
+    <string name="ejemplo_letra_1">y la ciudad se apaga</string>
+    <string name="ejemplo_letra_2">cuando suena el estribillo</string>
+    <string name="ejemplo_letra_3">todo vuelve a empezar</string>
+    <string name="ejemplo_letra_4">una vez más</string>
+    <!-- Versos inventados para el bucle de la bienvenida (spec 014): originales, de ninguna canción real. -->
+    <string name="ejemplo_letra_5">late la luz en la ventana</string>
+    <string name="ejemplo_letra_6">nadie se quiere ir</string>
+    <string name="ejemplo_letra_7">la noche apenas comienza</string>
+    <string name="ejemplo_letra_8">y seguimos aquí</string>
+    <string name="letra_sincronizada">Sincronizada</string>
+    <string name="letra_fuente">.lrc o LRCLIB</string>
+    <string name="buscar_letras_en_linea">Buscar letras en línea</string>
+    <string name="buscar_letras_apagado">Apagado: nada sale de tu teléfono</string>
+
+    <!-- Permisos (SCR-05) -->
+    <string name="permisos_titulo">Un permiso y listo.</string>
+    <string name="permisos_cuerpo">Para mostrar tu música, Rola necesita leer los audios de tu teléfono. Nada más.</string>
+    <string name="permiso_musica">Música y audio</string>
+    <string name="permiso_musica_detalle">Para encontrar y reproducir tus canciones.</string>
+    <string name="nota_privacidad">Rola no sube, no comparte ni vende tus archivos.</string>
+    <string name="permitir_acceso">Permitir acceso</string>
+
+    <!-- Permiso denegado (SCR-06) -->
+    <string name="denegado_titulo">Sin acceso a tu música</string>
+    <string name="denegado_cuerpo">Sin el permiso de «Música y audio» no podemos encontrar tus canciones. Actívalo en:</string>
+    <string name="denegado_ruta">Ajustes › Apps › Rola › Permisos</string>
+    <string name="abrir_ajustes">Abrir Ajustes</string>
+    <string name="intentar_de_nuevo">Intentar de nuevo</string>
+
+    <!-- Navegación (DEC-03) -->
+    <string name="nav_inicio">Inicio</string>
+    <string name="nav_biblioteca">Biblioteca</string>
+    <string name="nav_buscar">Buscar</string>
+
+    <!-- Biblioteca (SCR-20) -->
+    <string name="chip_canciones">Canciones</string>
+    <plurals name="resumen_canciones">
+        <item quantity="one">%1$d canción · %2$s</item>
+        <item quantity="many">%1$d canciones · %2$s</item>
+        <item quantity="other">%1$d canciones · %2$s</item>
+    </plurals>
+    <string name="aleatorio">Aleatorio</string>
+    <string name="cargando_canciones">Cargando canciones</string>
+    <string name="sin_canciones">No encontramos canciones en tu teléfono.</string>
+    <string name="artista_desconocido">Artista desconocido</string>
+
+    <!-- Mini reproductor (SCR-50) -->
+    <string name="reproducir">Reproducir</string>
+    <string name="pausar">Pausar</string>
+    <string name="siguiente">Siguiente</string>
+    <string name="progreso">%1$s de %2$s</string>
+    <string name="error_reproducir">No se pudo reproducir esta canción</string>
+    <!-- Reproduciendo (SCR-51) -->
+    <string name="abrir_reproductor">Abrir reproductor</string>
+    <string name="cerrar_reproductor">Cerrar reproductor</string>
+    <!-- Letras (SCR-60) -->
+    <string name="letra">Letra</string>
+    <string name="ver_letra">Ver letra</string>
+    <string name="cerrar_letra">Cerrar letra</string>
+    <string name="fuente_telefono">Teléfono</string>
+    <string name="fuente_lrclib">LRCLIB</string>
+    <string name="letra_solo_texto">Solo texto</string>
+    <string name="letra_instrumental">Instrumental: esta canción no tiene letra.</string>
+    <string name="reintentar">Reintentar</string>
+    <!-- Cambiar letra (SCR-62) y desfase -->
+    <string name="cambiar_letra">Cambiar letra</string>
+    <string name="cambiar_letra_texto">La canción dura %1$s. Elige la versión que mejor coincide.</string>
+    <string name="usar_esta_letra">Usar esta letra</string>
+    <string name="sin_otras_versiones">No hay otras versiones de esta letra.</string>
+    <string name="version_igual">Igual</string>
+    <string name="desfase">DESFASE</string>
+    <string name="desfase_atrasar">Atrasar medio segundo</string>
+    <string name="desfase_adelantar">Adelantar medio segundo</string>
+    <string name="seccion_letras">LETRAS</string>
+    <string name="buscar_letras_internet">Buscar letras en internet</string>
+    <string name="buscar_letras_internet_texto">Usa LRCLIB. Es la única conexión de Rola.</string>
+    <!-- Buscar letra (SCR-61) y Sin letra (SCR-63) -->
+    <string name="buscar_letra">Buscar letra</string>
+    <string name="letra_aun_no">Esta canción todavía no tiene letra.</string>
+    <string name="en_el_telefono">En el teléfono</string>
+    <string name="en_el_telefono_texto">Busca un archivo .lrc en SnapTube Audio, Music o Download.</string>
+    <string name="en_internet">En internet</string>
+    <string name="apagado">Apagado</string>
+    <string name="en_internet_texto">Con LRCLIB, letras de la comunidad.</string>
+    <string name="en_internet_texto_apagado">Con LRCLIB. Está apagado: te llevamos a Ajustes para activarlo.</string>
+    <string name="sin_letra_titulo">No encontramos la letra</string>
+    <string name="sin_letra_texto">No hay un archivo .lrc con el nombre de esta canción. Puedes elegir otra carpeta o buscarla en internet.</string>
+    <string name="elegir_carpeta">Elegir carpeta</string>
+    <string name="buscar_en_internet">Buscar en internet</string>
+    <string name="buscando_letra">Buscando la letra…</string>
+    <string name="letra_guardada">Letra guardada</string>
+    <string name="letra_sin_conexion">Sin conexión. No pudimos buscar la letra.</string>
+    <string name="reproduciendo_desde">REPRODUCIENDO DESDE</string>
+    <string name="anterior">Anterior</string>
+    <string name="aleatorio_encendido">Aleatorio encendido</string>
+    <string name="aleatorio_apagado">Aleatorio apagado</string>
+    <string name="repetir_apagado">Repetir apagado</string>
+    <string name="repetir_todo">Repetir toda la cola</string>
+    <string name="repetir_una">Repetir una canción</string>
+    <string name="abrir_cola">Cola</string>
+    <string name="barra_avance">Avance de la canción</string>
+
+    <!-- Cola (SCR-52) -->
+    <string name="cola">Cola</string>
+    <string name="volver">Volver</string>
+    <string name="sonando_ahora">SONANDO AHORA</string>
+    <string name="a_continuacion">A CONTINUACIÓN · %1$d</string>
+    <string name="sin_mas_canciones">No hay más canciones en la cola.</string>
+    <string name="quitaste">Quitaste «%1$s» de la cola</string>
+    <string name="deshacer">Deshacer</string>
+    <string name="limpiar">Limpiar</string>
+    <string name="limpiaste">Limpiaste la cola</string>
+    <string name="subir">Subir</string>
+    <string name="bajar">Bajar</string>
+    <string name="quitar_de_cola">Quitar de la cola</string>
+    <string name="arrastrar_para_mover">Arrastrar para mover</string>
+
+    <!-- Temporizador (SCR-53) -->
+    <string name="temporizador">Temporizador</string>
+    <string name="temporizador_activo">Temporizador: faltan %1$s</string>
+    <string name="temporizador_al_terminar">Temporizador: al terminar la canción</string>
+    <string name="temporizador_subtitulo">La música se pausará sola.</string>
+    <string name="temporizador_restante">La música se pausará en %1$s.</string>
+    <string name="temporizador_restante_cancion">La música se pausará al terminar la canción.</string>
+    <string name="temporizador_apagado">Apagado</string>
+    <string name="temporizador_15">15 minutos</string>
+    <string name="temporizador_30">30 minutos</string>
+    <string name="temporizador_45">45 minutos</string>
+    <string name="temporizador_60">1 hora</string>
+    <string name="temporizador_cancion">Al terminar la canción</string>
+    <string name="iniciar_temporizador">Iniciar temporizador</string>
+    <string name="temporizador_cancelado">Temporizador apagado</string>
+
+    <!-- Favoritas y listas (SCR-23, SCR-30 a SCR-33, SCR-51, SCR-54) -->
+    <string name="chip_listas">Listas</string>
+    <string name="favorita">Favorita</string>
+    <string name="favoritas">Favoritas</string>
+    <string name="nueva_lista">Nueva lista</string>
+    <string name="nueva_lista_detalle">Ponle nombre y agrega canciones</string>
+    <string name="lista_vacia_corto">Vacía</string>
+    <plurals name="n_canciones">
+        <item quantity="one">%1$d canción</item>
+        <item quantity="many">%1$d canciones</item>
+        <item quantity="other">%1$d canciones</item>
+    </plurals>
+    <string name="nombre">Nombre</string>
+    <string name="cancelar">Cancelar</string>
+    <string name="crear">Crear</string>
+    <plurals name="resumen_lista">
+        <item quantity="one">Lista · %1$d canción</item>
+        <item quantity="many">Lista · %1$d canciones</item>
+        <item quantity="other">Lista · %1$d canciones</item>
+    </plurals>
+    <string name="lista_vacia_titulo">Tu lista está vacía</string>
+    <string name="lista_vacia_texto">Agrega canciones de tu biblioteca para empezar a escucharla.</string>
+    <string name="favoritas_vacia_titulo">Aún no tienes favoritas</string>
+    <string name="favoritas_vacia_texto">Toca el corazón en Reproduciendo o usa ⋮ en una canción.</string>
+    <string name="agregar_canciones">Agregar canciones</string>
+    <string name="agregar">Agregar</string>
+    <string name="buscar_en_biblioteca">Buscar en tu biblioteca</string>
+    <plurals name="agregar_n">
+        <item quantity="one">Agregar %1$d canción</item>
+        <item quantity="many">Agregar %1$d canciones</item>
+        <item quantity="other">Agregar %1$d canciones</item>
+    </plurals>
+    <string name="sin_resultados">Sin resultados</string>
+    <string name="abecedario">Abecedario</string>
+    <string name="ir_a_letra">Ir a la letra %1$s</string>
+    <string name="opciones_de">Opciones de %1$s</string>
+    <string name="anadir_a_cola">Añadir a la cola</string>
+    <string name="anadir_a_lista">Añadir a una lista</string>
+    <string name="quitar_de_favoritas">Quitar de favoritas</string>
+    <string name="borrar_del_dispositivo">Borrar del dispositivo</string>
+    <string name="quitar_de_lista">Quitar de la lista</string>
+    <string name="anadida_a_cola">Añadida a la cola</string>
+    <plurals name="anadidas_a_cola">
+        <item quantity="one">%1$d canción añadida a la cola</item>
+        <item quantity="many">%1$d canciones añadidas a la cola</item>
+        <item quantity="other">%1$d canciones añadidas a la cola</item>
+    </plurals>
+    <string name="anadida_a">Añadida a %1$s</string>
+    <plurals name="se_agregaron">
+        <item quantity="one">Se agregó %1$d canción a %2$s</item>
+        <item quantity="many">Se agregaron %1$d canciones a %2$s</item>
+        <item quantity="other">Se agregaron %1$d canciones a %2$s</item>
+    </plurals>
+    <string name="ya_estaba_en">Ya estaba en %1$s</string>
+    <string name="quitaste_de_lista">Quitaste «%1$s»</string>
+    <string name="anadida_a_favoritas">Añadida a Favoritas</string>
+    <string name="quitada_de_favoritas">Quitada de Favoritas</string>
+    <string name="se_borro">Se borró «%1$s»</string>
+    <string name="no_se_pudo_borrar">No se pudo borrar «%1$s»</string>
+    <!-- Renombrar y borrar listas, origen de Reproduciendo (tarea 06) -->
+    <string name="renombrar">Renombrar</string>
+    <string name="renombrar_lista">Renombrar lista</string>
+    <string name="guardar">Guardar</string>
+    <string name="borrar_lista">Borrar lista</string>
+    <string name="borrar_lista_titulo">¿Borrar «%1$s»?</string>
+    <string name="borrar_lista_texto">Las canciones siguen en tu biblioteca.</string>
+    <string name="borrar">Borrar</string>
+    <string name="borraste_lista">Borraste «%1$s»</string>
+    <string name="cancion_y_artista">%1$s · %2$s</string>
+
+    <!-- Biblioteca completa (SCR-21, SCR-22, SCR-24, SCR-25, SCR-26) -->
+    <string name="chip_albumes">Álbumes</string>
+    <string name="chip_artistas">Artistas</string>
+    <string name="album_desconocido">Álbum desconocido</string>
+    <plurals name="n_albumes">
+        <item quantity="one">%1$d álbum</item>
+        <item quantity="many">%1$d álbumes</item>
+        <item quantity="other">%1$d álbumes</item>
+    </plurals>
+    <string name="separados">%1$s · %2$s</string>
+    <string name="ordenar_y_filtrar">Ordenar y filtrar</string>
+    <string name="ordenar_por">Ordenar por</string>
+    <string name="direccion">Dirección</string>
+    <string name="orden_titulo">Título</string>
+    <string name="orden_artista">Artista</string>
+    <string name="orden_album">Álbum</string>
+    <string name="orden_az">A → Z</string>
+    <string name="orden_za">Z → A</string>
+    <string name="orden_resumen_az">%1$s A–Z</string>
+    <string name="orden_resumen_za">%1$s Z–A</string>
+    <string name="listo">Listo</string>
+
+    <!-- Inicio (SCR-10, SCR-11, SCR-12) -->
+    <string name="buenos_dias">Buenos días</string>
+    <string name="buenas_tardes">Buenas tardes</string>
+    <string name="buenas_noches">Buenas noches</string>
+    <string name="escuchado_hace_poco">Escuchado hace poco</string>
+    <string name="para_ti">Para ti</string>
+    <string name="tu_mas_escuchada">TU MÁS ESCUCHADA</string>
+    <plurals name="n_veces">
+        <item quantity="one">%1$d vez</item>
+        <item quantity="many">%1$d veces</item>
+        <item quantity="other">%1$d veces</item>
+    </plurals>
+    <string name="primera_vez_titulo">Aún no escuchas nada</string>
+    <string name="primera_vez_texto">Toca cualquier canción para empezar. Aquí verás lo último que escuchaste.</string>
+    <string name="ir_a_biblioteca">Ir a Biblioteca</string>
+    <string name="sin_musica_titulo">No encontramos música</string>
+    <string name="sin_musica_texto">Rola busca en las carpetas de audio de tu teléfono. Copia canciones y vuelve a escanear.</string>
+    <string name="escanear_de_nuevo">Escanear de nuevo</string>
+    <string name="escaneando">Escaneando…</string>
+    <plurals name="encontramos_n">
+        <item quantity="one">Encontramos %1$d canción</item>
+        <item quantity="many">Encontramos %1$d canciones</item>
+        <item quantity="other">Encontramos %1$d canciones</item>
+    </plurals>
+    <string name="escaneo_sin_musica">No encontramos música en tu teléfono</string>
+
+    <!-- Buscar (SCR-40, SCR-41) -->
+    <string name="buscar_ayuda">Canciones, álbumes, artistas o listas</string>
+    <string name="borrar_busqueda">Borrar búsqueda</string>
+    <string name="recientes">Recientes</string>
+    <string name="quitar_de_recientes">Quitar «%1$s» de recientes</string>
+    <string name="quitaste_de_recientes">Quitaste «%1$s» de recientes</string>
+    <string name="recientes_borrados">Recientes borrados</string>
+    <string name="recientes_no_borrados">No se pudieron borrar los recientes</string>
+    <string name="sin_resultados_para">Sin resultados para «%1$s»</string>
+    <string name="sin_resultados_consejo">Revisa cómo se escribe o prueba con el nombre del artista o del álbum.</string>
+
+    <!-- Ajustes (SCR-70) -->
+    <string name="ajustes">Ajustes</string>
+    <string name="seccion_reproduccion">REPRODUCCIÓN</string>
+    <string name="seccion_biblioteca">BIBLIOTECA</string>
+    <string name="seccion_apariencia">APARIENCIA</string>
+    <string name="seccion_acerca_de">ACERCA DE</string>
+    <string name="temporizador_de_apagado">Temporizador de apagado</string>
+    <string name="temporizador_de_apagado_texto">Pausa la música después de un tiempo</string>
+    <string name="escanear_medios">Escanear medios</string>
+    <string name="ultimo_escaneo">Último escaneo: %1$s</string>
+    <string name="sin_escaneo">Aún no has escaneado</string>
+    <string name="hace_un_momento" tools:ignore="Typos">hace un momento</string>
+    <plurals name="hace_minutos">
+        <item quantity="one">hace %1$d minuto</item>
+        <item quantity="many">hace %1$d minutos</item>
+        <item quantity="other">hace %1$d minutos</item>
+    </plurals>
+    <plurals name="hace_horas">
+        <item quantity="one">hace %1$d hora</item>
+        <item quantity="many">hace %1$d horas</item>
+        <item quantity="other">hace %1$d horas</item>
+    </plurals>
+    <plurals name="hace_dias">
+        <item quantity="one">hace %1$d día</item>
+        <item quantity="many">hace %1$d días</item>
+        <item quantity="other">hace %1$d días</item>
+    </plurals>
+    <string name="tema">Tema</string>
+    <string name="tema_sistema">Sistema</string>
+    <string name="tema_oscuro">Oscuro</string>
+    <string name="tema_claro">Claro</string>
+    <string name="version">Versión</string>
+    <string name="version_rola">Rola %1$s</string>
+
+    <!-- Legal (SCR-72, SCR-73, SCR-74; DEC-23) -->
+    <string name="terminos_y_condiciones">Términos y condiciones</string>
+    <string name="aviso_de_privacidad">Aviso de privacidad</string>
+    <string name="licencias">Licencias</string>
+    <string name="terminos">Términos</string>
+    <string name="privacidad">Privacidad</string>
+    <string name="legal_actualizacion">Última actualización: noviembre de 2026</string>
+    <string name="terminos_1_titulo">Qué es Rola</string>
+    <string name="terminos_1_texto">Un reproductor de música local. No vende, distribuye ni transmite música: solo reproduce los archivos que ya están en tu teléfono.</string>
+    <string name="terminos_2_titulo">Letras</string>
+    <string name="terminos_2_texto">Las letras pertenecen a sus autores y editoriales y se muestran solo para uso personal. Las que vienen de internet las da LRCLIB, un servicio de terceros que Rola no controla.</string>
+    <string name="terminos_3_titulo">Sin garantía</string>
+    <string name="terminos_3_texto">Rola se ofrece tal cual. Al usar «Borrar del dispositivo», Android siempre te pide confirmar; el archivo borrado no se puede recuperar desde Rola.</string>
+    <string name="privacidad_1_titulo">Todo se queda en tu teléfono</string>
+    <string name="privacidad_1_texto">Rola no tiene cuentas, publicidad ni analítica. Tus listas, historial y letras se guardan solo en este dispositivo.</string>
+    <string name="privacidad_2_titulo">La única conexión</string>
+    <string name="privacidad_2_texto">Si activas «Buscar letras en internet», Rola envía a LRCLIB el título, artista, álbum y duración de la canción para encontrar su letra, y la petición lleva el nombre y la versión de Rola. Nada más.</string>
+    <string name="privacidad_3_titulo">Permisos</string>
+    <string name="privacidad_3_texto">Música y audio: para leer tus canciones. Carpeta de letras: solo la que tú elijas.</string>
+    <string name="licencia_ofl">SIL Open Font License 1.1</string>
+    <string name="licencia_apache">Apache License 2.0</string>
+    <string name="licencia_lrclib">Servicio de terceros · letras de la comunidad</string>
+    <string name="lib_space_grotesk">Space Grotesk</string>
+    <string name="lib_geist">Geist y Geist Mono</string>
+    <string name="lib_compose">Jetpack Compose y Material 3</string>
+    <string name="lib_media3">Media3 (ExoPlayer)</string>
+    <string name="lib_room">Room, DataStore y Glance</string>
+    <string name="lib_coil">Coil</string>
+    <string name="lib_palette">Palette</string>
+    <string name="lib_reorderable">Reorderable</string>
+    <string name="lib_kotlin">Kotlin y Coroutines</string>
+    <string name="lib_lrclib">LRCLIB</string>
+    <!-- Carpeta y letras descargadas (SCR-70, SCR-71) -->
+    <string name="carpeta_de_letras">Carpeta de letras</string>
+    <string name="borrar_historial">Borrar historial</string>
+    <string name="borrar_historial_texto">Quita «Escuchado hace poco» y los conteos</string>
+    <string name="historial_borrado">Historial borrado</string>
+    <string name="historial_no_borrado">No se pudo borrar el historial</string>
+    <string name="sin_carpeta">Sin carpeta</string>
+    <string name="letras_descargadas">Letras descargadas</string>
+    <plurals name="n_letras">
+        <item quantity="one">%d letra</item>
+        <item quantity="other">%d letras</item>
+    </plurals>
+    <string name="letras_resumen_fila">%1$s · %2$d KB</string>
+    <string name="en_tu_telefono">%1$d KB en tu teléfono</string>
+    <string name="borrar_todas">Borrar todas</string>
+    <string name="borrar_todas_titulo">¿Borrar todas las letras?</string>
+    <string name="borrar_todas_texto">Las canciones no se tocan. Podrás volver a buscar cada letra.</string>
+    <string name="borrar_letra_de">Borrar la letra de %1$s</string>
+    <string name="quitaste_letra">Quitaste la letra de «%1$s»</string>
+    <plurals name="borraste_letras">
+        <item quantity="one">Borraste %d letra</item>
+        <item quantity="other">Borraste %d letras</item>
+    </plurals>
+    <string name="sin_letras_titulo">Aún no hay letras guardadas</string>
+    <string name="sin_letras_texto">Las letras que encuentres aparecerán aquí.</string>
+    <string name="letra_fila">%1$s · %2$s · %3$d KB</string>
+    <!-- Widget (SCR-80) y «Agregar widget» (SCR-70) -->
+    <string name="widget_descripcion">Lo que suena, con anterior, reproducir y siguiente.</string>
+    <string name="widget_elige">Elige una canción</string>
+    <string name="widget_toca_abrir">Toca para abrir Rola</string>
+    <string name="widget_cancion">%1$s, %2$s</string>
+    <string name="agregar_widget">Agregar widget</string>
+    <string name="agregar_widget_texto">Ponlo en tu pantalla de inicio</string>
+    <string name="widget_ya_esta">Ya está en tu inicio</string>
+    <string name="widget_confirma">Confirma en tu inicio</string>
+    <string name="widget_ver_pasos">Ver pasos</string>
+    <string name="widget_paso_1">Mantén pulsado un espacio libre de tu pantalla de inicio.</string>
+    <string name="widget_paso_2">Toca Widgets.</string>
+    <string name="widget_paso_3">Busca Rola y arrastra el widget.</string>
+    <string name="entendido">Entendido</string>
 </resources>

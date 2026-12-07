@@ -1,0 +1,16 @@
+# Recorre las tres pestañas y Ajustes con la barra inferior y vuelve a Inicio.
+# Requiere: versión debug instalada, onboarding hecho y música escaneada.
+appId: com.luis.rola
+---
+- launchApp
+- tapOn: "Inicio"
+- assertVisible: "Para ti"
+- tapOn: "Buscar"
+- assertVisible: "Canciones, álbumes, artistas o listas"
+- tapOn: "Biblioteca"
+- assertVisible: "Canciones"
+- tapOn: "Inicio"
+- tapOn: "Ajustes"
+- assertVisible: "BIBLIOTECA"
+- back
+- assertVisible: "Para ti"

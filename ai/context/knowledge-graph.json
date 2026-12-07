@@ -1,14 +1,159 @@
 {
   "meta": {
     "nombre": "Grafo de conocimiento — Rola",
-    "version": "1.0.0",
-    "actualizado": "2026-11-13",
-    "fase": "Identidad lista (DEC-16). Siguiente: tarea 01, fundaciones del proyecto.",
+    "version": "1.21.0",
+    "actualizado": "2026-12-06",
+    "fase": "Tarea 14 hecha (arreglo del deslizar y APK 1.0.0 firmado, falta publicar). Siguiente: tarea 15 (onboarding animado y versión 1.0.1).",
     "historial": [
       {
         "version": "1.0.0",
         "fecha": "2026-11-13",
         "cambio": "Alcance, identidad Rola, decisiones de UX y técnicas, invariantes, pendientes y mapa de pantallas."
+      },
+      {
+        "version": "1.1.0",
+        "fecha": "2026-11-14",
+        "cambio": "Nodos de Figma de las 37 pantallas + SCR-75; PEND-01 y PEND-03 resueltos; DEC-27 (plano con relieve acotado); PEND-08 (alcance del color de portada). La navegación del prototipo vive en Figma. PEND-08 resuelto con la opción A."
+      },
+      {
+        "version": "1.2.0",
+        "fecha": "2026-11-14",
+        "cambio": "Versiones claras (figma_nodo_claro); tokens accent/onAccent en DEC-16; acento dinámico en claro; estilos de relieve claros en DEC-27."
+      },
+      {
+        "version": "1.2.1",
+        "fecha": "2026-11-14",
+        "cambio": "Revisión de la tarea 01: INV-03 con local.properties, DEC-17 (IconBackground y splash oscuro), roles M3 derivados en DEC-16."
+      },
+      {
+        "version": "1.2.2",
+        "fecha": "2026-11-14",
+        "cambio": "Revisión 01b: PEND-06 resuelto (comandos /speckit-* con guion, sin comando de errores); valores exactos del relieve claro en DEC-27."
+      },
+      {
+        "version": "1.2.3",
+        "fecha": "2026-11-14",
+        "cambio": "DEC-17: círculo del splash dibujado en el ícono por HyperOS."
+      },
+      {
+        "version": "1.3.0",
+        "fecha": "2026-11-14",
+        "cambio": "PEND-02 resuelto: inyección manual con AppContainer. Se escribe la tarea 02."
+      },
+      {
+        "version": "1.4.0",
+        "fecha": "2026-11-14",
+        "cambio": "Revisión tarea 02: abrir en Biblioteca (temporal), sin POST_NOTIFICATIONS al reproducir, esqueletos (DEC-09), letterSpacing 0 y radio de portada 8 (DEC-16), fondo de mini tarjeta más oscuro (DEC-15), DEC-28 movimiento."
+      },
+      {
+        "version": "1.4.1",
+        "fecha": "2026-11-14",
+        "cambio": "DEC-28: cómo debe animarse la barra de navegación para que sea fluida."
+      },
+      {
+        "version": "1.4.2",
+        "fecha": "2026-11-14",
+        "cambio": "DEC-28: despliegue en cascada de Biblioteca y plan B de la barra sin texto."
+      },
+      {
+        "version": "1.4.3",
+        "fecha": "2026-11-14",
+        "cambio": "DEC-28: excepción de 350 ms en la píldora, animaciones que arrancan en el primer cuadro dibujado, Biblioteca fuera del NavHost."
+      },
+      {
+        "version": "1.5.0",
+        "fecha": "2026-11-14",
+        "cambio": "Revisión 02e: Biblioteca colocada aunque oculta; filas con ModulateAlpha; prueba pendiente para Maestro. Orden de tareas 03–10 acordado."
+      },
+      {
+        "version": "1.6.0",
+        "fecha": "2026-11-14",
+        "cambio": "Revisión tarea 03 en el Redmi: gestos y mini tarjeta (DEC-04), cola y Reproduciendo (DEC-24), timeSmall y botón sin portada (DEC-16), portada plana (DEC-27)."
+      },
+      {
+        "version": "1.6.1",
+        "fecha": "2026-11-15",
+        "cambio": "Revisión 03b: reglas del arrastre en la cola (DEC-24) y de la marquesina (DEC-04)."
+      },
+      {
+        "version": "1.7.0",
+        "fecha": "2026-11-15",
+        "cambio": "Arrastre de la cola sigue fallando arriba (video de Brian): se pasa a la librería reorderable. Onboarding adelantado a la tarea 04 (DEC-18). Plan de tareas reordenado."
+      },
+      {
+        "version": "1.8.0",
+        "fecha": "2026-11-15",
+        "cambio": "DEC-29 Favoritas (pedido de Brian) y TBL-FAVORITES; KV-DATASTORE y tablas de listas decididas; Listas se adelanta a la tarea 05 junto con Favoritas."
+      },
+      {
+        "version": "1.9.0",
+        "fecha": "2026-11-18",
+        "cambio": "Revisión tarea 05: SCR-55 (hoja añadir a una lista) y «Favorita» en el menú diseñados en Figma; excepción del abecedario en INV-06; origen real en «Reproduciendo desde»."
+      },
+      {
+        "version": "1.10.0",
+        "fecha": "2026-11-19",
+        "cambio": "Revisión tarea 06: agrupación por artista del álbum, PEND-05 resuelto, Figma sin sombras en Biblioteca, TBL-HISTORY decidida, DEC-30 Inicio, notas de Buscar y fin del arranque temporal en Biblioteca."
+      },
+      {
+        "version": "1.11.0",
+        "fecha": "2026-11-25",
+        "cambio": "DEC-31 Persistencia de la reproducción (cola, canción y minuto se restauran en pausa) y TBL-QUEUE; se añade a la tarea 07."
+      },
+      {
+        "version": "1.12.0",
+        "fecha": "2026-11-26",
+        "cambio": "Revisión tarea 07: play_order en TBL-QUEUE, temporizador no se guarda, notas de implementación en DEC-30/25/31, PEND-09 a 11, aviso de privacidad sin Notificaciones y plan de tareas 08–10 ajustado. Se descartó «Otros avisos»: todos los mensajes se muestran siempre."
+      },
+      {
+        "version": "1.13.0",
+        "fecha": "2026-11-26",
+        "cambio": "Revisión tarea 08: DEC-13 sin «Otros avisos», TBL-LYRICS decidida, notas de DEC-10/12/30, Figma con Licencias ampliadas, SCR-12 nuevo texto, portada plana en Reproduciendo claro y mosaico Favoritas en Inicio."
+      },
+      {
+        "version": "1.14.0",
+        "fecha": "2026-12-03",
+        "cambio": "Revisión tarea 09: notas de implementación de letras (DEC-10, DEC-11, TEC-LRCLIB, SCR-71, SCR-60, DEC-23, DEC-24); Figma sin ⋮ ni ícono central de letras en Reproduciendo/Letras."
+      },
+      {
+        "version": "1.14.1",
+        "fecha": "2026-12-05",
+        "cambio": "Widget: dos tamaños (4×2 y 4×1) con tres botones, carátula que se achica, botón principal con color de la carátula; frames de comparación en Figma. Límites de altura (1–2 filas) y botones de 48 dp en 4×1."
+      },
+      {
+        "version": "1.15.0",
+        "fecha": "2026-12-05",
+        "cambio": "Revisión tarea 10: widget 4×1 por defecto y tope de dos filas en dos capas (DEC-14), regla de R8 (TEC-GLANCE), vista inicial y «Forzar detención» (SCR-80). DEC-32 Historial: fila «Borrar historial» en Ajustes (Figma 117:3520 / 117:3532) y tope de reproducciones; PEND-10 resuelto."
+      },
+      {
+        "version": "1.16.0",
+        "fecha": "2026-12-06",
+        "cambio": "Revisión tarea 11: DEC-32 decidido (Borrar historial, tope 5 000), PEND-11 resuelto (reanudar con play de audífonos), permisos WAKE_LOCK y FOREGROUND_SERVICE en DEC-18, claves de reproducción y repetir de 3 modos, min_duration_s fuera de DataStore, flujos de Maestro creados (sin correr)."
+      },
+      {
+        "version": "1.17.0",
+        "fecha": "2026-12-06",
+        "cambio": "Pedidos de Brian tras la tarea 11: «Cambiar letra» desaparece con LRCLIB apagado (DEC-11); DEC-33 Buscar con recientes y sin teclado automático (TBL-SEARCH-RECENTS); DEC-34 duración total en horas y minutos; DEC-35 cerrar hojas deslizando; DEC-36 indicador «sonando» con barras; DEC-28 con la lista de animaciones por pulir. Figma: Buscar · recientes (123:3520 oscuro / 123:3618 claro) y barras en la fila sonando de Biblioteca y listas."
+      },
+      {
+        "version": "1.18.0",
+        "fecha": "2026-12-06",
+        "cambio": "Revisión tarea 12: «Cambiar letra» vive en Letras (SCR-60), formatTotal (DEC-34), cerrarDeslizando (DEC-35, la cola y las letras son capas dentro de PlayerSheet), recientes de Buscar con search_recents en Room v4 (DEC-33)."
+      },
+      {
+        "version": "1.19.0",
+        "fecha": "2026-12-06",
+        "cambio": "Revisión tarea 13: movimiento implementado (cascada 40/300 ms, Reproduciendo, reproducir/pausa, corazón, borrado, listas, chips, repetir/aleatorio, barras DEC-36). Repetir/aleatorio solo cambian el color (como Figma). Valores finales en core/designsystem/Motion.kt."
+      },
+      {
+        "version": "1.20.0",
+        "fecha": "2026-12-06",
+        "cambio": "Bug del video rola_bug_2: al cambiar de canción deslizando la carátula, la carátula anterior reaparecía un instante antes del fundido (DEC-28). DEC-37 Primera release (v1.0.0, APK firmado con llave propia en GitHub Releases, README, etiquetas). Tarea 14."
+      },
+      {
+        "version": "1.21.0",
+        "fecha": "2026-12-06",
+        "cambio": "Revisión tarea 14: arreglo de la carátula al deslizar (entrarTrasDeslizar), firma de release, README/LICENSE MIT/docs de la versión 1.0.0 (DEC-37 aprobada y lista para publicar). DEC-28 con las animaciones del onboarding (tarea 15, versión 1.0.1)."
       }
     ],
     "proposito": "Fuente de verdad del contexto, decisiones y restricciones de Rola, para personas y agentes de IA.",
@@ -72,24 +217,37 @@
       "invoca": "pantalla → operación"
     },
     "estadisticas": {
-      "nodos": 155,
-      "aristas": 273,
+      "nodos": 175,
+      "aristas": 306,
       "por_tipo": {
         "proyecto": 1,
         "objetivo": 4,
         "restriccion": 5,
         "actor": 3,
         "tecnologia": 20,
-        "decision": 26,
+        "decision": 37,
         "invariante": 11,
-        "pregunta_abierta": 7,
+        "pregunta_abierta": 11,
         "fuera_de_alcance": 7,
         "modulo": 9,
         "operacion": 19,
-        "tabla": 5,
+        "tabla": 8,
         "almacen_clave_valor": 1,
-        "pantalla": 37
+        "pantalla": 39
       }
+    },
+    "plan_de_tareas": {
+      "05": "Favoritas y Listas con Room: DEC-29, SCR-23, 30–33, SCR-54, OP-04–08",
+      "06": "Biblioteca completa: SCR-21, 22, 24, 25, 26, abecedario",
+      "07": "Inicio y Buscar, historial y persistencia de la reproducción (hecha, revisada 2026-11-26)",
+      "08": "Ajustes y legal (hecha, revisada 2026-11-26)",
+      "09": "Letras (hecha, revisada 2026-12-03)",
+      "10": "Widget: SCR-80 y fila «Agregar widget» en Ajustes; arreglos de letras (hecha, revisada 2026-12-05; falta probarla en el Redmi)",
+      "11": "Correcciones finales y Maestro (hecha, revisada 2026-12-06). Cierre pendiente: pruebas de Brian, Maestro y «Cambiar letra» con el interruptor apagado.",
+      "12": "Experiencia y cierre (hecha, revisada 2026-12-06)",
+      "13": "Movimiento (hecha, revisada 2026-12-06; Brian debe juzgar las animaciones en el Redmi con perfil)",
+      "14": "Arreglo del deslizar y primera release 1.0.0 (hecha, revisada 2026-12-06; falta que Brian la publique)",
+      "15": "Onboarding animado (DEC-28 onboarding_animado), pendientes menores de la revisión de la tarea 14 y versión 1.0.1"
     }
   },
   "nodos": [
@@ -233,7 +391,7 @@
       "id": "TEC-GLANCE",
       "tipo": "tecnologia",
       "nombre": "Jetpack Glance",
-      "descripcion": "Widget de pantalla de inicio.",
+      "descripcion": "Widget de pantalla de inicio. Glance 1.2.0 trae WorkManager 2.7.1: hace falta la regla de R8 de app/proguard-rules.pro (-keepclassmembers de InputMerger) o el widget se queda cargando en perfil/release. Quitar la regla cuando Glance traiga WorkManager ≥ 2.10.",
       "estado": "decidido"
     },
     {
@@ -282,7 +440,7 @@
       "id": "TEC-LRCLIB",
       "tipo": "tecnologia",
       "nombre": "API de LRCLIB",
-      "descripcion": "GET /api/get (título, artista, álbum, duración; tolerancia ±2 s) y GET /api/search. Requiere User-Agent propio.",
+      "descripcion": "GET /api/get (título, artista, álbum, duración; tolerancia ±2 s) y GET /api/search. Requiere User-Agent propio. Implementado con HttpURLConnection + org.json (sin dependencias). User-Agent: Rola/<versión>, sin datos personales. Solo con lrclib_enabled encendido; envía título, artista, álbum y duración.",
       "estado": "decidido"
     },
     {
@@ -364,21 +522,21 @@
       "id": "DEC-03",
       "tipo": "decision",
       "nombre": "Navegación",
-      "descripcion": "Barra inferior flotante en forma de píldora con tres destinos: Inicio (por defecto), Biblioteca y Buscar. El destino activo muestra ícono + texto; los otros solo ícono (con descripción para accesibilidad). No hay deslizar entre pestañas: solo se cambia tocando la píldora. Atrás del sistema respeta la pila de cada pestaña.",
+      "descripcion": "Barra inferior flotante en forma de píldora con tres destinos: Inicio (por defecto), Biblioteca y Buscar. El destino activo muestra ícono + texto; los otros solo ícono (con descripción para accesibilidad). No hay deslizar entre pestañas: solo se cambia tocando la píldora. Atrás del sistema respeta la pila de cada pestaña. TEMPORAL (2026-11-14): mientras Inicio no exista, la app abre en Biblioteca. FIN DE LO TEMPORAL (hecho en la tarea 07): la app abre en Inicio.",
       "estado": "decidido"
     },
     {
       "id": "DEC-04",
       "tipo": "decision",
       "nombre": "Mini reproductor y gestos",
-      "descripcion": "Tarjeta redondeada encima de la barra de navegación con carátula, título, artista, siguiente y reproducir/pausa, más una línea de progreso. Gestos solo dentro de la tarjeta: deslizar a la izquierda = siguiente, a la derecha = anterior, hacia arriba = abre Reproduciendo (carátula completa), hacia abajo desde Reproduciendo = vuelve a la tarjeta. Con umbral de distancia y velocidad, interrumpible, y alternativa con botones para quien no use gestos.",
+      "descripcion": "Tarjeta redondeada encima de la barra de navegación con carátula, título, artista, siguiente y reproducir/pausa, más una línea de progreso. Gestos solo dentro de la tarjeta: deslizar a la izquierda = siguiente, a la derecha = anterior, hacia arriba = abre Reproduciendo (carátula completa), hacia abajo desde Reproduciendo = vuelve a la tarjeta. Con umbral de distancia y velocidad, interrumpible, y alternativa con botones para quien no use gestos. CAMBIOS (2026-11-14, revisión de Brian en el Redmi): la mini tarjeta solo lleva reproducir/pausa (sin botón siguiente); el título corre como marquesina si no cabe (estático si cabe o con reducir movimiento). El gesto horizontal funciona empezando en cualquier punto de la tarjeta: cuenta la distancia recorrida (≈ 25 % del ancho o ~96 dp) o la velocidad (~400 dp/s), no la posición. En Reproduciendo, deslizar horizontalmente sobre la portada también cambia de canción; deslizar hacia abajo cierra y nunca puede quedar a medias. Marquesina: corre mientras la canción suena, con pausa de 2 s entre pasadas; en pausa queda estática. Cierre de Reproduciendo: 96 dp o 400 dp/s.",
       "estado": "decidido"
     },
     {
       "id": "DEC-05",
       "tipo": "decision",
       "nombre": "Biblioteca y abecedario",
-      "descripcion": "Chips: Listas, Álbumes, Artistas, Canciones. Barra de abecedario vertical a la derecha solo en Biblioteca y en la hoja para agregar canciones (no en Buscar). Ilumina la letra visible al desplazarse; al tocar una letra salta a la primera coincidencia. Orden por título por defecto; botón de filtros para ordenar por artista, álbum, ascendente o descendente. Normalización: se quitan acentos para agrupar (Á→A), Ñ es letra propia, números y símbolos van en «#».",
+      "descripcion": "Chips: Listas, Álbumes, Artistas, Canciones. Barra de abecedario vertical a la derecha solo en Biblioteca y en la hoja para agregar canciones (no en Buscar). Ilumina la letra visible al desplazarse; al tocar una letra salta a la primera coincidencia. Orden por título por defecto; botón de filtros para ordenar por artista, álbum, ascendente o descendente. Normalización: se quitan acentos para agrupar (Á→A), Ñ es letra propia, números y símbolos van en «#». Álbumes y artistas se agrupan por ALBUM_ARTIST y, si falta, por ARTIST; los desconocidos van en «#» al final.",
       "estado": "decidido",
       "detalles": {
         "detalles_pendientes": "PEND-05"
@@ -395,7 +553,7 @@
       "id": "DEC-07",
       "tipo": "decision",
       "nombre": "Menú de opciones de canción",
-      "descripcion": "Menú desplegable (M3 DropdownMenu) desde el botón ⋮ o pulsación larga. En una lista: Quitar de la lista, Añadir a la cola. En Biblioteca/Canciones y Buscar: Añadir a la cola, Añadir a una lista, Borrar del dispositivo.",
+      "descripcion": "Menú desplegable (M3 DropdownMenu) desde el botón ⋮ o pulsación larga. En una lista: Quitar de la lista, Añadir a la cola. En Biblioteca/Canciones y Buscar: Añadir a la cola, Añadir a una lista, Borrar del dispositivo. Se agrega «Favorita / Quitar de favoritas» (DEC-29). Figma actualizado: «Favorita» va después de «Añadir a una lista» (35:1458 / 51:4249).",
       "estado": "decidido"
     },
     {
@@ -409,56 +567,56 @@
       "id": "DEC-09",
       "tipo": "decision",
       "nombre": "Retroalimentación visible",
-      "descripcion": "Toda operación del usuario muestra resultado: snackbar para acciones reversibles o informativas (con Deshacer cuando se pueda), diálogo para decisiones, indicador de progreso para esperas > 300 ms, estados vacíos con una acción clara.",
+      "descripcion": "Toda operación del usuario muestra resultado: snackbar para acciones reversibles o informativas (con Deshacer cuando se pueda), diálogo para decisiones, indicador de progreso para esperas > 300 ms, estados vacíos con una acción clara. Las listas y portadas que tardan muestran un esqueleto de carga con la forma del contenido (sin brillo animado si el sistema pide reducir movimiento). Sin interruptor de avisos: todos los mensajes se muestran siempre (decidido 2026-11-26; «Otros avisos» descartado).",
       "estado": "decidido"
     },
     {
       "id": "DEC-10",
       "tipo": "decision",
       "nombre": "Fuentes de letras",
-      "descripcion": "Orden: (1) letra guardada en la app, (2) archivo .lrc con el mismo nombre en la carpeta que el usuario eligió (acceso por selector del sistema, se recuerda el permiso; se sugieren rutas comunes como «SnapTube Audio», «Music» y «Download»), (3) LRCLIB si está activado. Se muestra tocando la carátula de la canción actual. Las letras sin tiempos se muestran como texto plano.",
+      "descripcion": "Orden: (1) letra guardada en la app, (2) archivo .lrc con el mismo nombre en la carpeta que el usuario eligió (acceso por selector del sistema, se recuerda el permiso; se sugieren rutas comunes como «SnapTube Audio», «Music» y «Download»), (3) LRCLIB si está activado. Se muestra tocando la carátula de la canción actual. Las letras sin tiempos se muestran como texto plano. Lo hallado en la carpeta o en LRCLIB se guarda en la app. Al abrir: guardada y carpeta sin red; si no hay, SCR-61; si se intentó y no hubo, SCR-63. Desfase ±10 s por canción. IMPLEMENTADO (tarea 09). SCR-61 se abre directo como hoja. El chip de origen dice «Teléfono» o «LRCLIB». Pantalla Letras sin ⋮ ni ícono central en Reproduciendo (decidido 2026-12-02).",
       "estado": "decidido"
     },
     {
       "id": "DEC-11",
       "tipo": "decision",
       "nombre": "Coincidencia y desfase con LRCLIB",
-      "descripcion": "Antes de buscar se limpia el título (quita «(Official Video)», «[Lyrics]», «Artista - » al inicio, etc.). Se intenta /api/get con duración; si falla, /api/search. Si la duración de la letra difiere más de 2 s de la canción, aparece el botón «Cambiar letra» (hoja con otras opciones de /api/search). El usuario puede ajustar el desfase en pasos de 0.5 s; se guarda por canción.",
+      "descripcion": "Antes de buscar se limpia el título (quita «(Official Video)», «[Lyrics]», «Artista - » al inicio, etc.). Se intenta /api/get con duración; si falla, /api/search. Si la duración de la letra difiere más de 2 s de la canción, aparece el botón «Cambiar letra» (hoja con otras opciones de /api/search). El usuario puede ajustar el desfase en pasos de 0.5 s; se guarda por canción. IMPLEMENTADO: «Cambiar letra» solo si la letra viene de LRCLIB y la duración difiere más de 2 s. Desfase con botones de ícono − y + de 48 dp (INV-06); Figma dibuja píldoras con texto (diferencia aceptada). Las líneas se atenúan según su distancia a la activa (aceptado). CAMBIO (2026-12-06, Brian): con el interruptor de LRCLIB apagado, «Cambiar letra» desaparece de SCR-61 (no queda atenuado ni con aviso); reaparece al encenderlo. El botón vive en Letras (SCR-60), no en SCR-61 (confirmado en la tarea 12).",
       "estado": "decidido"
     },
     {
       "id": "DEC-12",
       "tipo": "decision",
       "nombre": "LRCLIB apagado",
-      "descripcion": "Desde la carátula hay dos opciones: Buscar en el teléfono y Buscar en internet. Si LRCLIB está apagado, «Buscar en internet» lleva a Ajustes y el interruptor de LRCLIB parpadea con un borde (sin animación si el sistema pide reducir movimiento).",
+      "descripcion": "Desde la carátula hay dos opciones: Buscar en el teléfono y Buscar en internet. Si LRCLIB está apagado, «Buscar en internet» lleva a Ajustes y el interruptor de LRCLIB parpadea con un borde (sin animación si el sistema pide reducir movimiento). Por defecto apagado. El resaltado de SCR-75 es un borde fijo si el sistema pide reducir movimiento; al volver con LRCLIB encendido se lanza la búsqueda una vez.",
       "estado": "decidido"
     },
     {
       "id": "DEC-13",
       "tipo": "decision",
       "nombre": "Ajustes",
-      "descripcion": "Temporizador de apagado, notificaciones (ver PEND-01), escanear medios, buscar letras en internet (LRCLIB), letras descargadas, carpeta de letras, tema (Sistema/Oscuro/Claro, por defecto Oscuro), agregar widget, términos y condiciones con descargo, aviso de privacidad, licencias.",
+      "descripcion": "Temporizador de apagado, escanear medios con último escaneo, buscar letras en internet (LRCLIB), letras descargadas, carpeta de letras, tema (Sistema/Oscuro/Claro, por defecto Oscuro), agregar widget, términos y condiciones con descargo, aviso de privacidad, licencias, versión. SIN «Otros avisos» (descartado 2026-11-26). Implementado en la tarea 08 salvo letras (09) y widget (10).",
       "estado": "decidido"
     },
     {
       "id": "DEC-14",
       "tipo": "decision",
       "nombre": "Widget",
-      "descripcion": "Widget con Glance: carátula, título, anterior, reproducir/pausa, siguiente. «Agregar widget» usa requestPinAppWidget; es idempotente: si ya hay uno (AppWidgetManager.getAppWidgetIds), el botón dice «Ya está en tu inicio». Si el launcher no admite agregarlo desde la app, se muestran instrucciones.",
+      "descripcion": "Widget con Glance: carátula, título, anterior, reproducir/pausa, siguiente. «Agregar widget» usa requestPinAppWidget; es idempotente: si ya hay uno (AppWidgetManager.getAppWidgetIds), el botón dice «Ya está en tu inicio». Si el launcher no admite agregarlo desde la app, se muestran instrucciones. AJUSTE (2026-12-05, a partir de la prueba en el Redmi): dos tamaños, completo 4×2 y mediano 4×1, siempre con anterior, reproducir/pausa y siguiente. Al bajar el ancho primero se achica la carátula (122→86 dp en 4×2; 60→52 dp en 4×1; botones 36/44/36 en 4×1 angosto); nunca se muestran botones a medias. Contenido centrado en vertical. El botón de reproducir/pausa toma el color de la carátula como el mini reproductor (sin carátula, verde de marca). Figma: frames «Widget · tamaños (oscuro/claro)» 112:3470 / 112:3549. LÍMITES FINALES (implementados en la tarea 10): se agrega en 4×1 por defecto y se puede estirar a 4×2; solo cambia el alto, de una a dos filas (el ancho es el de las 4 columnas, 250–360 dp, sin 3 columnas). Tope en dos capas: (1) maxResizeHeight 180 dp y resizeMode horizontal|vertical con minResizeWidth 250 dp, para inicios que lo respetan; (2) si el inicio lo ignora (HyperOS dejaba llegar a ~3 filas), la tarjeta no pasa de 230 dp (ALTO_MAXIMO, ≈2 filas del Pixel), queda pegada arriba y el resto es transparente y sin toque. ALTO_MAXIMO es un valor fijo: si en el Redmi 2 filas miden más de 230 dp, hay que subirlo. 4×1: fila de 73 dp, carátula 49 dp, anterior/siguiente con zona de 48 dp (INV-06) y reproducir 44 dp; el título se corta mucho en 280 dp (aceptado). Un widget que ya estaba en 4×2 no cambia solo: se achica con el asa de abajo. Pendiente: que Brian lo estire hacia abajo y use los tres botones con Rola cerrada en el Redmi.",
       "estado": "decidido"
     },
     {
       "id": "DEC-15",
       "tipo": "decision",
       "nombre": "Tema y color dinámico",
-      "descripcion": "Oscuro como base, claro disponible. Sin color del fondo de pantalla (Material You apagado). La mini tarjeta y Reproduciendo toman el color de la carátula con Palette; el acento de marca queda en navegación, botones principales y el mosaico destacado. Todos los colores salen de tokens (INV-04).",
+      "descripcion": "Oscuro como base, claro disponible. Sin color del fondo de pantalla (Material You apagado). La mini tarjeta y Reproduciendo toman el color de la carátula con Palette; el acento de marca queda en navegación, botones principales y el mosaico destacado. Todos los colores salen de tokens (INV-04). Si la paleta solo da un tono vivo para el fondo de la mini tarjeta, se oscurece un paso para acercarse a Figma.",
       "estado": "decidido"
     },
     {
       "id": "DEC-16",
       "tipo": "decision",
       "nombre": "Identidad: Rola",
-      "descripcion": "Nombre «Rola». Símbolo: «r» apoyada en un disco (se lee «ro»). Acento lima #C7FF2E. Tipografía: Space Grotesk Bold (títulos), Geist (interfaz), Geist Mono (tiempos). Tokens, logos e ícono en docs/marca/README.md y en Figma (página «Rola · Kit de marca»).",
+      "descripcion": "Nombre «Rola». Símbolo: «r» apoyada en un disco (se lee «ro»). Acento lima #C7FF2E. Tipografía: Space Grotesk Bold (títulos), Geist (interfaz), Geist Mono (tiempos). Tokens, logos e ícono en docs/marca/README.md y en Figma (página «Rola · Kit de marca»). Rellenos de acción principal (botón principal, pestaña activa, chip activo, botón de reproducir) usan el token accent (lima en ambos temas) con onAccent; primary queda para texto, íconos, casillas, radios e interruptores (oliva #3D5200 en claro). Sin portada en tema claro, el botón principal de reproducir usa accent (lima) con onAccent.",
       "estado": "decidido",
       "detalles": {
         "archivos": [
@@ -489,27 +647,74 @@
             "onPrimary": "#FFFFFF",
             "primaryContainer": "#C7FF2E",
             "onPrimaryContainer": "#10100E"
+          },
+          "ambos": {
+            "accent": "#C7FF2E",
+            "onAccent": "#10100E"
           }
         },
         "descartados": [
           "Coro (ámbar): muy parecido a la paleta de End Security",
           "Oye (coral): tono de app de servicios",
           "Surco: nombre ya usado por una app de DJ"
-        ]
+        ],
+        "acento_dinamico_claro": {
+          "contenedor": "#DCE3FF",
+          "acento": "#2F4BB8",
+          "nota": "Ejemplo con portada azul; en código lo calcula Palette (PEND-08 opción A)."
+        },
+        "roles_m3_derivados": {
+          "secondary/tertiary": "iguales a primary y sus pares (on/container)",
+          "surfaceContainerLowest/Low": "= surface",
+          "surfaceContainerHigh/Highest": "= surfaceContainer",
+          "surfaceVariant": "= surfaceContainer",
+          "outlineVariant": "= outline",
+          "inverseSurface": "= onSurface",
+          "inverseOnSurface": "= background",
+          "inversePrimary": "oscuro #3D5200 · claro #C7FF2E",
+          "surfaceTint": "transparente (sin tinte por elevación)",
+          "error": "oscuro #FFB4AB / onError #690005 · claro #BA1A1A / onError #FFFFFF",
+          "errorContainer": "oscuro #93000A / on #FFDAD6 · claro #FFDAD6 / on #410002"
+        },
+        "tipografia_letterSpacing": "0 en todos los estilos (como Figma)",
+        "radio_portada_pequena": "8 dp (portadas de 40–56 dp en listas)",
+        "tipografia_timeSmall": "Geist Mono 12/16 para tiempos y etiquetas pequeñas."
       }
     },
     {
       "id": "DEC-17",
       "tipo": "decision",
       "nombre": "Splash",
-      "descripcion": "Solo la API de Splash Screen del sistema (core-splashscreen): fondo del tema y la capa frontal del ícono sobre círculo lima. Sin pantalla de splash propia ni demoras artificiales.",
-      "estado": "decidido"
+      "descripcion": "Solo la API de Splash Screen del sistema (core-splashscreen): fondo del tema y la capa frontal del ícono sobre círculo lima. Sin pantalla de splash propia ni demoras artificiales. El tema del splash hereda de Theme.SplashScreen.IconBackground (si no, no se dibuja el círculo lima). Hasta que exista el ajuste de tema, el fondo del splash es siempre oscuro (#10100E) para no saltar de claro a oscuro. CORRECCIÓN (2026-11-14): HyperOS (Redmi Note 13 Pro+) dibuja el fondo del ícono del splash cuadrado. Por eso el círculo lima va dibujado dentro del propio ícono del splash (vector de 288 dp con círculo de 160 dp y la «ro» centrada) y el tema hereda de Theme.SplashScreen sin windowSplashScreenIconBackgroundColor.",
+      "estado": "decidido",
+      "detalles": {
+        "vector_splash": {
+          "viewport": 288,
+          "circulo": {
+            "centro": [
+              144,
+              144
+            ],
+            "radio": 80,
+            "color": "#C7FF2E"
+          },
+          "simbolo": {
+            "escala": 0.628,
+            "traslacion": [
+              63.616,
+              58.592
+            ],
+            "color": "#10100E",
+            "nota": "mismos trazos del símbolo en viewBox 256 (docs/marca)"
+          }
+        }
+      }
     },
     {
       "id": "DEC-18",
       "tipo": "decision",
       "nombre": "Onboarding y permisos",
-      "descripcion": "Tres pantallas de bienvenida (qué es, letras, sin conexión) y una de permisos. Se pide solo lo necesario y en contexto: audio (READ_MEDIA_AUDIO en 13+, READ_EXTERNAL_STORAGE en 11–12) al terminar el onboarding; notificaciones (13+) al reproducir por primera vez. Si se niega el audio: pantalla con explicación y botón a Ajustes del sistema.",
+      "descripcion": "Tres pantallas de bienvenida (qué es, letras, sin conexión) y una de permisos. Se pide solo lo necesario y en contexto: audio (READ_MEDIA_AUDIO en 13+, READ_EXTERNAL_STORAGE en 11–12) al terminar el onboarding; notificaciones (13+) al reproducir por primera vez. Si se niega el audio: pantalla con explicación y botón a Ajustes del sistema. CAMBIO (2026-11-14): no se pide POST_NOTIFICATIONS al reproducir; la notificación de la sesión multimedia no lo necesita en Android 13+. «Otros avisos» se descartó (2026-11-26): no hay interruptor y no se pide el permiso. Onboarding: 3 pantallas con deslizar horizontal entre ellas (solo dentro del onboarding), «Omitir» lleva a Permisos, «Empezar» en la tercera. Se muestra una sola vez (onboarding_completed en DataStore); si ya se completó y el permiso está concedido, la app abre directo. Permisos del manifiesto (2026-12-06): READ_MEDIA_AUDIO, READ_EXTERNAL_STORAGE (hasta API 32), INTERNET (solo LRCLIB), FOREGROUND_SERVICE, FOREGROUND_SERVICE_MEDIA_PLAYBACK y WAKE_LOCK (ExoPlayer, para no cortar con la pantalla apagada). Receptores exportados: widget y MediaButtonReceiver (exigidos por Android); PlaybackService también es exportado para que la notificación, los audífonos y el widget lleguen a la sesión.",
       "estado": "decidido"
     },
     {
@@ -523,7 +728,7 @@
       "id": "DEC-20",
       "tipo": "decision",
       "nombre": "Arquitectura",
-      "descripcion": "Un módulo app. Paquetes core/ (designsystem, media, data, lyrics) y feature/ (onboarding, home, library, playlist, search, player, lyrics, settings, widget). MVVM con flujo de datos en una sola dirección (StateFlow). La reproducción vive en un MediaSessionService; la interfaz se conecta con MediaController.",
+      "descripcion": "Un módulo app. Paquetes core/ (designsystem, media, data, lyrics) y feature/ (onboarding, home, library, playlist, search, player, lyrics, settings, widget). MVVM con flujo de datos en una sola dirección (StateFlow). La reproducción vive en un MediaSessionService; la interfaz se conecta con MediaController. Dependencias por construcción manual (AppContainer en la Application, PEND-02).",
       "estado": "decidido"
     },
     {
@@ -545,28 +750,28 @@
       "id": "DEC-22",
       "tipo": "decision",
       "nombre": "Pruebas",
-      "descripcion": "Unitarias (JUnit) para lógica pura (normalización del abecedario, limpieza de títulos, parser LRC, desfase). Pruebas de Compose para pantallas. Maestro para flujos en el teléfono (propuesto). Playwright no aplica.",
+      "descripcion": "Unitarias (JUnit) para lógica pura (normalización del abecedario, limpieza de títulos, parser LRC, desfase). Pruebas de Compose para pantallas. Maestro para flujos en el teléfono (propuesto). Playwright no aplica. Pendiente para Maestro: que Biblioteca oculta no reciba toques.",
       "estado": "decidido"
     },
     {
       "id": "DEC-23",
       "tipo": "decision",
       "nombre": "Legal",
-      "descripcion": "Términos con descargo (las letras pertenecen a sus autores; LRCLIB es de terceros; la app no distribuye música), aviso de privacidad (todo local, única red LRCLIB), licencias (OFL de las fuentes, licencias de librerías). En Ajustes.",
+      "descripcion": "Términos con descargo (las letras pertenecen a sus autores; LRCLIB es de terceros; la app no distribuye música), aviso de privacidad (todo local, única red LRCLIB), licencias (OFL de las fuentes, licencias de librerías). En Ajustes. El aviso de privacidad incluye la versión del User-Agent de LRCLIB (Rola/<versión>).",
       "estado": "decidido"
     },
     {
       "id": "DEC-24",
       "tipo": "decision",
       "nombre": "Reproduciendo y cola",
-      "descripcion": "Reproduciendo: carátula completa (tocarla abre letras), título, artista, barra de avance con tiempos en Geist Mono, anterior/reproducir/siguiente, aleatorio, repetir, acceso a la cola. Cola: lista reordenable arrastrando, quitar deslizando, con Deshacer.",
+      "descripcion": "Reproduciendo: carátula completa (tocarla abre letras), título, artista, barra de avance con tiempos en Geist Mono, anterior/reproducir/siguiente, aleatorio, repetir, acceso a la cola. Cola: lista reordenable arrastrando, quitar deslizando, con Deshacer. CAMBIOS (2026-11-14): tocar una canción de la cola la reproduce; al arrastrar cerca del borde la lista se desplaza sola; «Limpiar» quita todo lo que sigue (deja la actual) con Deshacer. La portada de Reproduciendo se pide al tamaño real. Los controles se reparten en toda la altura (sin hueco abajo). Arrastre en la cola: la fila se queda siempre bajo el dedo; en los bordes la lista se desplaza sola y se detiene al llegar al inicio o al final; la fila nunca sale de los límites de la lista. Si la cola cambia a mitad del arrastre (termina la canción), el arrastre sigue y el movimiento se aplica sobre la cola nueva. «Reproduciendo desde» muestra el origen real: Biblioteca, Favoritas, el nombre de la lista, el álbum o el artista. Reproduciendo: sin ⋮ ni ícono central de Letras en la fila inferior; Letras se abre con la carátula o con «Letra» (decidido 2026-12-02; Figma actualizado 2026-12-03).",
       "estado": "decidido"
     },
     {
       "id": "DEC-25",
       "tipo": "decision",
       "nombre": "Buscar",
-      "descripcion": "Buscador general sobre canciones, álbumes, artistas y listas, con resultados agrupados. Sin abecedario (los resultados van por relevancia). Mismo menú de opciones que Biblioteca.",
+      "descripcion": "Buscador general sobre canciones, álbumes, artistas y listas, con resultados agrupados. Sin abecedario (los resultados van por relevancia). Mismo menú de opciones que Biblioteca. Mientras no se escribe nada, Buscar muestra solo el campo con un texto de ayuda. Los resultados se actualizan al escribir (sin botón), con la coincidencia resaltada. IMPLEMENTADO (tarea 07): compara nombres de canción, álbum, artista y lista (no el artista de cada canción); la fila de Listas usa el estilo de Álbumes; ⋮ solo en canciones; al volver a Buscar con texto el teclado no se abre.",
       "estado": "decidido"
     },
     {
@@ -594,7 +799,7 @@
       "id": "INV-03",
       "tipo": "invariante",
       "nombre": "INV-03",
-      "descripcion": "Ningún secreto en el repositorio: llaves, keystore.properties, local.properties.",
+      "descripcion": "Ningún secreto en el repositorio: llaves, keystore.properties, local.properties. Claude Code tiene denegada la lectura de keystore.properties, *.jks, *.keystore, *.p12, .env* y local.properties en .claude/settings.json.",
       "estado": "obligatorio"
     },
     {
@@ -615,7 +820,7 @@
       "id": "INV-06",
       "tipo": "invariante",
       "nombre": "INV-06",
-      "descripcion": "Accesibilidad: objetivos táctiles ≥ 48 dp, descripción en botones de solo ícono, texto con contraste ≥ 4.5:1, se respeta «reducir movimiento» y el tamaño de letra del sistema.",
+      "descripcion": "Accesibilidad: objetivos táctiles ≥ 48 dp, descripción en botones de solo ícono, texto con contraste ≥ 4.5:1, se respeta «reducir movimiento» y el tamaño de letra del sistema. Excepción aceptada: el abecedario es un solo control accesible («Abecedario», una acción por letra) con 32 dp de ancho táctil y letras de 17 dp, para no tapar el contenido; se usa arrastrando.",
       "estado": "obligatorio"
     },
     {
@@ -657,22 +862,22 @@
       "id": "PEND-01",
       "tipo": "pregunta_abierta",
       "nombre": "Interruptor de notificaciones",
-      "descripcion": "Para reproducir en segundo plano, Android exige una notificación visible del servicio de reproducción: no se puede ocultar sin que la música se detenga al salir de la app. Propuesta: el interruptor controla los demás avisos (escaneo terminado, letra descargada) y la notificación multimedia se queda. Decide el dueño.",
-      "estado": "pendiente"
+      "descripcion": "Para reproducir en segundo plano, Android exige una notificación visible del servicio de reproducción: no se puede ocultar sin que la música se detenga al salir de la app. Propuesta: el interruptor controla los demás avisos (escaneo terminado, letra descargada) y la notificación multimedia se queda. Decide el dueño. RESUELTO (2026-11-14): el interruptor se llama «Otros avisos» y apaga solo los avisos de la app; la notificación del reproductor siempre se muestra porque Android la exige. ACTUALIZADO 2026-11-26: el interruptor «Otros avisos» se descartó; no existe.",
+      "estado": "resuelto"
     },
     {
       "id": "PEND-02",
       "tipo": "pregunta_abierta",
       "nombre": "Inyección de dependencias",
-      "descripcion": "Hilt (como en End Security) o construcción manual. Propuesta: manual mientras sea poco; Hilt si el grafo de objetos crece. Decidir en la tarea 02.",
-      "estado": "propuesto"
+      "descripcion": "Hilt (como en End Security) o construcción manual. Propuesta: manual mientras sea poco; Hilt si el grafo de objetos crece. Decidir en la tarea 02. RESUELTO (2026-11-14): construcción manual. Un AppContainer creado en la clase Application arma una sola vez los repositorios y la conexión con el reproductor; los ViewModel los reciben por su factory. Sin Hilt.",
+      "estado": "resuelto"
     },
     {
       "id": "PEND-03",
       "tipo": "pregunta_abierta",
       "nombre": "Neutros cálidos",
-      "descripcion": "Grises con un toque cálido (#10100E/#1B1A17) en lugar de neutros puros (#0F0F0F/#1A1A1A) para alejarse de la sensación cripto/Spotify. Tokens de DEC-16 ya escritos así; si se rechaza, solo cambian los hex.",
-      "estado": "propuesto"
+      "descripcion": "Grises con un toque cálido (#10100E/#1B1A17) en lugar de neutros puros (#0F0F0F/#1A1A1A) para alejarse de la sensación cripto/Spotify. Tokens de DEC-16 ya escritos así; si se rechaza, solo cambian los hex. RESUELTO (2026-11-14): se aprueban los neutros cálidos de DEC-16.",
+      "estado": "resuelto"
     },
     {
       "id": "PEND-04",
@@ -685,15 +890,15 @@
       "id": "PEND-05",
       "tipo": "pregunta_abierta",
       "nombre": "Artículos al ordenar",
-      "descripcion": "¿Ignorar «The», «El», «La» al ordenar por título/artista? Propuesta: no, por simplicidad.",
-      "estado": "propuesto"
+      "descripcion": "¿Ignorar «The», «El», «La» al ordenar por título/artista? Propuesta: no, por simplicidad. RESUELTO (2026-11-19): no se ignoran artículos.",
+      "estado": "resuelto"
     },
     {
       "id": "PEND-06",
       "tipo": "pregunta_abierta",
       "nombre": "Comando de errores de Spec Kit",
-      "descripcion": "El flujo pide «Spec Kit bug» para diagnosticar y corregir. Confirmar si existe en la versión instalada (o como extensión); si no, se usa specify → plan → tasks sobre el error.",
-      "estado": "pendiente"
+      "descripcion": "El flujo pide «Spec Kit bug» para diagnosticar y corregir. Confirmar si existe en la versión instalada (o como extensión); si no, se usa specify → plan → tasks sobre el error. RESUELTO (2026-11-14): Spec Kit no tiene comando de errores; para un error se hace una spec corta y /speckit-converge. Los comandos llevan guion: /speckit-constitution, -specify, -clarify, -plan, -tasks, -analyze, -checklist, -implement, -converge.",
+      "estado": "resuelto"
     },
     {
       "id": "PEND-07",
@@ -1057,7 +1262,7 @@
       "tipo": "tabla",
       "nombre": "playlists",
       "descripcion": "Listas del usuario.",
-      "estado": "propuesto",
+      "estado": "decidido",
       "detalles": {
         "almacen": "Room",
         "campos": [
@@ -1073,7 +1278,7 @@
       "tipo": "tabla",
       "nombre": "playlist_songs",
       "descripcion": "Canciones de cada lista, con orden.",
-      "estado": "propuesto",
+      "estado": "decidido",
       "detalles": {
         "almacen": "Room",
         "campos": [
@@ -1089,14 +1294,15 @@
       "tipo": "tabla",
       "nombre": "play_history",
       "descripcion": "Escuchado hace poco y conteo de reproducciones.",
-      "estado": "propuesto",
+      "estado": "decidido",
       "detalles": {
         "almacen": "Room",
         "campos": [
+          "id",
           "media_id",
-          "last_played_at",
-          "play_count"
-        ]
+          "played_at"
+        ],
+        "regla": "Se registra una reproducción cuando la canción suena ≥ 30 s o termina si dura menos."
       }
     },
     {
@@ -1104,7 +1310,7 @@
       "tipo": "tabla",
       "nombre": "lyrics",
       "descripcion": "Letras guardadas por canción.",
-      "estado": "propuesto",
+      "estado": "decidido",
       "detalles": {
         "almacen": "Room",
         "campos": [
@@ -1116,7 +1322,8 @@
           "lrclib_id",
           "duration_s",
           "saved_at"
-        ]
+        ],
+        "migracion": "Room v2→v3 automática (tarea 09)"
       }
     },
     {
@@ -1124,19 +1331,18 @@
       "tipo": "almacen_clave_valor",
       "nombre": "DataStore",
       "descripcion": "Ajustes del usuario.",
-      "estado": "propuesto",
+      "estado": "decidido",
       "detalles": {
         "almacen": "DataStore Preferences",
         "campos": [
           "onboarding_completed",
           "theme (system|dark|light)",
           "lrclib_enabled",
-          "other_notifications_enabled",
           "lyrics_folder_uri",
-          "min_duration_s",
           "sort_order",
-          "sleep_timer_end"
-        ]
+          "last_scan_at"
+        ],
+        "nota": "Reproducción guardada vive aparte en el DataStore «rola_reproduccion» (índice, minuto, aleatorio, repetir, origen). El temporizador de sueño no se guarda (decidido 2026-11-26). Tema por defecto: oscuro. Claves de rola_reproduccion: indice, minuto_ms, aleatorio, repetir, origen. min_duration_s quitado: PEND-07 queda fuera del primer lanzamiento."
       }
     },
     {
@@ -1144,11 +1350,12 @@
       "tipo": "pantalla",
       "nombre": "Splash",
       "descripcion": "Vista «Splash» del módulo MOD-ONB.",
-      "estado": "pendiente",
+      "estado": "decidido",
       "detalles": {
-        "figma_nodo": null,
+        "figma_nodo": "25:367",
         "requiere_red": false,
-        "tema": "oscuro (base) y claro"
+        "tema": "oscuro y claro listos",
+        "figma_nodo_claro": "25:387"
       }
     },
     {
@@ -1156,11 +1363,12 @@
       "tipo": "pantalla",
       "nombre": "Onboarding 1 · Bienvenida",
       "descripcion": "Vista «Onboarding 1 · Bienvenida» del módulo MOD-ONB.",
-      "estado": "pendiente",
+      "estado": "decidido",
       "detalles": {
-        "figma_nodo": null,
+        "figma_nodo": "22:276",
         "requiere_red": false,
-        "tema": "oscuro (base) y claro"
+        "tema": "oscuro y claro listos",
+        "figma_nodo_claro": "51:1848"
       }
     },
     {
@@ -1168,11 +1376,12 @@
       "tipo": "pantalla",
       "nombre": "Onboarding 2 · Letras",
       "descripcion": "Vista «Onboarding 2 · Letras» del módulo MOD-ONB.",
-      "estado": "pendiente",
+      "estado": "decidido",
       "detalles": {
-        "figma_nodo": null,
+        "figma_nodo": "22:323",
         "requiere_red": false,
-        "tema": "oscuro (base) y claro"
+        "tema": "oscuro y claro listos",
+        "figma_nodo_claro": "51:1895"
       }
     },
     {
@@ -1180,11 +1389,12 @@
       "tipo": "pantalla",
       "nombre": "Onboarding 3 · Sin conexión",
       "descripcion": "Vista «Onboarding 3 · Sin conexión» del módulo MOD-ONB.",
-      "estado": "pendiente",
+      "estado": "decidido",
       "detalles": {
-        "figma_nodo": null,
+        "figma_nodo": "22:383",
         "requiere_red": false,
-        "tema": "oscuro (base) y claro"
+        "tema": "oscuro y claro listos",
+        "figma_nodo_claro": "51:1955"
       }
     },
     {
@@ -1192,11 +1402,12 @@
       "tipo": "pantalla",
       "nombre": "Permisos",
       "descripcion": "Vista «Permisos» del módulo MOD-ONB.",
-      "estado": "pendiente",
+      "estado": "decidido",
       "detalles": {
-        "figma_nodo": null,
+        "figma_nodo": "23:332",
         "requiere_red": false,
-        "tema": "oscuro (base) y claro"
+        "tema": "oscuro y claro listos",
+        "figma_nodo_claro": "51:2001"
       }
     },
     {
@@ -1204,11 +1415,12 @@
       "tipo": "pantalla",
       "nombre": "Permiso denegado",
       "descripcion": "Vista «Permiso denegado» del módulo MOD-ONB.",
-      "estado": "pendiente",
+      "estado": "decidido",
       "detalles": {
-        "figma_nodo": null,
+        "figma_nodo": "23:391",
         "requiere_red": false,
-        "tema": "oscuro (base) y claro"
+        "tema": "oscuro y claro listos",
+        "figma_nodo_claro": "51:2054"
       }
     },
     {
@@ -1218,9 +1430,11 @@
       "descripcion": "Vista «Inicio» del módulo MOD-HOME.",
       "estado": "decidido",
       "detalles": {
-        "figma_nodo": "7:130",
+        "figma_nodo": "30:408",
         "requiere_red": false,
-        "tema": "oscuro (base) y claro"
+        "tema": "oscuro y claro listos",
+        "figma_nodo_claro": "51:2090",
+        "nota": "Figma: mosaico «Favoritas · N canciones» en lugar de Letras (2026-11-26)."
       }
     },
     {
@@ -1228,11 +1442,12 @@
       "tipo": "pantalla",
       "nombre": "Inicio · primera vez",
       "descripcion": "Vista «Inicio · primera vez» del módulo MOD-HOME.",
-      "estado": "pendiente",
+      "estado": "decidido",
       "detalles": {
-        "figma_nodo": null,
+        "figma_nodo": "30:447",
         "requiere_red": false,
-        "tema": "oscuro (base) y claro"
+        "tema": "oscuro y claro listos",
+        "figma_nodo_claro": "51:2217"
       }
     },
     {
@@ -1240,11 +1455,12 @@
       "tipo": "pantalla",
       "nombre": "Sin canciones en el teléfono",
       "descripcion": "Vista «Sin canciones en el teléfono» del módulo MOD-HOME.",
-      "estado": "pendiente",
+      "estado": "decidido",
       "detalles": {
-        "figma_nodo": null,
+        "figma_nodo": "30:512",
         "requiere_red": false,
-        "tema": "oscuro (base) y claro"
+        "tema": "oscuro y claro listos",
+        "figma_nodo_claro": "51:2302"
       }
     },
     {
@@ -1252,11 +1468,12 @@
       "tipo": "pantalla",
       "nombre": "Biblioteca · Canciones",
       "descripcion": "Vista «Biblioteca · Canciones» del módulo MOD-LIB.",
-      "estado": "pendiente",
+      "estado": "decidido",
       "detalles": {
-        "figma_nodo": null,
+        "figma_nodo": "32:581",
         "requiere_red": false,
-        "tema": "oscuro (base) y claro"
+        "tema": "oscuro y claro listos",
+        "figma_nodo_claro": "51:2359"
       }
     },
     {
@@ -1264,11 +1481,12 @@
       "tipo": "pantalla",
       "nombre": "Biblioteca · Álbumes",
       "descripcion": "Vista «Biblioteca · Álbumes» del módulo MOD-LIB.",
-      "estado": "pendiente",
+      "estado": "decidido",
       "detalles": {
-        "figma_nodo": null,
+        "figma_nodo": "32:801",
         "requiere_red": false,
-        "tema": "oscuro (base) y claro"
+        "tema": "oscuro y claro listos",
+        "figma_nodo_claro": "51:2577"
       }
     },
     {
@@ -1276,11 +1494,12 @@
       "tipo": "pantalla",
       "nombre": "Biblioteca · Artistas",
       "descripcion": "Vista «Biblioteca · Artistas» del módulo MOD-LIB.",
-      "estado": "pendiente",
+      "estado": "decidido",
       "detalles": {
-        "figma_nodo": null,
+        "figma_nodo": "32:961",
         "requiere_red": false,
-        "tema": "oscuro (base) y claro"
+        "tema": "oscuro y claro listos",
+        "figma_nodo_claro": "51:2737"
       }
     },
     {
@@ -1288,11 +1507,12 @@
       "tipo": "pantalla",
       "nombre": "Biblioteca · Listas",
       "descripcion": "Vista «Biblioteca · Listas» del módulo MOD-LIB.",
-      "estado": "pendiente",
+      "estado": "decidido",
       "detalles": {
-        "figma_nodo": null,
+        "figma_nodo": "32:1128",
         "requiere_red": false,
-        "tema": "oscuro (base) y claro"
+        "tema": "oscuro y claro listos",
+        "figma_nodo_claro": "51:2902"
       }
     },
     {
@@ -1300,11 +1520,12 @@
       "tipo": "pantalla",
       "nombre": "Detalle de álbum",
       "descripcion": "Vista «Detalle de álbum» del módulo MOD-LIB.",
-      "estado": "pendiente",
+      "estado": "decidido",
       "detalles": {
-        "figma_nodo": null,
+        "figma_nodo": "33:836",
         "requiere_red": false,
-        "tema": "oscuro (base) y claro"
+        "tema": "oscuro y claro listos",
+        "figma_nodo_claro": "51:3035"
       }
     },
     {
@@ -1312,11 +1533,12 @@
       "tipo": "pantalla",
       "nombre": "Detalle de artista",
       "descripcion": "Vista «Detalle de artista» del módulo MOD-LIB.",
-      "estado": "pendiente",
+      "estado": "decidido",
       "detalles": {
-        "figma_nodo": null,
+        "figma_nodo": "33:950",
         "requiere_red": false,
-        "tema": "oscuro (base) y claro"
+        "tema": "oscuro y claro listos",
+        "figma_nodo_claro": "51:3147"
       }
     },
     {
@@ -1324,11 +1546,12 @@
       "tipo": "pantalla",
       "nombre": "Hoja de filtros y orden",
       "descripcion": "Vista «Hoja de filtros y orden» del módulo MOD-LIB.",
-      "estado": "pendiente",
+      "estado": "decidido",
       "detalles": {
-        "figma_nodo": null,
+        "figma_nodo": "33:1070",
         "requiere_red": false,
-        "tema": "oscuro (base) y claro"
+        "tema": "oscuro y claro listos",
+        "figma_nodo_claro": "51:3267"
       }
     },
     {
@@ -1336,11 +1559,12 @@
       "tipo": "pantalla",
       "nombre": "Crear lista (diálogo)",
       "descripcion": "Vista «Crear lista (diálogo)» del módulo MOD-PLAYLIST.",
-      "estado": "pendiente",
+      "estado": "decidido",
       "detalles": {
-        "figma_nodo": null,
+        "figma_nodo": "34:1103",
         "requiere_red": false,
-        "tema": "oscuro (base) y claro"
+        "tema": "oscuro y claro listos",
+        "figma_nodo_claro": "51:3585"
       }
     },
     {
@@ -1348,11 +1572,12 @@
       "tipo": "pantalla",
       "nombre": "Lista vacía",
       "descripcion": "Vista «Lista vacía» del módulo MOD-PLAYLIST.",
-      "estado": "pendiente",
+      "estado": "decidido",
       "detalles": {
-        "figma_nodo": null,
+        "figma_nodo": "34:1032",
         "requiere_red": false,
-        "tema": "oscuro (base) y claro"
+        "tema": "oscuro y claro listos",
+        "figma_nodo_claro": "51:3514"
       }
     },
     {
@@ -1360,11 +1585,12 @@
       "tipo": "pantalla",
       "nombre": "Lista con canciones",
       "descripcion": "Vista «Lista con canciones» del módulo MOD-PLAYLIST.",
-      "estado": "pendiente",
+      "estado": "decidido",
       "detalles": {
-        "figma_nodo": null,
+        "figma_nodo": "34:1345",
         "requiere_red": false,
-        "tema": "oscuro (base) y claro"
+        "tema": "oscuro y claro listos",
+        "figma_nodo_claro": "51:3943"
       }
     },
     {
@@ -1372,11 +1598,12 @@
       "tipo": "pantalla",
       "nombre": "Hoja · agregar canciones",
       "descripcion": "Vista «Hoja · agregar canciones» del módulo MOD-PLAYLIST.",
-      "estado": "pendiente",
+      "estado": "decidido",
       "detalles": {
-        "figma_nodo": null,
+        "figma_nodo": "34:1180",
         "requiere_red": false,
-        "tema": "oscuro (base) y claro"
+        "tema": "oscuro y claro listos",
+        "figma_nodo_claro": "51:3731"
       }
     },
     {
@@ -1384,11 +1611,12 @@
       "tipo": "pantalla",
       "nombre": "Buscar",
       "descripcion": "Vista «Buscar» del módulo MOD-SEARCH.",
-      "estado": "pendiente",
+      "estado": "decidido",
       "detalles": {
-        "figma_nodo": null,
+        "figma_nodo": "35:1288",
         "requiere_red": false,
-        "tema": "oscuro (base) y claro"
+        "tema": "oscuro y claro listos",
+        "figma_nodo_claro": "51:4081"
       }
     },
     {
@@ -1396,11 +1624,12 @@
       "tipo": "pantalla",
       "nombre": "Buscar · sin resultados",
       "descripcion": "Vista «Buscar · sin resultados» del módulo MOD-SEARCH.",
-      "estado": "pendiente",
+      "estado": "decidido",
       "detalles": {
-        "figma_nodo": null,
+        "figma_nodo": "35:1392",
         "requiere_red": false,
-        "tema": "oscuro (base) y claro"
+        "tema": "oscuro y claro listos",
+        "figma_nodo_claro": "51:4183"
       }
     },
     {
@@ -1412,7 +1641,7 @@
       "detalles": {
         "figma_nodo": "5:51",
         "requiere_red": false,
-        "tema": "oscuro (base) y claro"
+        "tema": "oscuro y claro listos; en claro usa la variante clara del color de la portada"
       }
     },
     {
@@ -1420,11 +1649,12 @@
       "tipo": "pantalla",
       "nombre": "Reproduciendo",
       "descripcion": "Vista «Reproduciendo» del módulo MOD-PLAYER.",
-      "estado": "pendiente",
+      "estado": "decidido",
       "detalles": {
-        "figma_nodo": null,
+        "figma_nodo": "36:1465",
         "requiere_red": false,
-        "tema": "oscuro (base) y claro"
+        "tema": "oscuro y claro listos",
+        "figma_nodo_claro": "51:4482"
       }
     },
     {
@@ -1432,11 +1662,12 @@
       "tipo": "pantalla",
       "nombre": "Cola",
       "descripcion": "Vista «Cola» del módulo MOD-PLAYER.",
-      "estado": "pendiente",
+      "estado": "decidido",
       "detalles": {
-        "figma_nodo": null,
+        "figma_nodo": "36:1557",
         "requiere_red": false,
-        "tema": "oscuro (base) y claro"
+        "tema": "oscuro y claro listos",
+        "figma_nodo_claro": "51:4570"
       }
     },
     {
@@ -1444,11 +1675,12 @@
       "tipo": "pantalla",
       "nombre": "Temporizador (hoja)",
       "descripcion": "Vista «Temporizador (hoja)» del módulo MOD-PLAYER.",
-      "estado": "pendiente",
+      "estado": "decidido",
       "detalles": {
-        "figma_nodo": null,
+        "figma_nodo": "36:1651",
         "requiere_red": false,
-        "tema": "oscuro (base) y claro"
+        "tema": "oscuro y claro listos",
+        "figma_nodo_claro": "51:4662"
       }
     },
     {
@@ -1456,11 +1688,12 @@
       "tipo": "pantalla",
       "nombre": "Menú de opciones de canción",
       "descripcion": "Vista «Menú de opciones de canción» del módulo MOD-PLAYER.",
-      "estado": "pendiente",
+      "estado": "decidido",
       "detalles": {
-        "figma_nodo": null,
+        "figma_nodo": "35:1458",
         "requiere_red": false,
-        "tema": "oscuro (base) y claro"
+        "tema": "oscuro y claro listos",
+        "figma_nodo_claro": "51:4249"
       }
     },
     {
@@ -1468,11 +1701,13 @@
       "tipo": "pantalla",
       "nombre": "Letras",
       "descripcion": "Vista «Letras» del módulo MOD-LYRICS.",
-      "estado": "pendiente",
+      "estado": "decidido",
       "detalles": {
-        "figma_nodo": null,
+        "figma_nodo": "38:1574",
         "requiere_red": false,
-        "tema": "oscuro (base) y claro"
+        "tema": "oscuro y claro listos",
+        "figma_nodo_claro": "51:4780",
+        "nota": "Figma: ⋮ oculto (sin acción) y chip «Cambiar letra» en otra fila en la app (2026-12-03)."
       }
     },
     {
@@ -1480,11 +1715,12 @@
       "tipo": "pantalla",
       "nombre": "Opciones de letra (carátula)",
       "descripcion": "Vista «Opciones de letra (carátula)» del módulo MOD-LYRICS.",
-      "estado": "pendiente",
+      "estado": "decidido",
       "detalles": {
-        "figma_nodo": null,
+        "figma_nodo": "38:1690",
         "requiere_red": false,
-        "tema": "oscuro (base) y claro"
+        "tema": "oscuro y claro listos",
+        "figma_nodo_claro": "51:4894"
       }
     },
     {
@@ -1492,11 +1728,12 @@
       "tipo": "pantalla",
       "nombre": "Hoja · cambiar letra",
       "descripcion": "Vista «Hoja · cambiar letra» del módulo MOD-LYRICS.",
-      "estado": "pendiente",
+      "estado": "decidido",
       "detalles": {
-        "figma_nodo": null,
+        "figma_nodo": "38:1771",
         "requiere_red": true,
-        "tema": "oscuro (base) y claro"
+        "tema": "oscuro y claro listos",
+        "figma_nodo_claro": "51:5014"
       }
     },
     {
@@ -1504,11 +1741,12 @@
       "tipo": "pantalla",
       "nombre": "Sin letra",
       "descripcion": "Vista «Sin letra» del módulo MOD-LYRICS.",
-      "estado": "pendiente",
+      "estado": "decidido",
       "detalles": {
-        "figma_nodo": null,
+        "figma_nodo": "38:1634",
         "requiere_red": false,
-        "tema": "oscuro (base) y claro"
+        "tema": "oscuro y claro listos",
+        "figma_nodo_claro": "51:4840"
       }
     },
     {
@@ -1516,11 +1754,13 @@
       "tipo": "pantalla",
       "nombre": "Ajustes",
       "descripcion": "Vista «Ajustes» del módulo MOD-SETTINGS.",
-      "estado": "pendiente",
+      "estado": "decidido",
       "detalles": {
-        "figma_nodo": null,
+        "figma_nodo": "40:1674",
         "requiere_red": false,
-        "tema": "oscuro (base) y claro"
+        "tema": "oscuro y claro listos",
+        "figma_nodo_claro": "51:5129",
+        "nota": "Sin fila «Otros avisos» (descartada 2026-11-26). Fila «Agregar widget» en APARIENCIA (tarea 10). Fila «Borrar historial» en BIBLIOTECA, tras «Carpeta de letras» (DEC-32; Figma 117:3520 oscuro / 117:3532 claro)."
       }
     },
     {
@@ -1528,11 +1768,13 @@
       "tipo": "pantalla",
       "nombre": "Letras descargadas",
       "descripcion": "Vista «Letras descargadas» del módulo MOD-SETTINGS.",
-      "estado": "pendiente",
+      "estado": "decidido",
       "detalles": {
-        "figma_nodo": null,
+        "figma_nodo": "40:1971",
         "requiere_red": false,
-        "tema": "oscuro (base) y claro"
+        "tema": "oscuro y claro listos",
+        "figma_nodo_claro": "51:5439",
+        "nota": "Quitar una letra: bote en la fila con aviso y «Deshacer»; sin deslizar. Figma ya coincide."
       }
     },
     {
@@ -1540,11 +1782,12 @@
       "tipo": "pantalla",
       "nombre": "Términos y condiciones",
       "descripcion": "Vista «Términos y condiciones» del módulo MOD-SETTINGS.",
-      "estado": "pendiente",
+      "estado": "decidido",
       "detalles": {
-        "figma_nodo": null,
+        "figma_nodo": "41:1778",
         "requiere_red": false,
-        "tema": "oscuro (base) y claro"
+        "tema": "oscuro y claro listos",
+        "figma_nodo_claro": "51:5538"
       }
     },
     {
@@ -1552,11 +1795,13 @@
       "tipo": "pantalla",
       "nombre": "Aviso de privacidad",
       "descripcion": "Vista «Aviso de privacidad» del módulo MOD-SETTINGS.",
-      "estado": "pendiente",
+      "estado": "decidido",
       "detalles": {
-        "figma_nodo": null,
+        "figma_nodo": "41:1810",
         "requiere_red": false,
-        "tema": "oscuro (base) y claro"
+        "tema": "oscuro y claro listos",
+        "figma_nodo_claro": "51:5570",
+        "nota": "Se quitó la mención a Notificaciones del párrafo Permisos (2026-11-26): no se pide POST_NOTIFICATIONS."
       }
     },
     {
@@ -1564,11 +1809,13 @@
       "tipo": "pantalla",
       "nombre": "Licencias",
       "descripcion": "Vista «Licencias» del módulo MOD-SETTINGS.",
-      "estado": "pendiente",
+      "estado": "decidido",
       "detalles": {
-        "figma_nodo": null,
+        "figma_nodo": "41:1842",
         "requiere_red": false,
-        "tema": "oscuro (base) y claro"
+        "tema": "oscuro y claro listos",
+        "figma_nodo_claro": "51:5602",
+        "nota": "Figma con Palette y Reorderable (2026-11-26)."
       }
     },
     {
@@ -1576,12 +1823,280 @@
       "tipo": "pantalla",
       "nombre": "Widget",
       "descripcion": "Vista «Widget» del módulo MOD-WIDGET.",
-      "estado": "pendiente",
+      "estado": "decidido",
       "detalles": {
-        "figma_nodo": null,
+        "figma_nodo": "41:1888",
         "requiere_red": false,
-        "tema": "oscuro (base) y claro"
+        "tema": "oscuro y claro listos",
+        "figma_nodo_claro": "51:5648",
+        "nota": "Implementada en la tarea 10 con Glance. Vista inicial propia (layout/widget_cargando) con la marca y esqueleto. Tras «Forzar detención» el Pixel Launcher pone un ícono gris hasta que la app se abre (límite del sistema). En Android 11 las esquinas de la tarjeta no recortan (la carátula sí). Fuente del sistema, no Geist (Glance no admite fuentes propias). El selector de widgets muestra el ícono de Rola, no una vista previa."
       }
+    },
+    {
+      "id": "SCR-75",
+      "tipo": "pantalla",
+      "nombre": "Ajustes · LRCLIB resaltado",
+      "descripcion": "Estado de Ajustes al llegar desde «Buscar en internet» con LRCLIB apagado: la fila del interruptor parpadea con borde lima (DEC-12).",
+      "estado": "decidido",
+      "detalles": {
+        "figma_nodo": "40:1829",
+        "requiere_red": false,
+        "tema": "oscuro y claro listos",
+        "figma_nodo_claro": "51:5284"
+      }
+    },
+    {
+      "id": "DEC-27",
+      "tipo": "decision",
+      "nombre": "Estilo visual: plano con bento y relieve acotado",
+      "descripcion": "Toda la app es plana (flat), minimalista y en bento: tarjetas de color sólido sin sombras. El relieve (neumorfismo suave) solo se usa en el onboarding (SCR-02 a SCR-04, Permisos SCR-05 y Permiso denegado SCR-06, salvo los íconos de permisos y la ruta de Ajustes), Sin canciones (SCR-12), Buscar (SCR-40, SCR-41) y Sin letra (SCR-63). En Figma son los estilos de efecto «Neumorfismo/Elevado», «Neumorfismo/Hundido» y «Neumorfismo/Acento». La portada de Reproduciendo va plana (sin sombra). Figma limpiado (2026-11-19): portadas de Álbumes y detalles de álbum/artista sin sombra.",
+      "estado": "decidido",
+      "detalles": {
+        "efectos": {
+          "elevado": [
+            "sombra negra 75% (6,8) desenfoque 20",
+            "sombra blanca 6% (-4,-4) desenfoque 12",
+            "brillo interior blanco 8% (0,1)"
+          ],
+          "hundido": [
+            "sombra interior negra 70% (2,3) desenfoque 6",
+            "sombra interior blanca 6% (-1,-2) desenfoque 4"
+          ],
+          "acento": [
+            "sombra negra 60% (0,8) desenfoque 20",
+            "sombra blanca 5% (-4,-4) desenfoque 12",
+            "brillo interior blanco 45% (0,1.5)",
+            "sombra interior negra 14% (0,-3) desenfoque 6"
+          ]
+        },
+        "figma_modo_claro": "Rola claro (variables con los hex claros de DEC-16)",
+        "efectos_claro": {
+          "elevado": [
+            "sombra negra 12% (6,8) desenfoque 18",
+            "sombra blanca 90% (-5,-5) desenfoque 14",
+            "brillo interior blanco 60% (0,1)"
+          ],
+          "hundido": [
+            "sombra interior negra 10% (2,3) desenfoque 6",
+            "sombra interior blanca 90% (-2,-2) desenfoque 5"
+          ],
+          "acento": [
+            "sombra negra 16% (0,8) desenfoque 18",
+            "sombra blanca 80% (-4,-4) desenfoque 12",
+            "brillo interior blanco 60% (0,1.5)",
+            "sombra interior negra 8% (0,-3) desenfoque 6"
+          ]
+        }
+      }
+    },
+    {
+      "id": "PEND-08",
+      "tipo": "pregunta_abierta",
+      "nombre": "Alcance del color de la portada",
+      "descripcion": "Propuesta: el color sacado de la portada solo se usa en Reproduciendo, Cola, Letras y mini reproductor; el lima en el resto. Alternativas: (B) toda la app cambia de acento con la canción; (C) lima siempre y la portada solo tiñe el fondo del reproductor. RESUELTO (2026-11-14): opción A. AMPLIADO 2026-12-05: también el botón de reproducir/pausa del widget.",
+      "estado": "resuelto"
+    },
+    {
+      "id": "DEC-28",
+      "tipo": "decision",
+      "nombre": "Movimiento",
+      "descripcion": "Las animaciones explican cambios, no decoran. Duración de la interfaz ≤ 300 ms (salidas más cortas que entradas), resortes interrumpibles para lo que se arrastra o cambia de estado, y nada se mueve si el sistema pide reducir movimiento (solo cambios instantáneos o fundidos cortos). Se planean con improve-animations y se construyen con animate. Primeros casos: la píldora activa de la barra se desliza entre pestañas, los íconos de la barra reaccionan al cambiar de sección, entrada y salida de la mini tarjeta, reproducir/pausa, esqueletos de carga.",
+      "estado": "decidido",
+      "detalles": {
+        "barra_navegacion": "La selección cambia al instante al tocar (sin esperar a la navegación). La barra tiene ancho fijo; un solo valor animado por pestaña (0→1) decide su ancho, la opacidad de su etiqueta y la posición del fondo lima, todo en el mismo cuadro. Sin expandHorizontally ni medidas de un cuadro atrasado. Excepción de duración: la píldora puede llegar a ~350 ms para que se aprecie la aparición del texto (pedido de Brian, 2026-11-14).",
+        "fluidez": "Las animaciones se juzgan en una compilación no depurable (las de depuración van más lentas en Compose).",
+        "despliegue_listas": "Al entrar a Biblioteca (cada vez que se cambia a esa pestaña, no al desplazar) las filas visibles aparecen en cascada: fundido + subida de 8 dp, máximo 8 filas, 25–30 ms entre filas, total ≤ 300 ms. Con reducir movimiento, sin cascada.",
+        "barra_sin_texto": "Plan B autorizado por Brian: si medir demuestra que la etiqueta causa el retraso, la píldora queda solo con íconos (pestañas de igual ancho, el fondo lima se desliza) y el nombre queda solo para accesibilidad.",
+        "arranque_en_primer_cuadro": "Toda animación de entrada empieza a contar en el primer cuadro en que su contenido ya está dibujado, no en el toque; si un cuadro pesado se come el tiempo, la animación no debe llegar «ya terminada».",
+        "biblioteca_fuera_del_navhost": "La raíz de Biblioteca vive fuera del NavHost y queda medida y colocada aunque esté oculta (alfa 0, sin semántica, sin toques y sin foco) para no rehacer capas al volver (tareas 02d y 02e). No quitarla de la composición. Sus pantallas hijas (álbum, artista) van dentro del NavHost.",
+        "filas_animadas": "Filas con fundido usan CompositingStrategy.ModulateAlpha para no crear una capa por fila.",
+        "pulido_2026_12": {
+          "cascada": "Cada fila 300 ms (EaseOut), fundido + subida de 12 dp, 40 ms entre filas, máximo 8 filas (conjunto ≈ 580 ms; el límite de 300 ms es por elemento). Solo al entrar a Biblioteca, no al cambiar de chip. Sin cascada con reducir movimiento.",
+          "reproduciendo": "Cambio de canción: carátula con fundido cruzado de 350 ms, título y artista 200 ms, colores de fondo y botones (CoverColors) animados 400 ms. Abrir y cerrar: sube desde la mini tarjeta (deslizamiento vertical + fundido, 300 ms entrada / 200 salida), sigue al dedo e interrumpible (DEC-04).",
+          "reproducir_pausa": "El ícono cambia con fundido y escala 0.8→1 en 180 ms; al pulsar, el botón baja a 0.92 con resorte. Mini tarjeta y Reproduciendo.",
+          "corazon": "Marcar: escala 0.6→1.25→1 con resorte (damping 0.45, ≈ 450 ms) + ráfaga de partículas 600 ms; desmarcar 250 ms sin ráfaga. Excepción al tope de 300 ms: es una celebración.",
+          "borrado": "La fila sale con fundido + colapso de altura de 240 ms (EaseInOut) y las demás suben con resorte; «Deshacer» la devuelve en 250 ms. Aplica a quitar de la cola, quitar de una lista, letras descargadas (SCR-71) y canción borrada.",
+          "entrar_a_lista": "Álbum, artista y lista (pantallas hijas) entran deslizando 24 dp desde la derecha con fundido en 280 ms y salen en 200 ms; con reducir movimiento, fundido de 100 ms. La raíz de Biblioteca no se mueve.",
+          "repetir_aleatorio": "Al tocar, el ícono hace un pulso de escala 1→0.85→1 con resorte y el color activo cambia en 200 ms (sin fondo ni punto, como Figma 36:1465). Repetir (OFF→ALL→ONE): el «1» aparece con escala 0.6→1 y fundido de 150 ms. Vibración ligera.",
+          "chips": "Al cambiar de chip (Listas, Álbumes, Artistas, Canciones) el contenido hace fundido cruzado + desplazamiento horizontal de 16 dp hacia el lado del chip nuevo, 250 ms; el chip activo cambia de fondo en 200 ms. Sin cascada.",
+          "barras_sonando": "Ver DEC-36.",
+          "reducir_movimiento": "Todo lo anterior queda en cambio instantáneo o fundido de ≤ 100 ms. La vibración ligera de repetir y aleatorio se mantiene (no es movimiento en pantalla). El ajuste se lee al dibujar el tema: si cambia con Rola abierta, se aplica al reabrirla.",
+          "implementado": "Tarea 13. Todos los valores viven en core/designsystem/Motion.kt (RolaMotion) para ajustarlos en una línea tras verlos en el Redmi. Reproduciendo no usa elemento compartido: ya crece desde la mini tarjeta (PlayerSheet). La cascada también la usan Inicio y Buscar. Barras: en Buscar usan primary y el título conserva el resaltado de la búsqueda.",
+          "deslizar_carátula": "Al cambiar de canción deslizando la carátula (o la mini tarjeta), la carátula que sale se va con el dedo y NO vuelve: no se vuelve a dibujar en el centro ni se funde. La nueva entra con fundido de 350 ms desde su sitio, igual que con los botones. Si el deslizamiento no llega al umbral, la carátula regresa con el resorte y no cambia nada. Detectado en el video rola_bug_2 (cuadros 10–11 a 24 fps: reaparecía al ~40 % de opacidad)."
+        },
+        "onboarding_animado": {
+          "cuando": "Cada vista anima solo mientras es la página actual; la entrada se repite cada vez que vuelve a ser la actual y los bucles se detienen al salir. Con reducir movimiento, queda en su estado final (el de Figma 22:276, 22:323, 22:383 y sus claros 51:1848, 51:1895, 51:1955).",
+          "vista_1_bienvenida": "Las tres carátulas arrancan apiladas y se abren en abanico con resorte (laterales giran a ±8° y salen unos dp, ≈ 500 ms); la del frente escala 0.94→1; el botón de play entra con un pequeño rebote al final. Al deslizar entre vistas, cada carátula se mueve a distinta velocidad (paralaje). Sin movimiento continuo.",
+          "vista_2_letras": "La letra avanza como una canción: cada ≈ 2.2 s la línea resaltada pasa a la siguiente y la lista se desplaza con resorte (≈ 400 ms); opacidad 1 en la activa, ≈ 0.6 a ±1 y ≈ 0.35 a ±2 (como Figma). El cronómetro cuenta de 1:24 en adelante cada segundo. Al llegar a la última línea, la lista se funde y vuelve a la primera. Versos de ejemplo inventados, nunca de una canción real.",
+          "vista_3_sin_conexion": "El círculo con el ícono de wifi entra con escala 0.9→1 (200 ms); la raya diagonal se dibuja de arriba a abajo en ≈ 450 ms tras 150 ms; después la tarjeta del interruptor sube 12 dp con fundido (250 ms). El interruptor queda apagado."
+        }
+      }
+    },
+    {
+      "id": "TBL-FAVORITES",
+      "tipo": "tabla",
+      "nombre": "favorites",
+      "descripcion": "Canciones favoritas del usuario.",
+      "estado": "decidido",
+      "detalles": {
+        "almacen": "Room",
+        "campos": [
+          "media_id",
+          "added_at"
+        ]
+      }
+    },
+    {
+      "id": "DEC-29",
+      "tipo": "decision",
+      "nombre": "Favoritas",
+      "descripcion": "Botón de corazón sobre la portada de Reproduciendo (esquina inferior izquierda, círculo oscuro translúcido de 48 dp). Al marcar: el corazón se rellena de lima (accent) con un rebote y una pequeña ráfaga de partículas, más vibración háptica; al desmarcar vuelve al contorno sin ráfaga. Con reducir movimiento: solo cambio de relleno. «Favoritas» aparece fija arriba en Biblioteca · Listas como lista automática (no se renombra ni se borra), ordenada por fecha en que se marcó. En el menú de opciones de una canción también se puede marcar/desmarcar. Al borrar una canción del dispositivo se quita de Favoritas (DEC-08).",
+      "estado": "decidido",
+      "detalles": {
+        "figma": "icon/favorite_filled 78:3332; botón en 36:1465 y 51:4482",
+        "almacen": "TBL-FAVORITES"
+      }
+    },
+    {
+      "id": "SCR-55",
+      "tipo": "pantalla",
+      "nombre": "Hoja · añadir a una lista",
+      "descripcion": "Hoja inferior desde «Añadir a una lista» (menú de opciones o Reproduciendo): título, canción, «Nueva lista» y las listas del usuario (sin Favoritas). Al elegir «Nueva lista» se crea y se agrega la canción.",
+      "estado": "decidido",
+      "detalles": {
+        "figma_nodo": "85:3348",
+        "figma_nodo_claro": "85:3541",
+        "requiere_red": false,
+        "tema": "oscuro y claro listos"
+      }
+    },
+    {
+      "id": "DEC-30",
+      "tipo": "decision",
+      "nombre": "Inicio",
+      "descripcion": "Saludo según la hora y fecha; «Escuchado hace poco» con las últimas 10 canciones distintas (carrusel); «Para ti» en bento: «Tu más escuchada» (la canción con más reproducciones, con botón reproducir), mosaico «Aleatorio · N canciones» y mosaico «Favoritas · N» (el de Letras llega con la tarea 09). Sin historial: SCR-11. Sin canciones en el teléfono: SCR-12 con «Escanear de nuevo». «Ver todo» y el engrane de Ajustes no se muestran hasta tener su pantalla. IMPLEMENTADO (tarea 07): tocar una canción en Inicio o Buscar arma la cola con Biblioteca · Canciones desde esa canción (origen «Biblioteca»). La fecha del saludo sustituye a la hora de Figma. Favoritas e hijos de Buscar cuelgan de su pestaña (la píldora no salta; atrás regresa). Sin mosaico de Letras en Inicio (decidido 2026-11-26): el segundo mosaico es Favoritas; las letras guardadas se ven en Ajustes.",
+      "estado": "decidido"
+    },
+    {
+      "id": "DEC-31",
+      "tipo": "decision",
+      "nombre": "Persistencia de la reproducción",
+      "descripcion": "Al cerrar la app o si el sistema la cierra, se conserva la cola en su orden, la canción actual, el minuto exacto, aleatorio, repetir y el origen. Al volver se restaura en pausa (nunca suena sola). Canciones borradas del teléfono se omiten. El temporizador de sueño NO se guarda (decidido 2026-11-26). Implementada en la tarea 07: PlaybackStore, `play_order`, guardado cada 5 s, restauración en pausa. Repetir tiene tres modos (OFF, ALL, ONE). Con la app cerrada, play de audífonos o notificación restaura la misma cola y minuto (PEND-11, tarea 11).",
+      "estado": "decidido",
+      "detalles": {
+        "almacen": "Room (cola ordenada) + DataStore (índice, minuto, aleatorio, repetir, origen)",
+        "guardado": "al cambiar cola o canción, al pausar, al pasar a segundo plano y cada ~5 s mientras suena",
+        "tarea": "07"
+      }
+    },
+    {
+      "id": "TBL-QUEUE",
+      "tipo": "tabla",
+      "nombre": "playback_queue",
+      "descripcion": "Cola de reproducción guardada.",
+      "estado": "decidido",
+      "detalles": {
+        "almacen": "Room",
+        "campos": [
+          "position",
+          "play_order",
+          "media_id"
+        ],
+        "migracion": "misma v1→v2 que play_history",
+        "nota": "play_order guarda el orden original para recuperarlo al apagar aleatorio tras reabrir (decidido 2026-11-26)."
+      }
+    },
+    {
+      "id": "PEND-09",
+      "tipo": "pregunta_abierta",
+      "nombre": "Copia de seguridad de Android",
+      "descripcion": "allowBackup activo llevaría rola.db y la cola a otro teléfono donde los ids del MediaStore difieren. Decisión: desactivar la copia (allowBackup=false) en la tarea 08.",
+      "estado": "resuelto"
+    },
+    {
+      "id": "PEND-10",
+      "tipo": "pregunta_abierta",
+      "nombre": "Historial sin límite ni borrado",
+      "descripcion": "play_history crece sin tope y no hay forma de borrarlo. Propuesta: fila «Borrar historial» en Ajustes (hay que diseñarla) y tope razonable. Se decide al final. RESUELTO 2026-12-05 por DEC-32.",
+      "estado": "resuelto"
+    },
+    {
+      "id": "PEND-11",
+      "tipo": "pregunta_abierta",
+      "nombre": "Reanudar desde audífonos con la app cerrada",
+      "descripcion": "Pulsar play desde audífonos o la notificación con la app cerrada no restaura la cola (Media3 onPlaybackResumption). Propuesta: hacerlo en la tarea 11. RESUELTO 2026-12-06: MediaButtonReceiver (exportado, necesario) y onPlaybackResumption en PlaybackService; restaura con la misma ruta de DEC-31. Falta probar en el Redmi con audífonos.",
+      "estado": "resuelto"
+    },
+    {
+      "id": "DEC-32",
+      "tipo": "decision",
+      "nombre": "Borrar historial y tope",
+      "descripcion": "Fila «Borrar historial» en Ajustes › BIBLIOTECA (después de «Carpeta de letras»; ícono de bote, sin flecha; subtítulo «Quita «Escuchado hace poco» y los conteos»). Al tocarla se borra al instante, sin diálogo, y sale el aviso «Historial borrado» con «Deshacer» (como SCR-71, DEC-09); al agotarse el aviso ya no se puede recuperar. No toca favoritas, listas, cola ni letras. Tope: play_history conserva las últimas 5 000 reproducciones; al registrar una nueva se borran las más viejas. Con el historial vacío la fila sigue visible y el aviso dice «Historial borrado» igual. Implementado en la tarea 11 (spec 010): borra todo en una transacción, el tope se aplica en la misma transacción que registra la escucha, «Deshacer» devuelve las filas con sus ids y fechas y el aviso de error es «No se pudo borrar el historial». Inicio queda como SCR-11.",
+      "estado": "decidido",
+      "detalles": {
+        "figma_nodo": "117:3520",
+        "figma_nodo_claro": "117:3532",
+        "tarea": "11"
+      }
+    },
+    {
+      "id": "DEC-33",
+      "tipo": "decision",
+      "nombre": "Buscar: recientes y teclado",
+      "descripcion": "Buscar no abre el teclado al entrar (sin enfoque automático): sale cuando se toca el campo. Con el campo vacío y con recientes, debajo del campo aparece «Recientes» con las últimas 8 canciones que se reprodujeron desde los resultados de Buscar (la más reciente arriba, sin repetidas: si se repite sube), cada una con ×, y «Borrar» arriba a la derecha. × quita una y «Borrar» quita todas, las dos con aviso y «Deshacer» (DEC-09). Tocar una reciente la reproduce igual que un resultado (DEC-30). Al escribir, los recientes dan paso a los resultados. Sin recientes no se muestra la sección ni texto de vacío. Si una canción se borra del teléfono, sale de recientes. No se guardan textos de búsqueda, solo canciones. Alternativa si Brian prefiere abrir el teclado solo: esperar 600 ms tras la entrada. IMPLEMENTADO (tarea 12): tabla search_recents(media_id PK, played_at) en Room v4 con AutoMigration(3,4); tope de 8; una canción borrada fuera de Rola se oculta pero cuenta para el tope hasta que otras la empujen; el campo dice «Canciones, álbumes, artistas o listas».",
+      "estado": "decidido",
+      "detalles": {
+        "figma_nodo": "123:3520",
+        "figma_nodo_claro": "123:3618",
+        "tabla": "TBL-SEARCH-RECENTS"
+      }
+    },
+    {
+      "id": "TBL-SEARCH-RECENTS",
+      "tipo": "tabla",
+      "nombre": "search_recents",
+      "descripcion": "Canciones reproducidas desde Buscar, para la zona «Recientes».",
+      "estado": "decidido",
+      "detalles": {
+        "almacen": "Room (versión 4 con migración automática)",
+        "campos": [
+          "media_id",
+          "played_at"
+        ],
+        "regla": "Máximo 8; se repite la misma canción: se actualiza played_at; se limpia al borrar la canción del teléfono.",
+        "esquema": "search_recents(media_id PK, played_at), tope 8, Room v4 AutoMigration(3,4)"
+      }
+    },
+    {
+      "id": "DEC-34",
+      "tipo": "decision",
+      "nombre": "Duración total en horas y minutos",
+      "descripcion": "Toda duración total (lista, álbum, artista y donde aparezca) se suma en segundos y se redondea una sola vez al minuto. Menos de 60 min: «N min» (menos de 1 min: «1 min»). Horas exactas: «N h». Si no: «N h M min». Ejemplo: 1 174 min → «19 h 34 min»; 32 min → «32 min»; 120 min → «2 h». Nunca «0 h N min». La duración de una canción sigue en m:ss. IMPLEMENTADO (tarea 12): función formatTotal; 0 s se muestra «1 min»; una lista vacía no muestra total; las unidades h y min viven en Kotlin, no en strings.xml.",
+      "estado": "decidido"
+    },
+    {
+      "id": "DEC-35",
+      "tipo": "decision",
+      "nombre": "Cerrar hojas deslizando",
+      "descripcion": "La hoja de la cola (SCR-52) y la de letras (SCR-60) se cierran deslizando hacia abajo: siempre desde la barra superior o el asa, y desde el contenido solo cuando la lista está arriba del todo. Sigue al dedo, cierra con 96 dp o 400 dp/s (como DEC-04), nunca queda a medias y se puede interrumpir. En la cola, arrastrar una fila para reordenar tiene prioridad sobre cerrar (DEC-24). Los botones y el atrás del sistema siguen funcionando. IMPLEMENTADO (tarea 12): Modifier.cerrarDeslizando en la cola y las letras, que son capas dentro de PlayerSheet y no hojas modales; sin TalkBack se cierra con el botón de la barra. Con reducir movimiento la capa no sigue al dedo.",
+      "estado": "decidido"
+    },
+    {
+      "id": "DEC-36",
+      "tipo": "decision",
+      "nombre": "Indicador «sonando» con barras",
+      "descripcion": "Tres barras de 3 dp que suben y bajan (4 a 16 dp, ciclo de 800 a 1 100 ms desfasado por barra) mientras suena; en pausa quedan quietas a media altura; con reducir movimiento, quietas. Un solo componente con el color del título de la fila. Se muestra en la fila de la canción actual de la cola (SCR-52) y de Biblioteca, listas, álbum, artista, Favoritas y Buscar, a la izquierda del ⋮ (el título se acorta antes). Solo la fila actual lleva animación.",
+      "estado": "decidido",
+      "detalles": {
+        "figma_nodo": "32:691 (oscuro) / 51:2428 (claro) y 34:1401 / 51:3969"
+      }
+    },
+    {
+      "id": "DEC-37",
+      "tipo": "decision",
+      "nombre": "Primera release",
+      "descripcion": "Versión 1.0.0 (versionCode 1), etiqueta v1.0.0, APK Rola-1.0.0.apk firmado con una llave que genera Brian fuera del repositorio (keystore.properties y .jks siguen sin subirse, INV-03) y publicado en GitHub Releases con su suma SHA-256. Sin Play Store (RES-05, FDA-06). README en español en la raíz con el formato del README de End Security (problema que resuelve, responsabilidades con capturas, diagramas Mermaid, estructura interna y tablas de Room, decisiones técnicas, privacidad y límites, instalar con suma y huella, pruebas, cómo se construyó), imágenes en docs/readme/, docs/arquitectura.md, docs/bd/modelo-datos.md, docs/release/v1.0.0.md, descripción y etiquetas del repositorio y notas de la versión en ai/handoff/release/. Claude Code prepara y verifica; Brian es quien mezcla en main, crea la etiqueta y publica. Licencia del repositorio: MIT (decidido por Brian el 2026-12-06). Instalar la versión firmada sobre una de prueba exige desinstalar antes (otra firma) y borra los datos de esa copia. Se publica después de que Brian pruebe el Redmi. IMPLEMENTADO (tarea 14): firma desde keystore.properties solo si existe; versionName 1.0.0 / versionCode 1; APK Rola-1.0.0.apk de 11 340 074 bytes; la compilación no es reproducible byte por byte (cada compilación da otra suma), por eso se publica exactamente el archivo cuya suma está en README y docs/release/v1.0.0.md; huella del certificado c90439e5…a305b1. Brian mezcla development en main (ff-only), crea la etiqueta v1.0.0 y publica la release con gh.",
+      "estado": "decidido"
     }
   ],
   "aristas": [
@@ -2978,6 +3493,172 @@
       "de": "SCR-80",
       "a": "OP-02",
       "relacion": "invoca"
+    },
+    {
+      "relacion": "parte_de",
+      "de": "SCR-75",
+      "a": "MOD-SETTINGS"
+    },
+    {
+      "relacion": "depende_de",
+      "de": "DEC-27",
+      "a": "DEC-16"
+    },
+    {
+      "relacion": "afina",
+      "de": "PEND-08",
+      "a": "DEC-15"
+    },
+    {
+      "de": "DEC-28",
+      "a": "DEC-03",
+      "relacion": "depende_de"
+    },
+    {
+      "de": "DEC-28",
+      "a": "INV-06",
+      "relacion": "depende_de"
+    },
+    {
+      "de": "DEC-29",
+      "a": "TBL-FAVORITES",
+      "relacion": "usa"
+    },
+    {
+      "de": "TBL-FAVORITES",
+      "a": "DEC-29",
+      "relacion": "definida_por"
+    },
+    {
+      "de": "DEC-29",
+      "a": "DEC-28",
+      "relacion": "depende_de"
+    },
+    {
+      "de": "DEC-29",
+      "a": "DEC-06",
+      "relacion": "depende_de"
+    },
+    {
+      "de": "SCR-55",
+      "a": "MOD-PLAYLIST",
+      "relacion": "parte_de"
+    },
+    {
+      "de": "SCR-55",
+      "a": "OP-06",
+      "relacion": "invoca"
+    },
+    {
+      "de": "SCR-54",
+      "a": "SCR-55",
+      "relacion": "navega_a",
+      "nota": "Añadir a una lista"
+    },
+    {
+      "de": "DEC-30",
+      "a": "TBL-HISTORY",
+      "relacion": "usa"
+    },
+    {
+      "de": "DEC-30",
+      "a": "DEC-29",
+      "relacion": "depende_de"
+    },
+    {
+      "de": "DEC-31",
+      "a": "TBL-QUEUE",
+      "relacion": "usa"
+    },
+    {
+      "de": "DEC-31",
+      "a": "DEC-04",
+      "relacion": "depende_de"
+    },
+    {
+      "de": "PEND-09",
+      "a": "DEC-31",
+      "relacion": "afina"
+    },
+    {
+      "de": "PEND-10",
+      "a": "TBL-HISTORY",
+      "relacion": "afina"
+    },
+    {
+      "de": "PEND-11",
+      "a": "DEC-31",
+      "relacion": "afina"
+    },
+    {
+      "de": "DEC-32",
+      "a": "TBL-HISTORY",
+      "relacion": "usa"
+    },
+    {
+      "de": "DEC-32",
+      "a": "DEC-30",
+      "relacion": "depende_de"
+    },
+    {
+      "de": "SCR-70",
+      "a": "DEC-32",
+      "relacion": "regida_por"
+    },
+    {
+      "de": "DEC-33",
+      "a": "TBL-SEARCH-RECENTS",
+      "relacion": "usa"
+    },
+    {
+      "de": "TBL-SEARCH-RECENTS",
+      "a": "DEC-33",
+      "relacion": "definida_por"
+    },
+    {
+      "de": "DEC-33",
+      "a": "DEC-30",
+      "relacion": "depende_de"
+    },
+    {
+      "de": "DEC-33",
+      "a": "DEC-09",
+      "relacion": "depende_de"
+    },
+    {
+      "de": "DEC-34",
+      "a": "DEC-30",
+      "relacion": "depende_de"
+    },
+    {
+      "de": "DEC-35",
+      "a": "DEC-04",
+      "relacion": "depende_de"
+    },
+    {
+      "de": "DEC-35",
+      "a": "DEC-24",
+      "relacion": "depende_de"
+    },
+    {
+      "de": "DEC-36",
+      "a": "DEC-24",
+      "relacion": "depende_de"
+    },
+    {
+      "de": "DEC-36",
+      "a": "DEC-28",
+      "relacion": "depende_de"
+    },
+    {
+      "de": "DEC-37",
+      "a": "INV-03",
+      "relacion": "depende_de"
+    },
+    {
+      "de": "DEC-37",
+      "a": "RES-05",
+      "relacion": "depende_de"
     }
   ]
 }

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Capa del disco (anillo) del símbolo. Se tiñe desde el tema: acento en oscuro, onSurface en claro. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="28dp"
+    android:height="28dp"
+    android:viewportWidth="256"
+    android:viewportHeight="256">
+    <path
+        android:fillColor="@android:color/white"
+        android:fillType="evenOdd"
+        android:pathData="M220,152 A56,56 0 1 1 108,152 A56,56 0 1 1 220,152 Z M178,152 A14,14 0 1 0 150,152 A14,14 0 1 0 178,152 Z" />
+</vector>

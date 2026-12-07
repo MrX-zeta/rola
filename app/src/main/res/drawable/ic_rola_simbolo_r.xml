@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Capa «r» del símbolo (docs/marca/rola-simbolo-*.svg). Se tiñe desde el tema: onSurface. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="28dp"
+    android:height="28dp"
+    android:viewportWidth="256"
+    android:viewportHeight="256">
+    <path
+        android:pathData="M56,208 V128 A64,64 0 0 1 120,64"
+        android:strokeColor="@android:color/white"
+        android:strokeWidth="40"
+        android:strokeLineCap="round" />
+</vector>

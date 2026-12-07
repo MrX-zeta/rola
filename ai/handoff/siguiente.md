@@ -1,155 +1,70 @@
-# Tarea 01 · Fundaciones: herramientas, Claude Code, tema y marca
+# Tarea 15 · Onboarding animado y versión 1.0.1
 
-**Estado:** lista
-**Escrita:** 2026-11-13 · sesión de diseño
-**Rama:** `development` (créala desde `main` si no existe)
+**Estado:** esperando revisión
+**Escrita:** 2026-12-06 · sesión de diseño
+**Rama:** `development`. En worktree: actualízalo con `origin/development` antes de empezar y al final sube tu rama a `origin development`.
+**Grafo:** 1.21.0 · **Spec Kit:** Parte B con `specs/014-onboarding-animado/`; las Partes A y C no llevan spec.
+**Ponytail:** off del `/speckit-specify` al `/speckit-analyze` de la Parte B; full el resto. Detente y pide a Brian que lo cambie en cada vuelta.
+**Dispositivo:** emulador; si el Redmi aparece en adb, instálale `perfil` para juzgar las animaciones.
+**Skills:** `figma-design-to-code` antes de leer las pantallas; `animate` para construir cada animación (sus ejemplos son web: aplica sus decisiones con las APIs de Compose); `review-animations` sobre el diff de cada vista; `design-critique` comparando cada vista, en su estado final, con Figma. No uses `improve-animations`.
 
-Es la primera tarea: deja el proyecto listo para trabajar con Spec Kit y Ponytail, con la identidad de Rola aplicada (tema, ícono y splash). **No se construyen pantallas reales todavía.**
+## Respuestas a la tarea 14
+- **Aprobada.** La suma del APK coincide con la del README; no hay secretos ni APK rastreados.
+- **README, «Estado»:** se queda sin línea de pendientes por ahora. Esta tarea la actualiza al final (Parte C).
+- **Los dos hallazgos de Ponytail** se hacen aquí (Parte A).
+- La compilación de `release` no es reproducible byte por byte: la versión 1.0.1 se publica tal cual salga de la compilación cuya suma pongas en los documentos; no recompiles después de calcularla.
 
----
-
-## Antes de empezar (lo hace Brian, una sola vez)
-1. **Node.js** instalado y en el PATH (`node -v`): lo necesitan los ganchos de Ponytail.
-2. **uv** (instalador de Python): `winget install astral-sh.uv`.
-3. **CLI de Spec Kit**, en una terminal: `uv tool install specify-cli --from git+https://github.com/github/spec-kit.git`.
-4. **Ponytail**, dentro de Claude Code (escritorio o CLI), en **dos mensajes separados**:
-   - `/plugin marketplace add DietrichGebert/ponytail`
-   - `/plugin install ponytail@ponytail`
-5. Abrir Claude Code en la raíz del proyecto y escribir: *«Lee ai/handoff/siguiente.md y ejecútala.»*
-
-Si el paso 3 o el 4 no está hecho, Claude Code lo anota en el reporte y sigue con lo demás.
-
----
-
-## Lectura obligatoria
-- Del grafo `ai/context/knowledge-graph.json`, todos los nodos `invariante` y **DEC-02, DEC-15, DEC-16, DEC-17, DEC-20, DEC-21**. Usa Grep por id; no leas el archivo completo.
-- `docs/marca/README.md`: tokens, fuentes, reglas del logo.
-- `ai/handoff/README.md`: cómo reportar.
+## Paso 0 · Comprobación
+- `git log --oneline -3` incluye `docs: sesión de diseño tarea 15`. Si no, detente.
+- `git tag` incluye `v1.0.0`. Si no, **detente**: Brian aún no publicó la 1.0.0 y esta tarea sale como 1.0.1 después de ella. Avísalo en el reporte y no sigas.
 
 ---
-
-## Paso 0 · Commit de lo que dejó la sesión de diseño
-- Crea la rama `development` desde `main`.
-- Commit con `ai/`, `docs/marca/` y el `.gitignore` tal cual están: `docs: contexto del proyecto y kit de marca`.
-
-## Paso 1 · Configuración de Claude Code (DEC-21, INV-07)
-- **`CLAUDE.md`** en la raíz, en español, de menos de 150 líneas. Debe incluir:
-  - qué es Rola, en 2 líneas;
-  - dónde está la verdad: grafo (decisiones), Figma (visual), `docs/marca` (marca), `ai/handoff` (tareas);
-  - el ciclo de `ai/handoff/README.md`;
-  - los invariantes en una línea cada uno, con su id;
-  - los comandos de Gradle en Windows (`.\gradlew …`);
-  - las convenciones:
-    - Kotlin y Compose;
-    - textos de interfaz en `strings.xml` y en español;
-    - nada de colores hex fuera de `core/designsystem`;
-    - paquetes según DEC-20;
-  - las reglas de commit: atómicos, en español, con el formato `tipo(área): descripción`, sin autoría de IA;
-  - cuándo usar Spec Kit y Ponytail (la tabla de `ai/handoff/README.md`).
-- **`.claude/settings.json`** (versionado):
-  - `"attribution": { "commit": "", "pr": "", "sessionUrl": false }`;
-  - `permissions.deny` para leer `keystore.properties`, `**/*.jks`, `**/*.keystore`, `**/*.p12` y `.env*`.
-- **Respaldo por si la configuración falla:** gancho `.githooks/commit-msg` (sh) que borre las líneas `Co-Authored-By:` con `anthropic`, las `Claude-Session:` y las de «Generated with Claude Code».
-  - Actívalo con `git config core.hooksPath .githooks`.
-  - Esa configuración es local y no viaja con el repositorio: anota en `CLAUDE.md` que hay que correrla al clonar.
-- **REQUIERE REVISIÓN HUMANA:** `settings.json` y el gancho.
-
-## Paso 2 · Spec Kit
-- Corre primero `specify init --help`. Las versiones recientes usan `--integration` y las anteriores `--ai`; usa la que exista:
-  - `specify init --here --ai claude --script ps`, o
-  - `specify init --here --integration claude --script ps`.
-- **No sobrescribas** `.gitignore` ni `CLAUDE.md`. Si Spec Kit trae los suyos, combina el contenido.
-- Comprueba que existan los comandos `/speckit.*` (en `.claude/commands/` o como skills).
-- Ejecuta `/speckit.constitution` con estos principios:
-  - El grafo manda. La constitución **cita** ids (INV-01…INV-11, DEC-21) en lugar de copiar decisiones.
-  - Sin conexión primero (INV-01).
-  - Tokens obligatorios (INV-04).
-  - Accesibilidad (INV-06).
-  - Retroalimentación visible (INV-05).
-  - Pruebas para toda lógica nueva (DEC-22).
-  - Código mínimo sin recortar seguridad ni accesibilidad (Ponytail).
-  - Todo en español (interfaz, commits, documentos).
-- **PEND-06:** lista los comandos que trae tu versión e indica en el reporte si existe uno para corregir errores (bug o fix), y cómo se llama.
-
-## Paso 3 · Gradle (DEC-02)
-- `minSdk = 30`. `compileSdk` y `targetSdk` se quedan en 37.
-- `versionName = "0.1.0"`, `versionCode = 1`.
-- Actualiza a la última versión estable las dependencias viejas de la plantilla: `core-ktx 1.10.1`, `lifecycle 2.6.1`, `activity-compose 1.8.0`, `junit-ext`, `espresso`. Comprueba qué versiones existen; no las inventes.
-- Agrega **solo** `androidx.core:core-splashscreen`. Media3, Room, Glance y las demás se agregan en la tarea que las use.
-- `app_name` = «Rola».
-
-## Paso 4 · Tema en `core/designsystem` (DEC-15, DEC-16, INV-04)
-- Mueve `ui/theme` a `com.luis.rola.core.designsystem` y borra los colores morados de la plantilla.
-- **Color:**
-  - `darkColorScheme` y `lightColorScheme` completos con los hex de DEC-16, que también están en `docs/marca/README.md` (neutros cálidos);
-  - `dynamicColor` apagado: sin colores del fondo de pantalla.
-  - Por ahora `RolaTheme(darkTheme = true)` por defecto: oscuro es la base. El ajuste Sistema/Oscuro/Claro llega con Ajustes.
-- **Fuentes en `res/font/`**, sin el proveedor de Google Fonts descargable porque necesita red (INV-01):
-  - Space Grotesk Bold; Geist Regular, Medium y SemiBold; Geist Mono Medium.
-  - Descárgalas de sus repositorios oficiales (Google Fonts en GitHub o Vercel). Si solo existe la versión variable, úsala con `FontVariation`.
-  - Copia cada `OFL.txt` a `docs/legal/licencias/`.
-- **Tipografía M3:**
-  - display, headline y titleLarge con Space Grotesk Bold;
-  - el resto con Geist;
-  - un estilo extra `time` con Geist Mono Medium, expuesto como extensión o `CompositionLocal`, para los tiempos.
-- **Formas:** small 12, medium 20, large 24 y extraLarge 28; además `pill` totalmente redonda.
-- **Espacios:** objeto `RolaSpacing` con 4, 8, 12, 16, 20, 24 y 32.
-- **Muestrario:** un `@Preview` llamado «Muestrario» con colores, tipos y formas en oscuro y en claro. Solo vista previa; no va a la app.
-
-## Paso 5 · Ícono adaptativo y splash (DEC-16, DEC-17)
-- Convierte `docs/marca/ic_launcher_foreground.svg` y `ic_launcher_monochrome.svg` a Vector Drawable en `res/drawable/`.
-  - Conserva el trazo redondeado de la «r» y la regla `evenodd` del disco.
-  - Revísalos a 48 dp: la «r» y el agujero del disco deben verse.
-- **Fondo:** color `#C7FF2E` como recurso `ic_launcher_background`.
-- **`mipmap-anydpi/ic_launcher.xml` y `ic_launcher_round.xml`:** fondo, frente y la **monocroma nueva**. Hoy la plantilla usa el frente como monocroma.
-- Borra los `.webp` de `mipmap-*dpi`: con minSdk 30 el ícono adaptativo basta.
-- **Splash:**
-  - `Theme.Rola.Starting` hereda de `Theme.SplashScreen`;
-  - fondo `#F6F6F4` en `values/` y `#10100E` en `values-night/`;
-  - ícono animado = el frente del ícono, con `windowSplashScreenIconBackgroundColor` = `#C7FF2E` y `postSplashScreenTheme` = `Theme.Rola`;
-  - `installSplashScreen()` antes de `super.onCreate`;
-  - sin demoras artificiales.
-- `Theme.Rola` debe tener la ventana del color de fondo del tema para que no haya destello blanco al abrir en oscuro.
-
-## Paso 6 · Pantalla temporal
-- `MainActivity` con `enableEdgeToEdge()` y `RolaTheme`: fondo `background`, la palabra «rola» en `displayLarge` y debajo, en `bodyMedium` / `onSurfaceVariant`, «Fundaciones listas».
-- Es temporal: Inicio (SCR-10) llega en otra tarea.
-
-## Paso 7 · Pruebas (DEC-22)
-- Reemplaza `ExampleUnitTest` y `ExampleInstrumentedTest`.
-- Función pura `contrastRatio(a, b)` en `core/designsystem` (WCAG 2.x).
-- **`ContrastTest`:** en ambos esquemas, ≥ 4.5 en onSurface/background, onSurfaceVariant/surface, onSurfaceVariant/surfaceContainer, primary/background y onPrimaryContainer/primaryContainer.
-- **`BrandTokensTest`:** `primary` oscuro = `0xFFC7FF2E` y `background` oscuro = `0xFF10100E`, para detectar si alguien los cambia por error.
-- **Corre:**
-  - `.\gradlew :app:assembleDebug`
-  - `.\gradlew :app:testDebugUnitTest`
-  - `.\gradlew :app:lintDebug`
-- **En el emulador o el teléfono, guarda en `ai/handoff/capturas/`:**
-  - `t01-splash-oscuro.png` y `t01-splash-claro.png`;
-  - `t01-icono-launcher.png`, y si el launcher lo permite, `t01-icono-tematico.png`;
-  - `t01-pantalla-temporal.png`.
-
-## Paso 8 · Revisión y commits
-- Corre `/ponytail:ponytail-review` sobre el diff de la tarea. Aplica lo razonable y anota en el reporte lo que no apliques, con el porqué.
-- **Commits atómicos sugeridos:**
-  1. `chore(claude): CLAUDE.md, ajustes y gancho de commits`
-  2. `chore(speckit): Spec Kit y constitución`
-  3. `build: minSdk 30, versiones y splashscreen`
-  4. `feat(designsystem): colores, tipografía, formas y espacios de Rola`
-  5. `feat(marca): ícono adaptativo y splash`
-  6. `test(designsystem): contraste y tokens de marca`
-- Comprueba con `git log -8 --format=%B` que ningún mensaje tenga líneas de autoría.
-- Haz push a `origin development`. **No** abras PR ni fusiones a `main`.
-
-## Paso 9 · Reporte y detente
-- Llena `ai/handoff/reporte.md` con el formato de ese archivo:
-  - números reales de Gradle, rutas y capturas;
-  - si existe el comando de errores de Spec Kit (PEND-06);
-  - qué marcaste como **REQUIERE REVISIÓN HUMANA**;
-  - cambios que propongas al grafo.
-- Cambia el estado de este archivo a **hecha** y **detente**.
+## Parte A · Pendientes menores de la tarea 14 (Ponytail full)
+1. **Prueba propia de la mini tarjeta** para el arreglo de `entrarTrasDeslizar` (que la carátula saliente no se dibuje cerca del centro tras confirmar el deslizamiento), con el reloj de pruebas, a los dos lados y con «reducir movimiento». Commit `test(player)`.
+2. **Mensaje claro en Gradle:** si `keystore.properties` existe pero le falta una de `storeFile`, `storePassword`, `keyAlias` o `keyPassword`, el error debe decir cuál falta (sin imprimir ningún valor). No leas el archivo tú; escribe el código y pruébalo con un archivo temporal de prueba **fuera del repositorio** o con una función pura probada con texto de ejemplo. Commit `build(release)`.
 
 ---
+## Parte B · Onboarding animado (DEC-28 `onboarding_animado`)
+### Lectura obligatoria
+- Grafo: DEC-28 (en especial `detalles.onboarding_animado`), DEC-18, INV-06 (reducir movimiento), INV-11.
+- Figma (usa `figma-design-to-code`): Onboarding 1 · Bienvenida **22:276** (claro 51:1848), Onboarding 2 · Letras **22:323** (51:1895), Onboarding 3 · Sin conexión **22:383** (51:1955). **El estado final de cada animación debe ser idéntico al diseño.**
+- Código: `feature/onboarding/OnboardingScreen.kt` y `OnboardingIllustrations.kt`; tokens en `core/designsystem/Motion.kt`.
 
-## Fuera de esta tarea
-Navegación, Media3, Room, DataStore, pantallas reales, widget y LRCLIB.
+### Pasos B1 a B5 (Ponytail off)
+`/speckit-specify` con este texto:
+> Las tres pantallas de bienvenida cobran vida mientras están a la vista. 1) En «Tu música, sin vueltas» las tres carátulas se abren en abanico y el botón de play aparece con un pequeño rebote; al deslizar entre pantallas, las carátulas se mueven a distinta velocidad. 2) En «Canta al ritmo» la letra avanza como en una canción real, línea por línea, y el cronómetro cuenta los segundos. 3) En «Funciona sin internet» el ícono de wifi se tacha dibujando la raya y luego aparece la tarjeta del interruptor, que queda apagado. Con «Quitar animaciones» cada pantalla se ve ya en su estado final.
+
+`/speckit-clarify`: usa `onboarding_animado` de DEC-28 como propuesta y no preguntes lo que ya dice. Propuestas:
+- **Cada vista anima solo mientras es la página actual** del pager (no la vecina que se ve a medias al deslizar); la entrada se repite cada vez que vuelve a ser la actual; los bucles (letra y cronómetro) se detienen al salir y no consumen nada fuera de pantalla.
+- **Valores**, todos en `Motion.kt` con nombre (abanico: resorte con `dampingRatio` ≈ 0.6, laterales a ±8° y unos dp hacia afuera, ≈ 500 ms; paralaje: factores distintos por carátula, calcúlalos con el desplazamiento del pager leído al dibujar; letra: una línea cada ≈ 2.2 s, desplazamiento con resorte de ≈ 400 ms, opacidad 1, 0.6 y 0.35 según la distancia a la línea activa; cronómetro: de 1:24 en adelante, cada segundo, con fuente mono; wifi: círculo 0.9→1 en 200 ms, raya de ≈ 450 ms tras 150 ms, tarjeta del interruptor con subida de 12 dp y fundido de 250 ms).
+- **Letra de ejemplo:** las cuatro líneas del diseño más tres o cuatro **inventadas por ti** (originales, en español, sin versos de canciones reales) para que el bucle no se note; al llegar a la última, la lista se funde y vuelve a la primera.
+- **Raya del wifi:** dibuja el ícono de wifi y la raya como dos trazos separados (el recurso actual `wifi_off` es un solo dibujo): si hace falta, crea `ic_wifi_arcos` y dibuja la raya en un `Canvas` con el progreso animado; debe coincidir con el ícono de Figma en el estado final. Sin librerías de animación nuevas.
+- **Reducir movimiento:** sin abanico, paralaje, bucles ni raya animada; cada vista en su estado final (la raya ya dibujada, la letra en la línea resaltada del diseño, el cronómetro en 1:24 fijo).
+- **Accesibilidad:** el texto de las pantallas no cambia; la letra animada y el cronómetro son decorativos (sin descripción para TalkBack) y no deben anunciar cambios cada segundo.
+- **Rendimiento:** valores animados leídos al dibujar (`graphicsLayer`, `drawBehind`); las filas de la letra no recomponen toda la pantalla cada 2 s.
+
+`/speckit-plan`, `/speckit-tasks`, `/speckit-analyze`. Commit `docs(spec): 014 onboarding animado`. Detente y pide a Brian que pase Ponytail a **full**.
+
+### Paso B6 · `/speckit-implement` (Ponytail full)
+Un commit por vista, `review-animations` antes de cada uno:
+1. `feat(onboarding)`: **Bienvenida** (abanico y paralaje).
+2. `feat(onboarding)`: **Letras** (línea activa y cronómetro).
+3. `feat(onboarding)`: **Sin conexión** (raya del wifi y tarjeta).
+- **Pruebas:** JUnit de las funciones puras (línea activa según el tiempo, texto del cronómetro, opacidad por distancia, progreso del abanico); Compose con el reloj de pruebas: la vista 2 cambia de línea con el tiempo y se detiene al dejar de ser la actual, la raya del wifi llega a su estado final, y con «reducir movimiento» las tres están en su estado final desde el primer cuadro.
+- **No rompas** «Omitir», «Siguiente», «Empezar», el deslizar horizontal entre vistas ni el paso a Permisos (DEC-18).
+- `design-critique` de las tres vistas, oscuras y claras, en estado final contra Figma.
+- Capturas: `t15-onboarding-1.png`, `t15-onboarding-2.png`, `t15-onboarding-3.png` (estado final; las animaciones las juzga Brian en el teléfono).
+
+---
+## Parte C · Versión 1.0.1 (Ponytail full)
+- `versionName = "1.0.1"`, `versionCode = 2`.
+- `./gradlew :app:assembleRelease`; copia a `Rola-1.0.1.apk` como la 1.0.0; verifica firma, que no sea depurable y calcula la **suma SHA-256** y la huella del certificado (debe ser la misma de la 1.0.0: `c90439e5…a305b1`; si es otra, **detente y avisa**).
+- `docs/release/v1.0.1.md` (notas: onboarding animado, arreglo del deslizar de la carátula ya incluido en 1.0.0 no se repite; di solo lo nuevo), sección «Instalar» del README con la versión, suma y enlace del release `v1.0.1`, y una línea nueva en «Estado» si hay algo real que decir. Actualiza `ai/handoff/release/` si cambias algo ahí.
+- Pasada corta en el emulador con la versión firmada: onboarding completo (desinstala antes para que aparezca), reproducir, widget.
+- Commits: `build(release): versión 1.0.1`, `docs: notas de la versión 1.0.1`.
+- **No mezcles en `main`, no crees etiquetas ni publiques.** Deja en el reporte los comandos para Brian (mismos que la 1.0.0 con `v1.0.1`, `Rola-1.0.1.apk` y `docs/release/v1.0.1.md`) y recuérdale **no recompilar** antes de publicar.
+
+---
+## Paso final · Comprobaciones y reporte
+- `./gradlew :app:assembleDebug :app:assemblePerfil :app:assembleRelease :app:testDebugUnitTest :app:lintDebug` y todas las pruebas de Compose tras el último cambio (si el emulador se cae por falta de espacio, dilo y córrelas por partes).
+- `/ponytail:ponytail-review`, `git log` sin autoría de IA, push a `origin development`. Reporte con valores finales por animación, suma y huella, comandos para Brian y estado «esperando revisión».
