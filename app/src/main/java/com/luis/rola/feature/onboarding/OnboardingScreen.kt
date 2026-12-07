@@ -131,7 +131,7 @@ private fun Pagina(pagina: Int, pager: PagerState, reduce: Boolean, activa: Bool
         ) {
             when (pagina) {
                 0 -> PortadasEnAbanico(activa, reduce, desplazamiento, Modifier.fillMaxSize())
-                1 -> AjustarAlto(Modifier.fillMaxSize()) { TarjetaDeLetra() }
+                1 -> AjustarAlto(Modifier.fillMaxSize()) { TarjetaDeLetra(activa, reduce) }
                 else -> AjustarAlto(Modifier.fillMaxSize()) { SinConexion() }
             }
         }

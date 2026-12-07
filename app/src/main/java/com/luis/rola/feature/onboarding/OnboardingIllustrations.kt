@@ -24,7 +24,13 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.State
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.withFrameNanos
@@ -114,13 +120,51 @@ internal fun PortadasEnAbanico(activa: Boolean, reduce: Boolean, desplazamiento:
     }
 }
 
-/** SCR-03 (22:348): tarjeta con una canción, su letra con la línea activa y los chips de origen. */
+private val LETRA = listOf(
+    R.string.ejemplo_letra_1, R.string.ejemplo_letra_2, R.string.ejemplo_letra_3, R.string.ejemplo_letra_4,
+    R.string.ejemplo_letra_5, R.string.ejemplo_letra_6, R.string.ejemplo_letra_7, R.string.ejemplo_letra_8,
+)
+
+/**
+ * SCR-03 (22:348): tarjeta con una canción, su letra con la línea activa y los chips de origen.
+ * Mientras es la vista [activa], la letra avanza una línea cada 2.2 s y el cronómetro cuenta; al salir se detienen
+ * y vuelven al diseño (fuera de pantalla). Con [reduce], quieta como Figma. Todo decorativo: nada se anuncia.
+ */
 @Composable
-internal fun TarjetaDeLetra(modifier: Modifier = Modifier) {
+internal fun TarjetaDeLetra(activa: Boolean, reduce: Boolean, modifier: Modifier = Modifier) {
     val c = MaterialTheme.colorScheme
     val forma = MaterialTheme.shapes.large
+    var linea by remember { mutableIntStateOf(LINEA_DISENO) }
+    val segundos = remember { mutableIntStateOf(RolaMotion.CRONO_INICIO) }
+    val ventana = remember { Animatable(1f) } // fundido al volver de la última línea a la primera
+    LaunchedEffect(activa, reduce) {
+        linea = LINEA_DISENO
+        segundos.intValue = RolaMotion.CRONO_INICIO
+        ventana.snapTo(1f)
+        if (!activa || reduce) return@LaunchedEffect
+        launch {
+            while (true) {
+                delay(1_000)
+                segundos.intValue++
+            }
+        }
+        while (true) {
+            delay(RolaMotion.LETRA_LINEA)
+            val siguiente = siguienteLinea(linea, LETRA.size)
+            if (siguiente > linea) {
+                linea = siguiente
+            } else {
+                ventana.animateTo(0f, tween(RolaMotion.LETRA_FUNDIDO, easing = RolaMotion.EaseInOut))
+                linea = siguiente
+                ventana.animateTo(1f, tween(RolaMotion.LETRA_FUNDIDO, easing = RolaMotion.EaseOut))
+            }
+        }
+    }
     Column(
-        modifier.clearAndSetSemantics {}.padding(horizontal = RolaSpacing.xxl).widthIn(max = 348.dp).fillMaxWidth()
+        modifier.clearAndSetSemantics {
+            this[LineaActiva] = { linea }
+            this[Segundos] = { segundos.intValue }
+        }.padding(horizontal = RolaSpacing.xxl).widthIn(max = 348.dp).fillMaxWidth()
             .elevado(forma).background(c.surfaceContainer, forma)
             .padding(start = RolaSpacing.xl, end = RolaSpacing.xl, top = RolaSpacing.lg, bottom = RolaSpacing.xl),
         verticalArrangement = Arrangement.spacedBy(18.dp),
@@ -131,15 +175,9 @@ internal fun TarjetaDeLetra(modifier: Modifier = Modifier) {
                 Text(stringResource(R.string.ejemplo_cancion), style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold), color = c.onSurface, maxLines = 1)
                 Text(stringResource(R.string.ejemplo_artista), style = MaterialTheme.typography.bodySmall, color = c.onSurfaceVariant, maxLines = 1)
             }
-            Text(stringResource(R.string.ejemplo_tiempo), style = MaterialTheme.typography.timeSmall, color = c.onSurfaceVariant)
+            Crono(segundos)
         }
-        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            val linea = MaterialTheme.typography.titleLarge
-            Text(stringResource(R.string.ejemplo_letra_1), style = linea, color = c.onSurfaceVariant.copy(alpha = .6f))
-            Text(stringResource(R.string.ejemplo_letra_2), style = MaterialTheme.typography.headlineSmall, color = c.primary)
-            Text(stringResource(R.string.ejemplo_letra_3), style = linea, color = c.onSurfaceVariant)
-            Text(stringResource(R.string.ejemplo_letra_4), style = linea, color = c.onSurfaceVariant.copy(alpha = .4f))
-        }
+        Letra(linea, reduce) { ventana.value }
         Row(horizontalArrangement = Arrangement.spacedBy(RolaSpacing.xs)) {
             val chip = MaterialTheme.shapes.pill
             Row(
@@ -156,6 +194,54 @@ internal fun TarjetaDeLetra(modifier: Modifier = Modifier) {
                 style = MaterialTheme.typography.labelMedium,
                 color = c.onSurfaceVariant,
             )
+        }
+    }
+}
+
+/** Segundos en `m:ss`; solo él se recompone cada segundo. */
+@Composable
+private fun Crono(segundos: State<Int>) =
+    Text(textoCrono(segundos.value), style = MaterialTheme.typography.timeSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+
+/**
+ * Ventana con la letra recortada al alto de sus cuatro líneas en el diseño (Figma 22:358, medido con la línea del
+ * diseño activa): la anterior a [linea] queda arriba, con resorte. Se desplaza y se funde ([ventana]) al dibujar.
+ */
+@Composable
+private fun Letra(linea: Int, reduce: Boolean, ventana: () -> Float) {
+    val c = MaterialTheme.colorScheme
+    val espacio = 10.dp
+    val arriba = remember { IntArray(LETRA.size) }
+    val alto = remember { IntArray(1) }
+    val desplazado = remember { Animatable(0f) }
+    LaunchedEffect(linea) {
+        // La posición de la anterior no depende de cuál es la activa: ya está medida desde el cuadro previo.
+        val meta = arriba[(linea - 1).coerceAtLeast(0)].toFloat()
+        if (reduce || ventana() < 1f) desplazado.snapTo(meta) else desplazado.animateTo(meta, spring(RolaMotion.LETRA_REBOTE, RolaMotion.LETRA_RIGIDEZ))
+    }
+    Layout(
+        content = {
+            LETRA.forEachIndexed { k, texto ->
+                val d = k - linea
+                Text(
+                    stringResource(texto),
+                    style = if (d == 0) MaterialTheme.typography.headlineSmall else MaterialTheme.typography.titleLarge,
+                    color = if (d == 0) c.primary else c.onSurfaceVariant.copy(alpha = opacidadLinea(d)),
+                )
+            }
+        },
+        modifier = Modifier.fillMaxWidth().graphicsLayer { alpha = ventana() }.clipToBounds(),
+    ) { medibles, restricciones ->
+        val lineas = medibles.map { it.measure(restricciones.copy(minHeight = 0, maxHeight = Constraints.Infinity)) }
+        val hueco = espacio.roundToPx()
+        var y = 0
+        lineas.forEachIndexed { k, l ->
+            arriba[k] = y
+            y += l.height + hueco
+        }
+        if (linea == LINEA_DISENO) alto[0] = arriba[LINEA_DISENO + 3] - hueco
+        layout(restricciones.maxWidth, alto[0]) {
+            lineas.forEachIndexed { k, l -> l.placeWithLayer(0, arriba[k]) { translationY = -desplazado.value } }
         }
     }
 }

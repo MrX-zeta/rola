@@ -24,6 +24,11 @@ import com.luis.rola.core.designsystem.RolaMotion
 import com.luis.rola.core.designsystem.RolaTheme
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.semantics.SemanticsPropertyKey
+import androidx.compose.ui.test.SemanticsMatcher
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -116,5 +121,37 @@ class OnboardingTest {
         compose.setContent { RolaTheme { OnboardingGate(null, {}) { Text("Biblioteca", Modifier.testTag("biblioteca")) } } }
         compose.onNodeWithTag("bienvenida").assertDoesNotExist()
         compose.onNodeWithTag("biblioteca").assertDoesNotExist()
+    }
+
+    /** Valor que una ilustración expone para pruebas (no lo lee TalkBack). */
+    private fun <T> valor(llave: SemanticsPropertyKey<() -> T>): T =
+        compose.onNode(SemanticsMatcher.keyIsDefined(llave)).fetchSemanticsNode().config[llave]()
+
+    @Test
+    fun laLetraAvanzaConElTiempoVuelveAlInicioYSeDetieneAlSalir() {
+        var activa by mutableStateOf(true)
+        compose.mainClock.autoAdvance = false // el bucle no termina nunca: el reloj lo mueve la prueba
+        compose.setContent { RolaTheme { TarjetaDeLetra(activa, reduce = false) } }
+        compose.mainClock.advanceTimeByFrame()
+        assertEquals(LINEA_DISENO, valor(LineaActiva))
+        assertEquals(RolaMotion.CRONO_INICIO, valor(Segundos))
+
+        compose.mainClock.advanceTimeBy(RolaMotion.LETRA_LINEA + 100)
+        assertEquals(2, valor(LineaActiva))
+        compose.mainClock.advanceTimeBy(10_000 - RolaMotion.LETRA_LINEA - 100 + 50) // 10 s en total (SC-002)
+        assertEquals(5, valor(LineaActiva))
+        assertEquals(RolaMotion.CRONO_INICIO + 10, valor(Segundos))
+
+        // Tras la última (7, a los 13.2 s) se funde y vuelve a la del diseño.
+        compose.mainClock.advanceTimeBy(6_000)
+        assertEquals(LINEA_DISENO, valor(LineaActiva))
+
+        activa = false
+        compose.mainClock.advanceTimeByFrame()
+        val linea = valor(LineaActiva)
+        val segundos = valor(Segundos)
+        compose.mainClock.advanceTimeBy(10_000)
+        assertEquals(linea, valor(LineaActiva))
+        assertEquals(segundos, valor(Segundos))
     }
 }
