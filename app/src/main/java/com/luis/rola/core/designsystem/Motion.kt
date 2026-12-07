@@ -86,6 +86,42 @@ object RolaMotion {
     /** Barras «sonando» (DEC-36): ciclo de cada barra, desfasados. */
     val BARRAS_CICLO = intArrayOf(800, 950, 1_100)
 
+    // Onboarding (DEC-28 `onboarding_animado`): pantalla de una sola vez, por eso pasa del tope de 300 ms.
+
+    /** Abanico de la bienvenida: resorte de ≈ 500 ms; laterales a ±[ABANICO_GIRO]° (Figma 22:301; DEC-28 dice 8). */
+    const val ABANICO_REBOTE = 0.6f
+    const val ABANICO_RIGIDEZ = 200f
+    const val ABANICO_GIRO = 10f
+    const val ABANICO_FRENTE_DESDE = 0.94f
+
+    /** Botón reproducir de la bienvenida: entra con rebote tras [PLAY_RETRASO] ms, desde [PLAY_DESDE]. */
+    const val PLAY_REBOTE = 0.5f
+    const val PLAY_RIGIDEZ = 400f
+    const val PLAY_RETRASO = 250L
+    const val PLAY_DESDE = 0.5f
+
+    /** Paralaje al deslizar: fracción del ancho de la ilustración que se adelanta cada carátula (izq., frente, der.). */
+    val PARALAJE = floatArrayOf(0.10f, 0.20f, 0.30f)
+
+    /** Letra de ejemplo: una línea cada [LETRA_LINEA] ms, desplazamiento con resorte de ≈ 400 ms, opacidades de Figma. */
+    const val LETRA_LINEA = 2_200L
+    const val LETRA_REBOTE = 0.85f
+    const val LETRA_RIGIDEZ = 200f
+    const val LETRA_FUNDIDO = 250
+    const val LETRA_ANTERIOR = 0.6f
+    const val LETRA_LEJANA = 0.4f
+
+    /** Cronómetro de ejemplo: segundos desde 1:24. */
+    const val CRONO_INICIO = 84
+
+    /** Sin conexión: círculo, raya (tras [WIFI_RAYA_RETRASO]) y tarjeta del interruptor, en secuencia. */
+    const val WIFI_CIRCULO = 200
+    const val WIFI_CIRCULO_DESDE = 0.9f
+    const val WIFI_RAYA_RETRASO = 150L
+    const val WIFI_RAYA = 450
+    const val WIFI_TARJETA = 250
+    const val WIFI_TARJETA_SUBIDA_DP = 12
+
     /** ≈ 0.3 s con rebote sutil; si se interrumpe, sigue desde donde va. */
     fun <T> resorte(): FiniteAnimationSpec<T> = spring(dampingRatio = 0.8f, stiffness = 400f)
 

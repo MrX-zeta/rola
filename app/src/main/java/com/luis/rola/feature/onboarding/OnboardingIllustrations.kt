@@ -22,10 +22,18 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.spring
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.withFrameNanos
+import androidx.compose.ui.semantics.SemanticsPropertyReceiver
+import com.luis.rola.core.designsystem.RolaMotion
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
@@ -51,18 +59,59 @@ import com.luis.rola.core.designsystem.timeSmall
 
 // Ilustraciones decorativas de la bienvenida (FR-019): formas del tema con las medidas de Figma, sin semántica.
 
-/** SCR-02 (22:301): tres portadas en abanico y el botón reproducir. Se encoge si no cabe en 340 × 300 dp. */
+/**
+ * SCR-02 (22:301): tres portadas en abanico y el botón reproducir. Se encoge si no cabe en 340 × 300 dp.
+ * Mientras es la vista [activa] las portadas salen de apiladas al abanico y el botón entra con rebote; al deslizar,
+ * cada una se adelanta distinto ([desplazamiento]: 0 en su sitio, ±1 a una página). Con [reduce], quieto en Figma.
+ */
 @Composable
-internal fun PortadasEnAbanico(modifier: Modifier = Modifier) = Escalada(340.dp, 300.dp, modifier) {
-    Portada(150.dp, RolaIlustracion.azul, Modifier.offset(24.dp, 78.dp).rotate(-10f)) { Barras(it) }
-    Portada(150.dp, RolaIlustracion.verde, Modifier.offset(166.dp, 78.dp).rotate(10f)) { CuartoDeAnillo(it) }
-    Portada(196.dp, RolaIlustracion.naranja, Modifier.offset(72.dp, 36.dp)) { lado ->
-        Box(Modifier.align(Alignment.Center).size(lado * 0.45f).background(RolaIlustracion.naranjaClaro, CircleShape))
+internal fun PortadasEnAbanico(activa: Boolean, reduce: Boolean, desplazamiento: () -> Float, modifier: Modifier = Modifier) {
+    val abanico = remember { Animatable(if (reduce) 1f else 0f) }
+    val play = remember { Animatable(if (reduce) 1f else 0f) }
+    LaunchedEffect(activa, reduce) {
+        if (reduce) return@LaunchedEffect
+        if (!activa) { // fuera de pantalla: vuelve a apilarse para repetir la entrada al volver
+            abanico.snapTo(0f)
+            play.snapTo(0f)
+            return@LaunchedEffect
+        }
+        withFrameNanos { } // al primer cuadro ya dibujado (DEC-28 `arranque_en_primer_cuadro`)
+        launch {
+            delay(RolaMotion.PLAY_RETRASO)
+            play.animateTo(1f, spring(RolaMotion.PLAY_REBOTE, RolaMotion.PLAY_RIGIDEZ))
+        }
+        abanico.animateTo(1f, spring(RolaMotion.ABANICO_REBOTE, RolaMotion.ABANICO_RIGIDEZ))
     }
-    Box(
-        Modifier.offset(134.dp, 196.dp).size(72.dp).acento(CircleShape).background(RolaTheme.colors.accent, CircleShape),
-        Alignment.Center,
-    ) { Icon(painterResource(R.drawable.ic_play), null, tint = RolaTheme.colors.onAccent) }
+    // Desde el centro de la del frente (x 170) a cada lateral (x 99 y 241), Figma 22:301.
+    val apilado = 71.dp
+    val ancho = 340.dp
+    fun Modifier.capa(lado: Int, k: Int) = graphicsLayer {
+        val pose = poseAbanico(abanico.value)
+        val paralaje = if (reduce) 0f else -desplazamiento().coerceIn(-1f, 1f) * RolaMotion.PARALAJE[k] * ancho.toPx()
+        translationX = lado * pose.haciaElCentro * -apilado.toPx() + paralaje
+        rotationZ = lado * pose.giro
+        if (lado == 0) {
+            scaleX = pose.escalaFrente
+            scaleY = pose.escalaFrente
+        }
+    }
+    Escalada(340.dp, 300.dp, modifier, { this[ProgresoAbanico] = { abanico.value } }) {
+        Portada(150.dp, RolaIlustracion.azul, Modifier.offset(24.dp, 78.dp).capa(-1, 0)) { Barras(it) }
+        Portada(150.dp, RolaIlustracion.verde, Modifier.offset(166.dp, 78.dp).capa(1, 2)) { CuartoDeAnillo(it) }
+        Portada(196.dp, RolaIlustracion.naranja, Modifier.offset(72.dp, 36.dp).capa(0, 1)) { lado ->
+            Box(Modifier.align(Alignment.Center).size(lado * 0.45f).background(RolaIlustracion.naranjaClaro, CircleShape))
+        }
+        Box(
+            Modifier.offset(134.dp, 196.dp).capa(0, 1).graphicsLayer {
+                val p = play.value
+                val escala = RolaMotion.PLAY_DESDE + (1f - RolaMotion.PLAY_DESDE) * p
+                scaleX = escala
+                scaleY = escala
+                alpha = p.coerceIn(0f, 1f)
+            }.size(72.dp).acento(CircleShape).background(RolaTheme.colors.accent, CircleShape),
+            Alignment.Center,
+        ) { Icon(painterResource(R.drawable.ic_play), null, tint = RolaTheme.colors.onAccent) }
+    }
 }
 
 /** SCR-03 (22:348): tarjeta con una canción, su letra con la línea activa y los chips de origen. */
@@ -157,8 +206,8 @@ internal fun AjustarAlto(modifier: Modifier = Modifier, contenido: @Composable (
 
 /** Dibuja [contenido] a su tamaño de Figma y lo encoge (nunca agranda) para que quepa. */
 @Composable
-private fun Escalada(ancho: Dp, alto: Dp, modifier: Modifier, contenido: @Composable BoxScope.() -> Unit) {
-    BoxWithConstraints(modifier.clearAndSetSemantics {}, Alignment.Center) {
+private fun Escalada(ancho: Dp, alto: Dp, modifier: Modifier, semantica: SemanticsPropertyReceiver.() -> Unit, contenido: @Composable BoxScope.() -> Unit) {
+    BoxWithConstraints(modifier.clearAndSetSemantics(semantica), Alignment.Center) {
         val escala = minOf(1f, maxWidth / ancho, maxHeight / alto)
         Box(Modifier.requiredSize(ancho, alto).graphicsLayer { scaleX = escala; scaleY = escala }, content = contenido)
     }

@@ -2,7 +2,6 @@ package com.luis.rola.feature.onboarding
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -24,10 +23,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.CornerRadius
@@ -41,6 +37,9 @@ import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.compose.currentStateAsState
 import com.luis.rola.R
 import com.luis.rola.core.designsystem.LocalReduceMotion
 import com.luis.rola.core.designsystem.RolaMotion
@@ -74,12 +73,8 @@ fun OnboardingScreen(onFinish: () -> Unit, modifier: Modifier = Modifier) {
     }
     BackHandler(pager.currentPage > 0) { ir(pager.currentPage - 1) }
 
-    // La primera ilustración entra al primer cuadro ya dibujado, no al abrir (DEC-28 `arranque_en_primer_cuadro`).
-    val entrada = remember { Animatable(if (reduce) 1f else 0f) }
-    LaunchedEffect(Unit) {
-        withFrameNanos { }
-        entrada.animateTo(1f, tween(RolaMotion.LENTA, easing = RolaMotion.EaseOut))
-    }
+    // Cada vista anima solo asentada y con la app a la vista: los bucles no corren en segundo plano (spec 014, FR-001).
+    val aLaVista = LocalLifecycleOwner.current.lifecycle.currentStateAsState().value.isAtLeast(Lifecycle.State.STARTED)
 
     Column(modifier.fillMaxSize().background(c.background).systemBarsPadding().testTag("bienvenida")) {
         Row(Modifier.fillMaxWidth(), Arrangement.SpaceBetween, Alignment.CenterVertically) {
@@ -92,7 +87,7 @@ fun OnboardingScreen(onFinish: () -> Unit, modifier: Modifier = Modifier) {
             }
         }
         HorizontalPager(pager, Modifier.weight(1f)) { pagina ->
-            Pagina(pagina, pager, reduce) { entrada.value }
+            Pagina(pagina, pager, reduce, activa = aLaVista && pager.settledPage == pagina)
         }
         Column(
             Modifier.padding(start = RolaSpacing.xl, end = RolaSpacing.xl, top = RolaSpacing.xxl, bottom = RolaSpacing.xxl + RolaSpacing.xs),
@@ -105,7 +100,7 @@ fun OnboardingScreen(onFinish: () -> Unit, modifier: Modifier = Modifier) {
 }
 
 @Composable
-private fun Pagina(pagina: Int, pager: PagerState, reduce: Boolean, entrada: () -> Float) {
+private fun Pagina(pagina: Int, pager: PagerState, reduce: Boolean, activa: Boolean) {
     val (titulo, cuerpo) = listOf(
         R.string.bienvenida_1_titulo to R.string.bienvenida_1_cuerpo,
         R.string.bienvenida_2_titulo to R.string.bienvenida_2_cuerpo,
@@ -127,17 +122,15 @@ private fun Pagina(pagina: Int, pager: PagerState, reduce: Boolean, entrada: () 
             Modifier.weight(1f).fillMaxWidth().testTag("ilustracion-$pagina").graphicsLayer {
                 if (!reduce) {
                     val d = abs(desplazamiento()).coerceAtMost(1f)
-                    val e = if (pagina == 0) entrada() else 1f
-                    val escala = (1f - .06f * d) * (.96f + .04f * e)
-                    scaleX = escala
-                    scaleY = escala
-                    alpha = (1f - .4f * d) * e
+                    scaleX = 1f - .06f * d
+                    scaleY = 1f - .06f * d
+                    alpha = 1f - .4f * d
                 }
             },
             Alignment.Center,
         ) {
             when (pagina) {
-                0 -> PortadasEnAbanico(Modifier.fillMaxSize())
+                0 -> PortadasEnAbanico(activa, reduce, desplazamiento, Modifier.fillMaxSize())
                 1 -> AjustarAlto(Modifier.fillMaxSize()) { TarjetaDeLetra() }
                 else -> AjustarAlto(Modifier.fillMaxSize()) { SinConexion() }
             }
