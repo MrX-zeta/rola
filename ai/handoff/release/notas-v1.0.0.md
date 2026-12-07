@@ -17,7 +17,7 @@ Descarga `Rola-1.0.0.apk` de esta página, ábrelo en el teléfono y da permiso 
 Si tenías una versión de prueba con otra firma, desinstálala antes (se perderán sus datos).
 
 ### Verificación
-- SHA-256 del APK: `1c0d8be56c6d740728f2464172c4ef162f1e986a9aa23cde6526271acab9a057`
+- SHA-256 del APK: `4bc9bc76e9c6515f7bd55d53b3b47d67ee46a317f4dff6ec37df23cca210af30`
 - Huella del certificado de firma (SHA-256): `c90439e5fc8e22039d5e27d39edf5c7f354e13392729fb41e3bf3a8730a305b1`
 
 ### Conocido
