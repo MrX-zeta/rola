@@ -156,17 +156,17 @@ Diagrama y claves de DataStore: [docs/bd/modelo-datos.md](docs/bd/modelo-datos.m
 
 ## Instalar (Android)
 
-Versión **1.0.0**. Descarga `Rola-1.0.0.apk` del release [`v1.0.0`](https://github.com/MrX-zeta/rola/releases/tag/v1.0.0) y verifícala antes de instalar:
+Versión **1.0.1**. Descarga `Rola-1.0.1.apk` del release [`v1.0.1`](https://github.com/MrX-zeta/rola/releases/tag/v1.0.1) y verifícala antes de instalar:
 
-- SHA-256 del APK: `4bc9bc76e9c6515f7bd55d53b3b47d67ee46a317f4dff6ec37df23cca210af30`
+- SHA-256 del APK: `31dd7d3739cac818304ab340611bdbbb4f513e08ab44f57fedc687dc65a9da91`
 - Huella SHA-256 del certificado de firma: `c90439e5fc8e22039d5e27d39edf5c7f354e13392729fb41e3bf3a8730a305b1`
 
 ```powershell
-Get-FileHash Rola-1.0.0.apk -Algorithm SHA256
-apksigner verify --print-certs Rola-1.0.0.apk
+Get-FileHash Rola-1.0.1.apk -Algorithm SHA256
+apksigner verify --print-certs Rola-1.0.1.apk
 ```
 
-Requiere **Android 11 o superior** y pesa unos 11 MB. Si tienes una versión de prueba instalada con otra firma, desinstálala primero (se perderán sus datos). Más detalles en [`docs/release/v1.0.0.md`](docs/release/v1.0.0.md).
+Requiere **Android 11 o superior** y pesa unos 11 MB. Si tienes una versión de prueba instalada con otra firma, desinstálala primero (se perderán sus datos). Más detalles en [`docs/release/v1.0.1.md`](docs/release/v1.0.1.md).
 
 ---
 
@@ -223,6 +223,7 @@ La IA asistió en el diseño y en el código. Las decisiones, la revisión y las
 ## Estado
 
 - **Versión 1.0.0:** biblioteca, reproducción, letras, widget, persistencia, búsqueda y movimiento terminados.
+- **Versión 1.0.1:** bienvenida animada (abanico de carátulas, letra que avanza y wifi que se tacha).
 - **Fuera de alcance, a propósito:** streaming y servicios en línea, cuentas y sincronización en la nube, ecualizador y crossfade, edición de etiquetas, Android Auto / Chromecast / Wear OS y descargar música.
 
 ---
