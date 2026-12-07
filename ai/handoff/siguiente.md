@@ -1,77 +1,70 @@
-# Tarea 14 · Arreglo del deslizar y primera release
+# Tarea 15 · Onboarding animado y versión 1.0.1
 
-**Estado:** esperando revisión
+**Estado:** esperando publicación de la 1.0.0
 **Escrita:** 2026-12-06 · sesión de diseño
 **Rama:** `development`. En worktree: actualízalo con `origin/development` antes de empezar y al final sube tu rama a `origin development`.
-**Grafo:** 1.20.0 · **Spec Kit:** Parte A es un error (spec corta: `/speckit-converge` sobre `specs/013-movimiento/`); la Parte B no lleva spec.
-**Ponytail:** off mientras escribes la spec corta de la Parte A; full el resto.
-**Dispositivo:** emulador; si el Redmi aparece en adb, instálale la versión firmada al final.
+**Grafo:** 1.21.0 · **Spec Kit:** Parte B con `specs/014-onboarding-animado/`; las Partes A y C no llevan spec.
+**Ponytail:** off del `/speckit-specify` al `/speckit-analyze` de la Parte B; full el resto. Detente y pide a Brian que lo cambie en cada vuelta.
+**Dispositivo:** emulador; si el Redmi aparece en adb, instálale `perfil` para juzgar las animaciones.
+**Skills:** `figma-design-to-code` antes de leer las pantallas; `animate` para construir cada animación (sus ejemplos son web: aplica sus decisiones con las APIs de Compose); `review-animations` sobre el diff de cada vista; `design-critique` comparando cada vista, en su estado final, con Figma. No uses `improve-animations`.
 
-## Respuestas a la tarea 13
-- **Aprobada.** Brian juzga las animaciones en el Redmi aparte; sus ajustes llegan como una tarea corta si hacen falta.
-- Brian decidirá solo (no es parte de esta tarea) si repetir y aleatorio llevan un punto activo.
+## Respuestas a la tarea 14
+- **Aprobada.** La suma del APK coincide con la del README; no hay secretos ni APK rastreados.
+- **README, «Estado»:** se queda sin línea de pendientes por ahora. Esta tarea la actualiza al final (Parte C).
+- **Los dos hallazgos de Ponytail** se hacen aquí (Parte A).
+- La compilación de `release` no es reproducible byte por byte: la versión 1.0.1 se publica tal cual salga de la compilación cuya suma pongas en los documentos; no recompiles después de calcularla.
 
 ## Paso 0 · Comprobación
-- `git log --oneline -3` incluye `docs: sesión de diseño tarea 14`. Si no, detente.
+- `git log --oneline -3` incluye `docs: sesión de diseño tarea 15`. Si no, detente.
+- `git tag` incluye `v1.0.0`. Si no, **detente**: Brian aún no publicó la 1.0.0 y esta tarea sale como 1.0.1 después de ella. Avísalo en el reporte y no sigas.
 
 ---
-## Parte A · Al deslizar la carátula, la anterior reaparece (error)
-**Lo que ve Brian** (video `rola_bug_2.mp4`, 24 cuadros por segundo): deslizando la carátula de Reproduciendo para cambiar de canción, la carátula **A** sale con el dedo y la zona queda vacía unos 4 cuadros; luego **A vuelve a aparecer en el centro a ~40 % de opacidad** (cuadros 10–11) mientras se funde hacia **B**. Con los botones anterior/siguiente no pasa: ahí el fundido cruzado A→B es limpio.
-**Causa probable (confírmala en el código):** el desplazamiento del deslizamiento pertenece al contenedor de la carátula y se reinicia a 0 al cambiar de canción; el `AnimatedContent`/`Crossfade` sigue dibujando la A saliente en su sitio original, ya sin desplazamiento. Revisa también la mini tarjeta (DEC-04), que cambia de canción con el mismo gesto.
-**Comportamiento correcto (DEC-28 `pulido_2026_12.deslizar_carátula`):**
-- Si el deslizamiento llega al umbral, la carátula que sale **se va con el dedo y no vuelve a dibujarse** (ni en el centro, ni con fundido). La nueva entra con el fundido de 350 ms de siempre, sin desplazamiento, como con los botones.
-- Si no llega al umbral, la carátula regresa con el resorte y no cambia nada.
-- Título, artista y colores siguen con sus fundidos actuales (se ven bien en el video).
-- Funciona igual deslizando a la izquierda (siguiente) y a la derecha (anterior), con «reducir movimiento» (sin desplazamiento, fundido de 100 ms) y al deslizar dos veces seguidas rápido.
-**Qué hacer:** `/speckit-converge` en `specs/013-movimiento/` (Ponytail off), commit `docs(spec): 013 deslizar sin reaparecer`; pide a Brian pasar Ponytail a full; arregla en un commit `fix(player)`. Prueba Compose si es posible (con el reloj de pruebas, que en ningún cuadro la carátula saliente esté dibujada cerca del centro tras confirmar el deslizamiento); si no, explica por qué no y deja la verificación a mano en el reporte. Capturas o cuadros extraídos de un video del emulador (`adb shell screenrecord`, `ffmpeg` si está) en `t14-deslizar-antes.png` / `t14-deslizar-despues.png`.
+## Parte A · Pendientes menores de la tarea 14 (Ponytail full)
+1. **Prueba propia de la mini tarjeta** para el arreglo de `entrarTrasDeslizar` (que la carátula saliente no se dibuje cerca del centro tras confirmar el deslizamiento), con el reloj de pruebas, a los dos lados y con «reducir movimiento». Commit `test(player)`.
+2. **Mensaje claro en Gradle:** si `keystore.properties` existe pero le falta una de `storeFile`, `storePassword`, `keyAlias` o `keyPassword`, el error debe decir cuál falta (sin imprimir ningún valor). No leas el archivo tú; escribe el código y pruébalo con un archivo temporal de prueba **fuera del repositorio** o con una función pura probada con texto de ejemplo. Commit `build(release)`.
 
 ---
-## Parte B · Primera release 1.0.0 (DEC-37)
-### Qué prepara Brian antes (revisa en el Paso B0; no lo hagas tú)
-- Generar la llave de firma **fuera del repositorio** y crear `keystore.properties` en la raíz (ya está en `.gitignore`). **No lo leas, abras, imprimas ni copies** (INV-03). Solo comprueba que existe con `test -e keystore.properties` (o `Test-Path`).
-- Si **no** existe `keystore.properties`, detente en la Parte B, haz solo la Parte A y avisa a Brian en el reporte.
+## Parte B · Onboarding animado (DEC-28 `onboarding_animado`)
+### Lectura obligatoria
+- Grafo: DEC-28 (en especial `detalles.onboarding_animado`), DEC-18, INV-06 (reducir movimiento), INV-11.
+- Figma (usa `figma-design-to-code`): Onboarding 1 · Bienvenida **22:276** (claro 51:1848), Onboarding 2 · Letras **22:323** (51:1895), Onboarding 3 · Sin conexión **22:383** (51:1955). **El estado final de cada animación debe ser idéntico al diseño.**
+- Código: `feature/onboarding/OnboardingScreen.kt` y `OnboardingIllustrations.kt`; tokens en `core/designsystem/Motion.kt`.
 
-### B1 · Firma y versión
-- `app/build.gradle.kts`: `signingConfigs.release` que lea `keystore.properties` (claves `storeFile`, `storePassword`, `keyAlias`, `keyPassword`) con `java.util.Properties` **solo si el archivo existe** (sin él, `debug` y `perfil` siguen compilando igual). `release` usa esa firma.
-- `versionName = "1.0.0"`, `versionCode = 1`. Nombre del APK de salida `Rola-1.0.0.apk` si es fácil con la API de AGP; si no, renómbralo al copiarlo.
-- `perfil` sigue firmando con la llave de depuración (no cambies su definición).
+### Pasos B1 a B5 (Ponytail off)
+`/speckit-specify` con este texto:
+> Las tres pantallas de bienvenida cobran vida mientras están a la vista. 1) En «Tu música, sin vueltas» las tres carátulas se abren en abanico y el botón de play aparece con un pequeño rebote; al deslizar entre pantallas, las carátulas se mueven a distinta velocidad. 2) En «Canta al ritmo» la letra avanza como en una canción real, línea por línea, y el cronómetro cuenta los segundos. 3) En «Funciona sin internet» el ícono de wifi se tacha dibujando la raya y luego aparece la tarjeta del interruptor, que queda apagado. Con «Quitar animaciones» cada pantalla se ve ya en su estado final.
 
-### B2 · Construir y verificar
-1. `./gradlew :app:assembleRelease`. R8 y recortes de recursos ya activos en `release`; si algo falla por R8 (clases quitadas), corrige las reglas de `app/proguard-rules.pro` y explica en el reporte qué hacía falta.
-2. Verifica el APK **sin imprimir secretos**: `apksigner verify --print-certs` (solo huella SHA-256 del certificado), que **no** sea depurable (`aapt dump badging`: sin `application-debuggable`), peso del APK, `minSdk` 30 y `targetSdk` 37, y la suma SHA-256 del archivo (`Get-FileHash` en PowerShell o `sha256sum`).
-3. Instálalo en el emulador (desinstala antes cualquier versión de prueba: la firma cambia y se pierden sus datos) y haz una pasada completa: onboarding, permiso de audio, escaneo, reproducir, cola, favoritas, listas, buscar con recientes, letras (con LRCLIB apagado y encendido), borrar historial con «Deshacer», agregar el widget y usar sus tres botones, tema claro/oscuro, reanudar con `KEYCODE_MEDIA_PLAY` tras `am stop-app`. **La release usa R8: comprueba especialmente el widget (regla de WorkManager) y las letras (red y análisis).**
-4. Si Maestro está instalado, corre los flujos de `.maestro/` sobre la versión firmada o `debug` y anota cuáles pasaron.
-5. Si el Redmi aparece en adb, instala el APK firmado y repite la pasada corta (widget, audífonos con la app cerrada).
+`/speckit-clarify`: usa `onboarding_animado` de DEC-28 como propuesta y no preguntes lo que ya dice. Propuestas:
+- **Cada vista anima solo mientras es la página actual** del pager (no la vecina que se ve a medias al deslizar); la entrada se repite cada vez que vuelve a ser la actual; los bucles (letra y cronómetro) se detienen al salir y no consumen nada fuera de pantalla.
+- **Valores**, todos en `Motion.kt` con nombre (abanico: resorte con `dampingRatio` ≈ 0.6, laterales a ±8° y unos dp hacia afuera, ≈ 500 ms; paralaje: factores distintos por carátula, calcúlalos con el desplazamiento del pager leído al dibujar; letra: una línea cada ≈ 2.2 s, desplazamiento con resorte de ≈ 400 ms, opacidad 1, 0.6 y 0.35 según la distancia a la línea activa; cronómetro: de 1:24 en adelante, cada segundo, con fuente mono; wifi: círculo 0.9→1 en 200 ms, raya de ≈ 450 ms tras 150 ms, tarjeta del interruptor con subida de 12 dp y fundido de 250 ms).
+- **Letra de ejemplo:** las cuatro líneas del diseño más tres o cuatro **inventadas por ti** (originales, en español, sin versos de canciones reales) para que el bucle no se note; al llegar a la última, la lista se funde y vuelve a la primera.
+- **Raya del wifi:** dibuja el ícono de wifi y la raya como dos trazos separados (el recurso actual `wifi_off` es un solo dibujo): si hace falta, crea `ic_wifi_arcos` y dibuja la raya en un `Canvas` con el progreso animado; debe coincidir con el ícono de Figma en el estado final. Sin librerías de animación nuevas.
+- **Reducir movimiento:** sin abanico, paralaje, bucles ni raya animada; cada vista en su estado final (la raya ya dibujada, la letra en la línea resaltada del diseño, el cronómetro en 1:24 fijo).
+- **Accesibilidad:** el texto de las pantallas no cambia; la letra animada y el cronómetro son decorativos (sin descripción para TalkBack) y no deben anunciar cambios cada segundo.
+- **Rendimiento:** valores animados leídos al dibujar (`graphicsLayer`, `drawBehind`); las filas de la letra no recomponen toda la pantalla cada 2 s.
 
-### B3 · README y documentos del repositorio
-El README debe seguir el **formato del README de End Security** (el de Brian): título y una línea, insignias, imagen de portada, «Problema que resuelve», «Responsabilidades principales de la app» con fila de capturas, diagramas Mermaid, «Flujo general», «Estructura interna» (carpetas y tablas de Room), «Comunicación con otros servicios», «Decisiones técnicas», «Privacidad y límites» (lo que protege y lo que no), «Instalar» con suma y huella, «Desarrollo local», «Pruebas», «Cómo se construyó», «Estado», «Autor» y «Licencia». La base ya está escrita en `ai/handoff/release/README-propuesta.md`: úsala y respeta su orden y su tono (español, frases cortas, listas).
-- **Verifica cada afirmación contra el código** y reemplaza todos los marcadores `[[…]]`: versiones (Kotlin, AGP), nombres reales de carpetas y de tablas de Room, permisos del manifiesto, comandos de Gradle, números de pruebas (cuéntalos de la última corrida), tipografías y su licencia, y los flujos de Maestro que existan. Si algo del README no se cumple en la app, quítalo; no inventes funciones.
-- **Imágenes** en `docs/readme/` (no `docs/capturas`), con estos nombres: `portada.png`, `biblioteca.png`, `reproduciendo.png`, `letras.png`, `buscar.png`, `ajustes.png` y `widget.png`. Tómalas de la versión actual (oscuro; con las canciones de prueba, sin datos personales). `portada.png` es una sola imagen (~1600 px de ancho) con cinco pantallas en fila sobre fondo oscuro: arma la composición con lo que haya a mano (Python con Pillow, ImageMagick); si no hay forma, usa solo la fila de capturas y quita la línea de la portada. Cada imagen de pantalla, máximo 200 KB (≈ 540 px de ancho); la portada, máximo 500 KB.
-- **`docs/arquitectura.md`** (una página: capas, `AppContainer`, flujo de la reproducción y de la restauración, regla de dependencias) y **`docs/bd/modelo-datos.md`** (diagrama `erDiagram` de Mermaid de las tablas de Room y lista de claves de DataStore), escritos desde el código real: el README los enlaza.
-- **`docs/release/v1.0.0.md`:** copia de `ai/handoff/release/notas-v1.0.0.md` con los datos finales (B4).
-- **`LICENSE`: MIT** (decidido por Brian). Crea `LICENSE` en la raíz con el texto estándar de la licencia MIT y `Copyright (c) 2026 Brian Luis Ruiz Pérez`, y pon «MIT» en la sección «Licencia» del README. Commit `docs: licencia MIT`.
-- No subas el APK al repositorio (va en la release).
-- Revisa que el repositorio no tenga secretos: `git ls-files` sin `keystore.properties`, `*.jks`, `*.keystore`, `*.p12`, `.env*` ni `local.properties`.
-- Commits: `build(release): firma y versión 1.0.0`, `docs: README, capturas y documentos de la versión`.
+`/speckit-plan`, `/speckit-tasks`, `/speckit-analyze`. Commit `docs(spec): 014 onboarding animado`. Detente y pide a Brian que pase Ponytail a **full**.
 
-### B4 · Notas y descripción
-- Completa `ai/handoff/release/notas-v1.0.0.md` con la suma SHA-256 del APK y la huella del certificado reales (quita los marcadores `REEMPLAZAR_…`), y copia el resultado a `docs/release/v1.0.0.md`. Pon los mismos datos en la sección «Instalar» del README.
-- Deja `ai/handoff/release/github-descripcion-y-etiquetas.md` como está si los datos siguen siendo ciertos.
+### Paso B6 · `/speckit-implement` (Ponytail full)
+Un commit por vista, `review-animations` antes de cada uno:
+1. `feat(onboarding)`: **Bienvenida** (abanico y paralaje).
+2. `feat(onboarding)`: **Letras** (línea activa y cronómetro).
+3. `feat(onboarding)`: **Sin conexión** (raya del wifi y tarjeta).
+- **Pruebas:** JUnit de las funciones puras (línea activa según el tiempo, texto del cronómetro, opacidad por distancia, progreso del abanico); Compose con el reloj de pruebas: la vista 2 cambia de línea con el tiempo y se detiene al dejar de ser la actual, la raya del wifi llega a su estado final, y con «reducir movimiento» las tres están en su estado final desde el primer cuadro.
+- **No rompas** «Omitir», «Siguiente», «Empezar», el deslizar horizontal entre vistas ni el paso a Permisos (DEC-18).
+- `design-critique` de las tres vistas, oscuras y claras, en estado final contra Figma.
+- Capturas: `t15-onboarding-1.png`, `t15-onboarding-2.png`, `t15-onboarding-3.png` (estado final; las animaciones las juzga Brian en el teléfono).
 
-### B5 · Lo que NO haces
-- No mezcles en `main`, no crees etiquetas, no empujes etiquetas ni publiques la release en GitHub. Eso lo hace Brian con los comandos de abajo, después de revisar tu reporte.
-- Escribe en el reporte esos comandos listos (ajusta la ruta del APK si cambió):
-```bash
-git switch main
-git merge --ff-only development
-git push origin main
-git tag -a v1.0.0 -m "Rola 1.0.0"
-git push origin v1.0.0
-gh release create v1.0.0 app/build/outputs/apk/release/Rola-1.0.0.apk --title "Rola 1.0.0" --notes-file ai/handoff/release/notas-v1.0.0.md
-```
-y el comando de `gh repo edit` de `github-descripcion-y-etiquetas.md`.
+---
+## Parte C · Versión 1.0.1 (Ponytail full)
+- `versionName = "1.0.1"`, `versionCode = 2`.
+- `./gradlew :app:assembleRelease`; copia a `Rola-1.0.1.apk` como la 1.0.0; verifica firma, que no sea depurable y calcula la **suma SHA-256** y la huella del certificado (debe ser la misma de la 1.0.0: `c90439e5…a305b1`; si es otra, **detente y avisa**).
+- `docs/release/v1.0.1.md` (notas: onboarding animado, arreglo del deslizar de la carátula ya incluido en 1.0.0 no se repite; di solo lo nuevo), sección «Instalar» del README con la versión, suma y enlace del release `v1.0.1`, y una línea nueva en «Estado» si hay algo real que decir. Actualiza `ai/handoff/release/` si cambias algo ahí.
+- Pasada corta en el emulador con la versión firmada: onboarding completo (desinstala antes para que aparezca), reproducir, widget.
+- Commits: `build(release): versión 1.0.1`, `docs: notas de la versión 1.0.1`.
+- **No mezcles en `main`, no crees etiquetas ni publiques.** Deja en el reporte los comandos para Brian (mismos que la 1.0.0 con `v1.0.1`, `Rola-1.0.1.apk` y `docs/release/v1.0.1.md`) y recuérdale **no recompilar** antes de publicar.
 
 ---
 ## Paso final · Comprobaciones y reporte
-- `./gradlew :app:assembleDebug :app:assemblePerfil :app:assembleRelease :app:testDebugUnitTest :app:lintDebug` y todas las pruebas de Compose tras el último cambio.
-- `/ponytail:ponytail-review`, `git log` sin autoría de IA, push a `origin development`. Reporte con: resultado de la pasada de la versión firmada (qué se probó y qué no), huella y suma SHA-256, tamaño del APK, comandos para Brian, y estado «esperando revisión».
+- `./gradlew :app:assembleDebug :app:assemblePerfil :app:assembleRelease :app:testDebugUnitTest :app:lintDebug` y todas las pruebas de Compose tras el último cambio (si el emulador se cae por falta de espacio, dilo y córrelas por partes).
+- `/ponytail:ponytail-review`, `git log` sin autoría de IA, push a `origin development`. Reporte con valores finales por animación, suma y huella, comandos para Brian y estado «esperando revisión».

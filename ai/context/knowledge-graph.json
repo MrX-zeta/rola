@@ -1,9 +1,9 @@
 {
   "meta": {
     "nombre": "Grafo de conocimiento — Rola",
-    "version": "1.20.0",
+    "version": "1.21.0",
     "actualizado": "2026-12-06",
-    "fase": "Tarea 13 revisada. Siguiente: tarea 14 (arreglo del deslizar y primera release).",
+    "fase": "Tarea 14 hecha (arreglo del deslizar y APK 1.0.0 firmado, falta publicar). Siguiente: tarea 15 (onboarding animado y versión 1.0.1).",
     "historial": [
       {
         "version": "1.0.0",
@@ -149,6 +149,11 @@
         "version": "1.20.0",
         "fecha": "2026-12-06",
         "cambio": "Bug del video rola_bug_2: al cambiar de canción deslizando la carátula, la carátula anterior reaparecía un instante antes del fundido (DEC-28). DEC-37 Primera release (v1.0.0, APK firmado con llave propia en GitHub Releases, README, etiquetas). Tarea 14."
+      },
+      {
+        "version": "1.21.0",
+        "fecha": "2026-12-06",
+        "cambio": "Revisión tarea 14: arreglo de la carátula al deslizar (entrarTrasDeslizar), firma de release, README/LICENSE MIT/docs de la versión 1.0.0 (DEC-37 aprobada y lista para publicar). DEC-28 con las animaciones del onboarding (tarea 15, versión 1.0.1)."
       }
     ],
     "proposito": "Fuente de verdad del contexto, decisiones y restricciones de Rola, para personas y agentes de IA.",
@@ -241,7 +246,8 @@
       "11": "Correcciones finales y Maestro (hecha, revisada 2026-12-06). Cierre pendiente: pruebas de Brian, Maestro y «Cambiar letra» con el interruptor apagado.",
       "12": "Experiencia y cierre (hecha, revisada 2026-12-06)",
       "13": "Movimiento (hecha, revisada 2026-12-06; Brian debe juzgar las animaciones en el Redmi con perfil)",
-      "14": "Arreglo del deslizar carátula (video rola_bug_2) y primera release v1.0.0 (DEC-37)"
+      "14": "Arreglo del deslizar y primera release 1.0.0 (hecha, revisada 2026-12-06; falta que Brian la publique)",
+      "15": "Onboarding animado (DEC-28 onboarding_animado), pendientes menores de la revisión de la tarea 14 y versión 1.0.1"
     }
   },
   "nodos": [
@@ -1917,6 +1923,12 @@
           "reducir_movimiento": "Todo lo anterior queda en cambio instantáneo o fundido de ≤ 100 ms. La vibración ligera de repetir y aleatorio se mantiene (no es movimiento en pantalla). El ajuste se lee al dibujar el tema: si cambia con Rola abierta, se aplica al reabrirla.",
           "implementado": "Tarea 13. Todos los valores viven en core/designsystem/Motion.kt (RolaMotion) para ajustarlos en una línea tras verlos en el Redmi. Reproduciendo no usa elemento compartido: ya crece desde la mini tarjeta (PlayerSheet). La cascada también la usan Inicio y Buscar. Barras: en Buscar usan primary y el título conserva el resaltado de la búsqueda.",
           "deslizar_carátula": "Al cambiar de canción deslizando la carátula (o la mini tarjeta), la carátula que sale se va con el dedo y NO vuelve: no se vuelve a dibujar en el centro ni se funde. La nueva entra con fundido de 350 ms desde su sitio, igual que con los botones. Si el deslizamiento no llega al umbral, la carátula regresa con el resorte y no cambia nada. Detectado en el video rola_bug_2 (cuadros 10–11 a 24 fps: reaparecía al ~40 % de opacidad)."
+        },
+        "onboarding_animado": {
+          "cuando": "Cada vista anima solo mientras es la página actual; la entrada se repite cada vez que vuelve a ser la actual y los bucles se detienen al salir. Con reducir movimiento, queda en su estado final (el de Figma 22:276, 22:323, 22:383 y sus claros 51:1848, 51:1895, 51:1955).",
+          "vista_1_bienvenida": "Las tres carátulas arrancan apiladas y se abren en abanico con resorte (laterales giran a ±8° y salen unos dp, ≈ 500 ms); la del frente escala 0.94→1; el botón de play entra con un pequeño rebote al final. Al deslizar entre vistas, cada carátula se mueve a distinta velocidad (paralaje). Sin movimiento continuo.",
+          "vista_2_letras": "La letra avanza como una canción: cada ≈ 2.2 s la línea resaltada pasa a la siguiente y la lista se desplaza con resorte (≈ 400 ms); opacidad 1 en la activa, ≈ 0.6 a ±1 y ≈ 0.35 a ±2 (como Figma). El cronómetro cuenta de 1:24 en adelante cada segundo. Al llegar a la última línea, la lista se funde y vuelve a la primera. Versos de ejemplo inventados, nunca de una canción real.",
+          "vista_3_sin_conexion": "El círculo con el ícono de wifi entra con escala 0.9→1 (200 ms); la raya diagonal se dibuja de arriba a abajo en ≈ 450 ms tras 150 ms; después la tarjeta del interruptor sube 12 dp con fundido (250 ms). El interruptor queda apagado."
         }
       }
     },
@@ -2083,8 +2095,8 @@
       "id": "DEC-37",
       "tipo": "decision",
       "nombre": "Primera release",
-      "descripcion": "Versión 1.0.0 (versionCode 1), etiqueta v1.0.0, APK Rola-1.0.0.apk firmado con una llave que genera Brian fuera del repositorio (keystore.properties y .jks siguen sin subirse, INV-03) y publicado en GitHub Releases con su suma SHA-256. Sin Play Store (RES-05, FDA-06). README en español en la raíz con el formato del README de End Security (problema que resuelve, responsabilidades con capturas, diagramas Mermaid, estructura interna y tablas de Room, decisiones técnicas, privacidad y límites, instalar con suma y huella, pruebas, cómo se construyó), imágenes en docs/readme/, docs/arquitectura.md, docs/bd/modelo-datos.md, docs/release/v1.0.0.md, descripción y etiquetas del repositorio y notas de la versión en ai/handoff/release/. Claude Code prepara y verifica; Brian es quien mezcla en main, crea la etiqueta y publica. Licencia del repositorio: MIT (decidido por Brian el 2026-12-06). Instalar la versión firmada sobre una de prueba exige desinstalar antes (otra firma) y borra los datos de esa copia. Se publica después de que Brian pruebe el Redmi.",
-      "estado": "propuesto"
+      "descripcion": "Versión 1.0.0 (versionCode 1), etiqueta v1.0.0, APK Rola-1.0.0.apk firmado con una llave que genera Brian fuera del repositorio (keystore.properties y .jks siguen sin subirse, INV-03) y publicado en GitHub Releases con su suma SHA-256. Sin Play Store (RES-05, FDA-06). README en español en la raíz con el formato del README de End Security (problema que resuelve, responsabilidades con capturas, diagramas Mermaid, estructura interna y tablas de Room, decisiones técnicas, privacidad y límites, instalar con suma y huella, pruebas, cómo se construyó), imágenes en docs/readme/, docs/arquitectura.md, docs/bd/modelo-datos.md, docs/release/v1.0.0.md, descripción y etiquetas del repositorio y notas de la versión en ai/handoff/release/. Claude Code prepara y verifica; Brian es quien mezcla en main, crea la etiqueta y publica. Licencia del repositorio: MIT (decidido por Brian el 2026-12-06). Instalar la versión firmada sobre una de prueba exige desinstalar antes (otra firma) y borra los datos de esa copia. Se publica después de que Brian pruebe el Redmi. IMPLEMENTADO (tarea 14): firma desde keystore.properties solo si existe; versionName 1.0.0 / versionCode 1; APK Rola-1.0.0.apk de 11 340 074 bytes; la compilación no es reproducible byte por byte (cada compilación da otra suma), por eso se publica exactamente el archivo cuya suma está en README y docs/release/v1.0.0.md; huella del certificado c90439e5…a305b1. Brian mezcla development en main (ff-only), crea la etiqueta v1.0.0 y publica la release con gh.",
+      "estado": "decidido"
     }
   ],
   "aristas": [

@@ -128,3 +128,10 @@ Lo que necesita una decisión del dueño o revisión humana. Cuando se resuelva,
 - **Por decidir:** la línea «Pendiente» de «Estado» en el README se quitó porque no había nada que listar; agregarla si hace falta.
 - Sin probar: el widget en 4×2 (la captura del README es 4×1); la búsqueda en LRCLIB con resultado (las canciones de prueba son inventadas; la red respondió «sin letra»).
 - `RestorePlaybackTest` volvió a tumbar la corrida con el emulador saturado (94 %, dibujo por software). Tras reiniciar el emulador pasaron las 150. Si vuelve a fallar con el emulador sano, revisarlo como error propio.
+
+### Tarea 14 (2026-12-06) · revisada
+- **Aprobada.** El APK `Rola-1.0.0.apk` está firmado, no es depurable y su suma SHA-256 coincide con la del README.
+- **Pendiente de Brian antes de publicar:** instalar el APK firmado en el Redmi (desinstalar antes las versiones de prueba) y probar widget, audífonos con la app cerrada, el deslizar de la carátula y de la mini tarjeta (a los dos lados, dos veces seguidas, con «Quitar animaciones»); instalar Maestro y correr los tres flujos.
+- **No recompilar `release` antes de publicar:** cada compilación da otra suma. Si se recompila, recalcular la suma en `README.md`, `docs/release/v1.0.0.md` y `ai/handoff/release/notas-v1.0.0.md`.
+- **Para la tarea 15:** prueba propia de la mini tarjeta para el arreglo del deslizar; mensaje claro si a `keystore.properties` le falta una clave.
+
