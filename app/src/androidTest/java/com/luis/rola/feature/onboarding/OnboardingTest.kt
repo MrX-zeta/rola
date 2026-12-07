@@ -15,6 +15,7 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.unit.dp
+import androidx.compose.foundation.layout.size
 import androidx.test.platform.app.InstrumentationRegistry
 import com.luis.rola.core.data.PreferencesRepository
 import com.luis.rola.core.data.SongSort
@@ -153,5 +154,38 @@ class OnboardingTest {
         compose.mainClock.advanceTimeBy(10_000)
         assertEquals(linea, valor(LineaActiva))
         assertEquals(segundos, valor(Segundos))
+    }
+
+    @Test
+    fun laRayaDelWifiSeDibujaYLlegaAlFinalEnMenosDe1_2s() {
+        compose.mainClock.autoAdvance = false
+        compose.setContent { RolaTheme { SinConexion(activa = true, reduce = false) } }
+        compose.mainClock.advanceTimeByFrame()
+        assertTrue(valor(ProgresoRaya) < 1f)
+        compose.mainClock.advanceTimeBy(1_200) // SC-005
+        assertEquals(1f, valor(ProgresoRaya))
+    }
+
+    /** Con reducir movimiento, el primer cuadro de cada vista ya es su estado final y no cambia (US4, SC-004). */
+    @Test
+    fun conReducirMovimientoLasTresVistasEstanEnSuEstadoFinalDesdeElPrimerCuadro() {
+        compose.mainClock.autoAdvance = false
+        compose.setContent {
+            RolaTheme {
+                CompositionLocalProvider(LocalReduceMotion provides true) {
+                    androidx.compose.foundation.layout.Column {
+                        PortadasEnAbanico(activa = true, reduce = true, desplazamiento = { 0f }, Modifier.size(340.dp, 300.dp))
+                        TarjetaDeLetra(activa = true, reduce = true)
+                        SinConexion(activa = true, reduce = true)
+                    }
+                }
+            }
+        }
+        compose.mainClock.advanceTimeByFrame()
+        fun finales() = listOf(valor(ProgresoAbanico), valor(LineaActiva), valor(Segundos), valor(ProgresoRaya))
+        val esperado = listOf(1f, LINEA_DISENO, RolaMotion.CRONO_INICIO, 1f)
+        assertEquals(esperado, finales())
+        compose.mainClock.advanceTimeBy(10_000)
+        assertEquals(esperado, finales())
     }
 }

@@ -246,28 +246,58 @@ private fun Letra(linea: Int, reduce: Boolean, ventana: () -> Float) {
     }
 }
 
-/** SCR-04 (22:406): wifi tachado y el ajuste de letras en línea apagado. El interruptor es decorativo (aclaración 2). */
+/**
+ * SCR-04 (22:406): wifi tachado y el ajuste de letras en línea apagado. El interruptor es decorativo (aclaración 2).
+ * Al volverse la vista [activa]: entra el círculo, la raya se dibuja de arriba abajo y sube la tarjeta. Con [reduce],
+ * ya terminado. Al salir vuelve al inicio (fuera de pantalla) para repetirlo.
+ */
 @Composable
-internal fun SinConexion(modifier: Modifier = Modifier) {
+internal fun SinConexion(activa: Boolean, reduce: Boolean, modifier: Modifier = Modifier) {
     val c = MaterialTheme.colorScheme
+    val inicio = if (reduce) 1f else 0f
+    val circulo = remember { Animatable(inicio) }
+    val raya = remember { Animatable(inicio) }
+    val tarjeta = remember { Animatable(inicio) }
+    LaunchedEffect(activa, reduce) {
+        if (reduce) return@LaunchedEffect
+        listOf(circulo, raya, tarjeta).forEach { it.snapTo(0f) }
+        if (!activa) return@LaunchedEffect
+        circulo.animateTo(1f, tween(RolaMotion.WIFI_CIRCULO, easing = RolaMotion.EaseOut))
+        delay(RolaMotion.WIFI_RAYA_RETRASO)
+        raya.animateTo(1f, tween(RolaMotion.WIFI_RAYA, easing = RolaMotion.EaseInOut))
+        tarjeta.animateTo(1f, tween(RolaMotion.WIFI_TARJETA, easing = RolaMotion.EaseOut))
+    }
     Column(
-        modifier.clearAndSetSemantics {}.padding(horizontal = RolaSpacing.xxl).widthIn(max = 348.dp),
+        modifier.clearAndSetSemantics { this[ProgresoRaya] = { raya.value } }.padding(horizontal = RolaSpacing.xxl).widthIn(max = 348.dp),
         verticalArrangement = Arrangement.spacedBy(RolaSpacing.xxl),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Box(Modifier.size(148.dp).elevado(CircleShape).background(c.surfaceContainer, CircleShape), Alignment.Center) {
+        Box(
+            Modifier.graphicsLayer {
+                val escala = RolaMotion.WIFI_CIRCULO_DESDE + (1f - RolaMotion.WIFI_CIRCULO_DESDE) * circulo.value
+                scaleX = escala
+                scaleY = escala
+                alpha = circulo.value
+            }.size(148.dp).elevado(CircleShape).background(c.surfaceContainer, CircleShape),
+            Alignment.Center,
+        ) {
             Icon(painterResource(R.drawable.ic_wifi), null, tint = c.onSurfaceVariant)
-            // Tachado de Figma (22:412): línea gruesa del color del círculo y encima la fina.
+            // Tachado de Figma (22:412): línea gruesa del color del círculo y encima la fina, de a hacia b.
             Canvas(Modifier.fillMaxSize()) {
+                val p = raya.value
+                if (p == 0f) return@Canvas
                 val a = Offset(44.dp.toPx(), 40.dp.toPx())
-                val b = Offset(106.dp.toPx(), 112.dp.toPx())
+                val b = a + (Offset(106.dp.toPx(), 112.dp.toPx()) - a) * p
                 drawLine(c.surfaceContainer, a, b, 16.dp.toPx(), StrokeCap.Round)
                 drawLine(c.onSurfaceVariant, a, b, 6.dp.toPx(), StrokeCap.Round)
             }
         }
         val forma = MaterialTheme.shapes.medium
         Row(
-            Modifier.fillMaxWidth().elevado(forma).background(c.surface, forma).padding(start = RolaSpacing.lg, end = RolaSpacing.md, top = RolaSpacing.md, bottom = RolaSpacing.md),
+            Modifier.fillMaxWidth().graphicsLayer {
+                translationY = (1f - tarjeta.value) * RolaMotion.WIFI_TARJETA_SUBIDA_DP.dp.toPx()
+                alpha = tarjeta.value
+            }.elevado(forma).background(c.surface, forma).padding(start = RolaSpacing.lg, end = RolaSpacing.md, top = RolaSpacing.md, bottom = RolaSpacing.md),
             horizontalArrangement = Arrangement.spacedBy(RolaSpacing.md),
             verticalAlignment = Alignment.CenterVertically,
         ) {
