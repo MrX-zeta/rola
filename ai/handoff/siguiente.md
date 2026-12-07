@@ -1,6 +1,6 @@
 # Tarea 15 · Onboarding animado y versión 1.0.1
 
-**Estado:** esperando publicación de la 1.0.0
+**Estado:** esperando revisión
 **Escrita:** 2026-12-06 · sesión de diseño
 **Rama:** `development`. En worktree: actualízalo con `origin/development` antes de empezar y al final sube tu rama a `origin development`.
 **Grafo:** 1.21.0 · **Spec Kit:** Parte B con `specs/014-onboarding-animado/`; las Partes A y C no llevan spec.

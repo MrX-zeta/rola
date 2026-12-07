@@ -135,3 +135,9 @@ Lo que necesita una decisión del dueño o revisión humana. Cuando se resuelva,
 - **No recompilar `release` antes de publicar:** cada compilación da otra suma. Si se recompila, recalcular la suma en `README.md`, `docs/release/v1.0.0.md` y `ai/handoff/release/notas-v1.0.0.md`.
 - **Para la tarea 15:** prueba propia de la mini tarjeta para el arreglo del deslizar; mensaje claro si a `keystore.properties` le falta una clave.
 
+
+### Tarea 15 (2026-12-06)
+- **REQUIERE REVISIÓN HUMANA · release 1.0.1:** publicar con los comandos del reporte (mezclar en `main`, etiqueta `v1.0.1`, `gh release create`). **No recompilar `release` antes**: la suma del README es la del APK actual.
+- **Pendiente de Brian:** `/review-animations` sobre las tres vistas del onboarding y sentirlas en el Redmi con `perfil`.
+- **Para la sesión de diseño:** DEC-28 `onboarding_animado` con los valores de Figma (±10°, opacidad lejana 0.4); diferencias previas con Figma en la vista 2 (línea activa 24 sp contra 26; «una vez más» en claro) y el borde del interruptor en claro.
+- Los conteos de pruebas del README no incluyen las nuevas de esta tarea.
