@@ -23,9 +23,13 @@ android {
     }
 
     // Llave de release fuera del repositorio (INV-03): sin keystore.properties, release queda sin firmar.
-    val firma = rootProject.file("keystore.properties")
+    // -Prola.firma=<ruta> solo para probar este mensaje con un archivo de ejemplo fuera del repositorio.
+    val firma = (findProperty("rola.firma") as String?)?.let(::file) ?: rootProject.file("keystore.properties")
     if (firma.exists()) {
         val llave = Properties().apply { firma.inputStream().use { load(it) } }
+        // Solo los nombres de lo que falta: ningún valor llega al mensaje.
+        val faltan = listOf("storeFile", "storePassword", "keyAlias", "keyPassword").filter { llave.getProperty(it).isNullOrBlank() }
+        check(faltan.isEmpty()) { "${firma.name}: falta ${faltan.joinToString(", ")}" }
         signingConfigs.create("release") {
             storeFile = rootProject.file(llave.getProperty("storeFile"))
             storePassword = llave.getProperty("storePassword")
