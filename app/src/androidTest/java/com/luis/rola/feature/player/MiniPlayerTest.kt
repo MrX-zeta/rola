@@ -29,6 +29,14 @@ import androidx.compose.ui.test.onNodeWithText
 import com.luis.rola.core.data.Song
 import com.luis.rola.core.designsystem.RolaTheme
 import com.luis.rola.core.media.PlayerState
+import androidx.compose.foundation.background
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.test.captureToImage
+import androidx.compose.ui.unit.Dp
+import kotlin.math.abs
+import androidx.compose.ui.graphics.asAndroidBitmap
+import androidx.compose.ui.test.onAllNodesWithText
 import org.junit.Rule
 import org.junit.Test
 
@@ -144,4 +152,61 @@ class MiniPlayerTest {
         val (alInicio, alFinal) = posicionesAlEntrar(reduce = false)
         assertTrue("debería venir de más abajo: $alInicio vs $alFinal", alInicio > alFinal + 1f)
     }
+
+    /**
+     * Desliza la tarjeta hacia [izquierda] (siguiente) o derecha (anterior); el reproductor cambia de canción 100 ms
+     * después. Mientras la canción vieja sigue en pantalla, cuadro a cuadro: si está cerca del centro, no se dibuja
+     * (arreglo de `entrarTrasDeslizar`, tarea 14).
+     */
+    private fun laSalienteNoSeDibujaEnElCentro(izquierda: Boolean, reduce: Boolean) {
+        val vieja = Song(1, "Madrugada", "Ana Vela", null, 0)
+        var estado by mutableStateOf(PlayerState(current = vieja, hasNext = true))
+        var pedido = false
+        var fondo = 0
+        compose.mainClock.autoAdvance = false
+        compose.setContent {
+            RolaTheme {
+                fondo = MaterialTheme.colorScheme.background.toArgb()
+                CompositionLocalProvider(LocalReduceMotion provides reduce) {
+                    Box(Modifier.width(380.dp).background(MaterialTheme.colorScheme.background)) {
+                        MiniPlayer(estado, onToggle = {}, onNext = { pedido = true }, onPrevious = { pedido = true })
+                    }
+                }
+            }
+        }
+        compose.mainClock.advanceTimeBy(1_000)
+        val mini = compose.onNodeWithTag("mini")
+        fun centro(): Int = mini.captureToImage().asAndroidBitmap().let { it.getPixel(it.width / 2, it.height / 2) }
+        fun izquierdaDelTitulo(): Dp = compose.onNodeWithText("Madrugada").getUnclippedBoundsInRoot().left
+        val origen = izquierdaDelTitulo()
+        assertTrue("la tarjeta debe distinguirse del fondo", centro() != fondo)
+
+        val dx = if (izquierda) -110f else 110f
+        mini.performTouchInput { swipe(center, center + Offset(dx.dp.toPx(), 0f), 400) }
+        var cuadrosTrasPedido = 0
+        var seFue = false
+        repeat(90) {
+            compose.mainClock.advanceTimeByFrame()
+            if (pedido && ++cuadrosTrasPedido == 6) estado = PlayerState(current = Song(2, "Lluvia", "Ana Vela", null, 0), hasNext = true)
+            if (compose.onAllNodesWithText("Madrugada").fetchSemanticsNodes().isEmpty()) return@repeat
+            // Antes de procesarse el gesto sigue en su sitio; lo que no puede es volver al centro una vez que se fue.
+            val enElCentro = abs((izquierdaDelTitulo() - origen).value) < 24f && centro() != fondo
+            if (!enElCentro) seFue = true else assertTrue("cuadro $it: la saliente reaparece en el centro", !seFue)
+        }
+        assertTrue("el gesto debe confirmarse", pedido)
+        assertTrue("la saliente debe irse antes de cambiar", seFue)
+        compose.onNodeWithText("Lluvia").assertIsDisplayed()
+    }
+
+    @Test
+    fun alDeslizarALaIzquierdaLaSalienteNoReapareceEnElCentro() = laSalienteNoSeDibujaEnElCentro(izquierda = true, reduce = false)
+
+    @Test
+    fun alDeslizarALaDerechaLaSalienteNoReapareceEnElCentro() = laSalienteNoSeDibujaEnElCentro(izquierda = false, reduce = false)
+
+    @Test
+    fun conReducirMovimientoLaSalienteNoSeDibujaAlDeslizarALaIzquierda() = laSalienteNoSeDibujaEnElCentro(izquierda = true, reduce = true)
+
+    @Test
+    fun conReducirMovimientoLaSalienteNoSeDibujaAlDeslizarALaDerecha() = laSalienteNoSeDibujaEnElCentro(izquierda = false, reduce = true)
 }
