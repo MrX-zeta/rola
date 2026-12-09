@@ -33,6 +33,7 @@ Al empezar cada conversación, revisa qué skills tienes disponibles. Si falta u
 - Si algo no se puede hacer como se pide, o una instrucción choca con el grafo, no improvises: anótalo en el reporte y detente.
 
 ## Al empezar cada tarea
+- **Desde la tarea 17**, el grafo está en `docs/knowledge-graph.json`, y `ai/`, `CLAUDE.md`, `.claude/`, `.specify/` y `specs/` están solo en el disco (en `.git/info/exclude`). Trabaja en la carpeta principal, no en un worktree, que no los ve. El Paso 0 compara el número de la tarea en `siguiente.md`, no un commit. No vuelvas a rastrear esos archivos.
 - Si trabajas en un worktree, actualízalo con `origin/development` (fast-forward) antes de leer nada: la tarea vigente es la que está en `ai/handoff/siguiente.md` de `development`, no la de tu copia.
 - Haz el «Paso 0 · Comprobación» que trae la propia tarea (el commit que debe existir). Si no coincide, detente y avisa.
 - Revisa que tengas lo que la tarea necesita (skills, plugin de Figma, Spec Kit, dispositivo conectado). Si falta algo, avisa antes de empezar.

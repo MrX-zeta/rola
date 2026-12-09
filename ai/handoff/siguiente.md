@@ -1,70 +1,69 @@
-# Tarea 15 · Onboarding animado y versión 1.0.1
+# Tarea 16 · Rotación del teléfono y versión 1.0.2
 
-**Estado:** esperando revisión
-**Escrita:** 2026-12-06 · sesión de diseño
+**Estado:** lista para Claude Code
+**Escrita:** 2026-12-09 · sesión de diseño
 **Rama:** `development`. En worktree: actualízalo con `origin/development` antes de empezar y al final sube tu rama a `origin development`.
-**Grafo:** 1.21.0 · **Spec Kit:** Parte B con `specs/014-onboarding-animado/`; las Partes A y C no llevan spec.
-**Ponytail:** off del `/speckit-specify` al `/speckit-analyze` de la Parte B; full el resto. Detente y pide a Brian que lo cambie en cada vuelta.
-**Dispositivo:** emulador; si el Redmi aparece en adb, instálale `perfil` para juzgar las animaciones.
-**Skills:** `figma-design-to-code` antes de leer las pantallas; `animate` para construir cada animación (sus ejemplos son web: aplica sus decisiones con las APIs de Compose); `review-animations` sobre el diff de cada vista; `design-critique` comparando cada vista, en su estado final, con Figma. No uses `improve-animations`.
+**Grafo:** 1.23.0 (DEC-38; está en `ai/context/` hasta la Parte F, que lo mueve a `docs/`) · **Spec Kit:** `specs/015-rotacion/`
+**Ponytail:** off del `/speckit-specify` al `/speckit-analyze`; full el resto. Detente y pide a Brian que lo cambie en cada vuelta.
+**Dispositivo:** emulador (rótalo con `adb shell settings put system user_rotation 1` tras `accelerometer_rotation 0`, y `0` para volver a vertical); si el Redmi aparece en adb, instálale `perfil`.
+**Skills:** `figma-design-to-code` para leer las pantallas; `design-critique` sobre las capturas horizontales; `review-animations` si tocas animaciones.
 
-## Respuestas a la tarea 14
-- **Aprobada.** La suma del APK coincide con la del README; no hay secretos ni APK rastreados.
-- **README, «Estado»:** se queda sin línea de pendientes por ahora. Esta tarea la actualiza al final (Parte C).
-- **Los dos hallazgos de Ponytail** se hacen aquí (Parte A).
-- La compilación de `release` no es reproducible byte por byte: la versión 1.0.1 se publica tal cual salga de la compilación cuya suma pongas en los documentos; no recompiles después de calcularla.
+## Respuestas a la tarea 15
+- **Aprobada.** Se adoptan los valores de Figma (±10°, 0.4) en el grafo. La línea activa de la vista 2 se queda en 24 sp (con 26 se parte); Figma se corrige en la sesión de diseño.
+- **Opción `-Prola.firma`:** se queda.
+- **Conteos del README:** actualízalos al final de esta tarea con los números reales de las tres suites.
 
 ## Paso 0 · Comprobación
-- `git log --oneline -3` incluye `docs: sesión de diseño tarea 15`. Si no, detente.
-- `git tag` incluye `v1.0.0`. Si no, **detente**: Brian aún no publicó la 1.0.0 y esta tarea sale como 1.0.1 después de ella. Avísalo en el reporte y no sigas.
+- `git log --oneline -3` incluye `docs: sesión de diseño tarea 16`. Si no, detente.
+- `git tag` incluye `v1.0.1`. Si no, **detente**: Brian aún no publicó la 1.0.1 y esta sale como 1.0.2 después de ella.
 
 ---
-## Parte A · Pendientes menores de la tarea 14 (Ponytail full)
-1. **Prueba propia de la mini tarjeta** para el arreglo de `entrarTrasDeslizar` (que la carátula saliente no se dibuje cerca del centro tras confirmar el deslizamiento), con el reloj de pruebas, a los dos lados y con «reducir movimiento». Commit `test(player)`.
-2. **Mensaje claro en Gradle:** si `keystore.properties` existe pero le falta una de `storeFile`, `storePassword`, `keyAlias` o `keyPassword`, el error debe decir cuál falta (sin imprimir ningún valor). No leas el archivo tú; escribe el código y pruébalo con un archivo temporal de prueba **fuera del repositorio** o con una función pura probada con texto de ejemplo. Commit `build(release)`.
+## Contexto (ya verificado, no lo redescubras)
+- El manifiesto **no** bloquea la orientación ni usa `configChanges`: al girar, `MainActivity` se recrea. Es lo correcto y se mantiene (DEC-38).
+- Ya sobreviven con `rememberSaveable`: ruta del NavHost, texto de Buscar, diálogos de lista (crear, borrar, renombrar), hoja de agregar, temporizador, `PlayerSheetState`, pasos del widget, varias hojas.
+- Sospechosos de perder estado (`remember` simple): `letraEnPantalla` (RolaNavHost ~824), `eligiendo` y `paraAgregar` (~238–240), `conWidget` (~589), `siguiendo` de LyricsScreen, `orden` de QueueScreen, `abierto` de menús, la página del pager del onboarding, y los `visible` que disparan la cascada. **Verifícalos, no asumas.**
+- La reproducción vive en `PlaybackService`; girar no debe pausarla ni reiniciarla ni cambiar de canción.
 
----
-## Parte B · Onboarding animado (DEC-28 `onboarding_animado`)
-### Lectura obligatoria
-- Grafo: DEC-28 (en especial `detalles.onboarding_animado`), DEC-18, INV-06 (reducir movimiento), INV-11.
-- Figma (usa `figma-design-to-code`): Onboarding 1 · Bienvenida **22:276** (claro 51:1848), Onboarding 2 · Letras **22:323** (51:1895), Onboarding 3 · Sin conexión **22:383** (51:1955). **El estado final de cada animación debe ser idéntico al diseño.**
-- Código: `feature/onboarding/OnboardingScreen.kt` y `OnboardingIllustrations.kt`; tokens en `core/designsystem/Motion.kt`.
+## Parte A · Auditoría en el emulador (antes de tocar código)
+Gira en cada pantalla y estado de la lista y anota qué se pierde o se rompe: onboarding (3 vistas y permiso), Inicio, Biblioteca (las 4 pestañas, scroll, abecedario), álbum, artista, lista, Buscar (con texto y con recientes), Reproduciendo, cola (también arrastrando), letras (siguiendo y no siguiendo), «Cambiar letra», hojas (ordenar, menú de canción, temporizador, agregar a lista), diálogos, Ajustes, Licencias, letras guardadas, widget (la app abierta). Pon la tabla (pantalla → qué pasó) en el reporte.
 
-### Pasos B1 a B5 (Ponytail off)
-`/speckit-specify` con este texto:
-> Las tres pantallas de bienvenida cobran vida mientras están a la vista. 1) En «Tu música, sin vueltas» las tres carátulas se abren en abanico y el botón de play aparece con un pequeño rebote; al deslizar entre pantallas, las carátulas se mueven a distinta velocidad. 2) En «Canta al ritmo» la letra avanza como en una canción real, línea por línea, y el cronómetro cuenta los segundos. 3) En «Funciona sin internet» el ícono de wifi se tacha dibujando la raya y luego aparece la tarjeta del interruptor, que queda apagado. Con «Quitar animaciones» cada pantalla se ve ya en su estado final.
+## Parte B · Que la UI sobreviva (DEC-38)
+Spec con este texto:
+> Girar el teléfono no pierde nada: la pestaña, la lista abierta, la posición del scroll, las hojas, la cola, las letras, el texto de Buscar, los diálogos y la página del onboarding quedan igual. La música sigue sonando sin cortes ni reinicios. Las animaciones de entrada (cascada de listas, onboarding, barras «sonando») no se repiten al girar. Con «Quitar animaciones» tampoco aparece ninguna.
 
-`/speckit-clarify`: usa `onboarding_animado` de DEC-28 como propuesta y no preguntes lo que ya dice. Propuestas:
-- **Cada vista anima solo mientras es la página actual** del pager (no la vecina que se ve a medias al deslizar); la entrada se repite cada vez que vuelve a ser la actual; los bucles (letra y cronómetro) se detienen al salir y no consumen nada fuera de pantalla.
-- **Valores**, todos en `Motion.kt` con nombre (abanico: resorte con `dampingRatio` ≈ 0.6, laterales a ±8° y unos dp hacia afuera, ≈ 500 ms; paralaje: factores distintos por carátula, calcúlalos con el desplazamiento del pager leído al dibujar; letra: una línea cada ≈ 2.2 s, desplazamiento con resorte de ≈ 400 ms, opacidad 1, 0.6 y 0.35 según la distancia a la línea activa; cronómetro: de 1:24 en adelante, cada segundo, con fuente mono; wifi: círculo 0.9→1 en 200 ms, raya de ≈ 450 ms tras 150 ms, tarjeta del interruptor con subida de 12 dp y fundido de 250 ms).
-- **Letra de ejemplo:** las cuatro líneas del diseño más tres o cuatro **inventadas por ti** (originales, en español, sin versos de canciones reales) para que el bucle no se note; al llegar a la última, la lista se funde y vuelve a la primera.
-- **Raya del wifi:** dibuja el ícono de wifi y la raya como dos trazos separados (el recurso actual `wifi_off` es un solo dibujo): si hace falta, crea `ic_wifi_arcos` y dibuja la raya en un `Canvas` con el progreso animado; debe coincidir con el ícono de Figma en el estado final. Sin librerías de animación nuevas.
-- **Reducir movimiento:** sin abanico, paralaje, bucles ni raya animada; cada vista en su estado final (la raya ya dibujada, la letra en la línea resaltada del diseño, el cronómetro en 1:24 fijo).
-- **Accesibilidad:** el texto de las pantallas no cambia; la letra animada y el cronómetro son decorativos (sin descripción para TalkBack) y no deben anunciar cambios cada segundo.
-- **Rendimiento:** valores animados leídos al dibujar (`graphicsLayer`, `drawBehind`); las filas de la letra no recomponen toda la pantalla cada 2 s.
+Criterios: lo que se pierde en la auditoría se arregla con `rememberSaveable` (con `Saver` si hace falta) o subiendo el estado al ViewModel, lo que ya use el código; el arrastre de la cola o del buscador de la barra pueden cancelarse al girar (no es obligatorio conservarlos). Una animación de entrada no se repite si el estado «ya se mostró» se guarda.
 
-`/speckit-plan`, `/speckit-tasks`, `/speckit-analyze`. Commit `docs(spec): 014 onboarding animado`. Detente y pide a Brian que pase Ponytail a **full**.
+## Parte C · Diseño horizontal
+1. **Reproduciendo:** carátula cuadrada a la izquierda (alto disponible menos márgenes), título, artista, barra, controles y acciones a la derecha. Cola y letras (capas del `PlayerSheet`) llenan el ancho; el deslizar para cerrar sigue igual.
+2. **Barra de navegación y mini tarjeta:** se quedan abajo, más bajas si hace falta; contenido con los márgenes de las barras del sistema y del recorte de pantalla (`WindowInsets`).
+3. **Listas, álbumes, Ajustes, Buscar, Inicio:** reutilizan su diseño; cuida que nada quede tapado, que el abecedario siga usable y que las carátulas de Inicio no se estiren.
+4. **Onboarding y permiso:** ilustración a un lado y texto + botones al otro, o con scroll si no cabe; los puntos y «Empezar» siempre visibles.
+5. **Fuera de alcance:** tabletas, plegables, `NavigationRail`, rediseñar el widget.
+No hay Figma horizontal: tú propones el diseño; yo lo reviso con tus capturas y, si hace falta, lo dibujo después en Figma.
 
-### Paso B6 · `/speckit-implement` (Ponytail full)
-Un commit por vista, `review-animations` antes de cada uno:
-1. `feat(onboarding)`: **Bienvenida** (abanico y paralaje).
-2. `feat(onboarding)`: **Letras** (línea activa y cronómetro).
-3. `feat(onboarding)`: **Sin conexión** (raya del wifi y tarjeta).
-- **Pruebas:** JUnit de las funciones puras (línea activa según el tiempo, texto del cronómetro, opacidad por distancia, progreso del abanico); Compose con el reloj de pruebas: la vista 2 cambia de línea con el tiempo y se detiene al dejar de ser la actual, la raya del wifi llega a su estado final, y con «reducir movimiento» las tres están en su estado final desde el primer cuadro.
-- **No rompas** «Omitir», «Siguiente», «Empezar», el deslizar horizontal entre vistas ni el paso a Permisos (DEC-18).
-- `design-critique` de las tres vistas, oscuras y claras, en estado final contra Figma.
-- Capturas: `t15-onboarding-1.png`, `t15-onboarding-2.png`, `t15-onboarding-3.png` (estado final; las animaciones las juzga Brian en el teléfono).
+## Parte D · Pruebas
+- Compose con `ActivityScenario.recreate()` (o `createAndroidComposeRule` + `recreate`) para cada estado que arregles: pestaña, texto de Buscar, hoja abierta, cola, letras, página del onboarding.
+- Una prueba de que la reproducción no se reinicia al recrear (mismo `mediaItemIndex` y posición que avanza).
+- JUnit para cualquier `Saver` nuevo.
+- Capturas en `ai/handoff/capturas/t16-*.png`: Reproduciendo, cola, letras, Biblioteca, Buscar, Ajustes y las 3 vistas del onboarding, en horizontal, oscuro; Reproduciendo y Biblioteca también en claro.
+- Corre las tres suites completas (unitarias, Compose, lint); reporta los números.
 
----
-## Parte C · Versión 1.0.1 (Ponytail full)
-- `versionName = "1.0.1"`, `versionCode = 2`.
-- `./gradlew :app:assembleRelease`; copia a `Rola-1.0.1.apk` como la 1.0.0; verifica firma, que no sea depurable y calcula la **suma SHA-256** y la huella del certificado (debe ser la misma de la 1.0.0: `c90439e5…a305b1`; si es otra, **detente y avisa**).
-- `docs/release/v1.0.1.md` (notas: onboarding animado, arreglo del deslizar de la carátula ya incluido en 1.0.0 no se repite; di solo lo nuevo), sección «Instalar» del README con la versión, suma y enlace del release `v1.0.1`, y una línea nueva en «Estado» si hay algo real que decir. Actualiza `ai/handoff/release/` si cambias algo ahí.
-- Pasada corta en el emulador con la versión firmada: onboarding completo (desinstala antes para que aparezca), reproducir, widget.
-- Commits: `build(release): versión 1.0.1`, `docs: notas de la versión 1.0.1`.
-- **No mezcles en `main`, no crees etiquetas ni publiques.** Deja en el reporte los comandos para Brian (mismos que la 1.0.0 con `v1.0.1`, `Rola-1.0.1.apk` y `docs/release/v1.0.1.md`) y recuérdale **no recompilar** antes de publicar.
+## Parte E · Versión 1.0.2 (última)
+- `versionName` 1.0.2, `versionCode` 3, `Rola-1.0.2.apk`. Comprueba que la huella del certificado sea `c90439e5…a305b1`; si no, **detente**.
+- `docs/release/v1.0.2.md` solo con lo nuevo; README: Instalar, Estado y conteos de pruebas.
+- Commits: `build(release): versión 1.0.2` y `docs: notas de la versión 1.0.2`. **No** mezcles a `main`, no etiquetes, no publiques: deja los comandos para Brian. Calcula la suma del APK final y no recompiles después.
 
----
-## Paso final · Comprobaciones y reporte
-- `./gradlew :app:assembleDebug :app:assemblePerfil :app:assembleRelease :app:testDebugUnitTest :app:lintDebug` y todas las pruebas de Compose tras el último cambio (si el emulador se cae por falta de espacio, dilo y córrelas por partes).
-- `/ponytail:ponytail-review`, `git log` sin autoría de IA, push a `origin development`. Reporte con valores finales por animación, suma y huella, comandos para Brian y estado «esperando revisión».
+## Parte F · El repositorio sin rastro del trabajo asistido (al final, después del reporte)
+Brian quiere que el repositorio público no muestre el método de trabajo. **El grafo se queda en el repositorio**; lo demás sigue en su disco, pero git deja de rastrearlo. **No borres nada del disco.**
+1. Escribe primero el reporte completo y cambia el estado de `siguiente.md`.
+2. **Grafo:** `git mv ai/context/knowledge-graph.json docs/knowledge-graph.json`. La sesión de diseño ya lo dejó limpio (versión 1.23.0): no edites su contenido.
+3. **Dejan de rastrearse** con `git rm -r --cached`: el resto de `ai/`, `CLAUDE.md`, `.claude/`, `.specify/`, `specs/` y `.githooks/`. Lístalos en `.git/info/exclude` (no en `.gitignore`, que es público y los nombraría) y quita de `.gitignore` las líneas de `.claude/`. Comprueba con `test -e` que todo sigue en el disco y que `git config core.hooksPath` sigue en `.githooks`.
+4. **README y `docs/`:** quita la sección «Cómo se construyó» del README y cualquier enlace a lo que dejó de rastrearse. Si un documento enlazaba a `specs/`, apúntalo al grafo o quita el enlace. En el README, la línea del grafo pasa a ser «Decisiones de diseño: `docs/knowledge-graph.json`».
+5. **Comprobación:** `git grep -i -n "claude\|ponytail\|spec kit\|speckit\|sesión de diseño\|handoff\|asistid\|\bIA\b"` debe salir vacío (fuera de `docs/knowledge-graph.json` solo puede quedar un falso positivo que expliques en el reporte). Corre `assembleDebug` para confirmar que nada dependía de esos archivos.
+6. Commit `chore: documentación del repositorio sin archivos de trabajo locales`, push a `origin development`.
+7. PR: `gh pr create --base main --head development --title "Rola 1.0.2: rotación"`, con un cuerpo corto (rotación y versión 1.0.2), **sin** pie «Generated with» ni menciones de herramientas. **No lo fusiones.** En el reporte deja el enlace y los comandos de publicación: `gh pr merge --merge`, `git switch main`, `git pull`, la etiqueta `v1.0.2` sobre `main` y `gh release create`.
+8. El historial anterior y las etiquetas `v1.0.0` y `v1.0.1` conservan esos archivos. No lo reescribas.
+9. Desde ahora tu `CLAUDE.md` local debe apuntar al grafo en `docs/knowledge-graph.json`: actualízalo (ya no se sube).
+
+## Commits y reporte
+Un commit atómico por cambio (`fix(...)`, `feat(player)`, `test(...)`, `docs(spec)`), sin líneas de autoría de IA. Reporte en `ai/handoff/reporte.md` (escríbelo antes de la Parte F) con: tabla de la auditoría, qué se arregló, diseño horizontal (por qué), pruebas y números, APK (tamaño, SHA-256, huella), qué no pudiste probar y los comandos de publicación.

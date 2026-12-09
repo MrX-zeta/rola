@@ -141,3 +141,10 @@ Lo que necesita una decisión del dueño o revisión humana. Cuando se resuelva,
 - **Pendiente de Brian:** `/review-animations` sobre las tres vistas del onboarding y sentirlas en el Redmi con `perfil`.
 - **Para la sesión de diseño:** DEC-28 `onboarding_animado` con los valores de Figma (±10°, opacidad lejana 0.4); diferencias previas con Figma en la vista 2 (línea activa 24 sp contra 26; «una vez más» en claro) y el borde del interruptor en claro.
 - Los conteos de pruebas del README no incluyen las nuevas de esta tarea.
+
+
+### Revisión de la tarea 15 (sesión de diseño, 2026-12-09)
+- **Aprobada.** Pruebas de las animaciones y de reducir movimiento, versión 1.0.1 con la misma huella de certificado que la 1.0.0. La v1.0.0 ya está publicada.
+- **Pendiente de Brian:** publicar la 1.0.1 (o esperar a la 1.0.2 de la tarea 16 y publicar solo esa); `/review-animations` sobre el onboarding.
+- **Figma:** bajar la línea activa de la vista 2 a 24 sp (la app es la correcta). Los otros dos detalles claros son menores.
+- Los conteos de pruebas del README se actualizan en la tarea 16.
