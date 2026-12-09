@@ -12,6 +12,7 @@ import androidx.compose.foundation.lazy.grid.itemsIndexed
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.luis.rola.core.designsystem.enHorizontal
 import com.luis.rola.core.data.Album
 import com.luis.rola.core.designsystem.RolaSpacing
 
@@ -26,7 +27,7 @@ fun AlbumsTab(
     contentPadding: PaddingValues = PaddingValues(),
 ) {
     LazyVerticalGrid(
-        GridCells.Fixed(2),
+        GridCells.Fixed(if (enHorizontal()) 4 else 2), // acostado, cuatro: dos llenarían la pantalla con una portada (DEC-38)
         Modifier.fillMaxSize(),
         state = state,
         contentPadding = PaddingValues(

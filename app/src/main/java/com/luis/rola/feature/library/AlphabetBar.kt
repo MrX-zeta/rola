@@ -4,8 +4,10 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.gestures.detectVerticalDragGestures
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
@@ -23,7 +25,10 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.coerceIn
+import androidx.compose.ui.zIndex
 import androidx.compose.ui.unit.dp
+import kotlin.math.ceil
 import com.luis.rola.R
 import com.luis.rola.core.data.Song
 import com.luis.rola.core.data.TitleOrder
@@ -59,16 +64,20 @@ fun AlphabetBar(
 ) {
     val letras = if (reversed) LETRAS_INVERSAS else LETRAS
     val res = LocalResources.current
+    val descripcion = stringResource(R.string.abecedario)
+    BoxWithConstraints(modifier) {
+    // Si no caben las 27 letras (en horizontal, DEC-38), cada una mide lo que quepa y solo se escribe una de cada [paso]; las demás son un punto.
+    val alto = if (constraints.hasBoundedHeight) ((maxHeight - 8.dp) / letras.size).coerceIn(1.dp, ALTO_LETRA) else ALTO_LETRA
+    val paso = ceil(ALTO_LETRA / alto).toInt()
     val salto = rememberUpdatedState { y: Float, altoPx: Float ->
         letras.getOrNull((y / altoPx).toInt())?.let(firstIndex::get)?.let(onJump)
     }
-    val descripcion = stringResource(R.string.abecedario)
     Column(
-        modifier
+        Modifier
             .width(32.dp) // más ancho que las letras para tocarlo; sin tapar las casillas
             .padding(vertical = 4.dp)
-            .pointerInput(Unit) { detectTapGestures { salto.value(it.y, ALTO_LETRA.toPx()) } }
-            .pointerInput(Unit) { detectVerticalDragGestures { c, _ -> salto.value(c.position.y, ALTO_LETRA.toPx()) } }
+            .pointerInput(alto) { detectTapGestures { salto.value(it.y, alto.toPx()) } }
+            .pointerInput(alto) { detectVerticalDragGestures { c, _ -> salto.value(c.position.y, alto.toPx()) } }
             .clearAndSetSemantics {
                 contentDescription = descripcion
                 customActions = letras.filter { it in firstIndex }.map { l ->
@@ -77,14 +86,21 @@ fun AlphabetBar(
             },
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        letras.forEach { l ->
+        letras.forEachIndexed { i, l ->
             val activa = l == active
-            Box(
-                Modifier
-                    .size(width = 18.dp, height = ALTO_LETRA)
-                    .then(if (activa) Modifier.background(RolaTheme.colors.accent, CircleShape) else Modifier),
-                contentAlignment = Alignment.Center,
-            ) {
+            val punto = i % paso != 0 && !activa
+            Box(Modifier.size(width = 18.dp, height = alto).zIndex(if (punto) 0f else 1f), contentAlignment = Alignment.Center) {
+                if (punto) {
+                    Box(Modifier.size(3.dp).background(MaterialTheme.colorScheme.outline, CircleShape))
+                    return@Box
+                }
+                // Alto completo aunque la casilla sea más baja: la letra sobresale sobre los puntos vecinos.
+                Box(
+                    Modifier
+                        .requiredSize(width = 18.dp, height = ALTO_LETRA)
+                        .then(if (activa) Modifier.background(RolaTheme.colors.accent, CircleShape) else Modifier),
+                    contentAlignment = Alignment.Center,
+                ) {
                 Text(
                     l,
                     style = MaterialTheme.typography.labelSmall.copy(fontWeight = if (activa) FontWeight.SemiBold else FontWeight.Medium),
@@ -94,7 +110,9 @@ fun AlphabetBar(
                         else -> MaterialTheme.colorScheme.outline
                     },
                 )
+                }
             }
         }
+    }
     }
 }
