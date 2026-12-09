@@ -65,6 +65,7 @@ import com.luis.rola.R
 import com.luis.rola.core.data.SearchResults
 import com.luis.rola.core.data.Song
 import com.luis.rola.core.designsystem.RolaSpacing
+import com.luis.rola.core.designsystem.enHorizontal
 import com.luis.rola.core.designsystem.elevado
 import com.luis.rola.core.designsystem.hundido
 import com.luis.rola.core.designsystem.pill
@@ -107,13 +108,24 @@ fun SearchScreen(
     val visibles = results.takeIf { query.isNotBlank() }
     val reloj = rememberRelojCascada(listo = visibles?.isEmpty == false) // solo los primeros resultados
     Column(Modifier.fillMaxSize().statusBarsPadding()) {
-        Text(
-            stringResource(R.string.nav_buscar),
-            style = MaterialTheme.typography.headlineMedium,
-            color = MaterialTheme.colorScheme.onSurface,
-            modifier = Modifier.padding(horizontal = RolaSpacing.lg, vertical = RolaSpacing.lg).semantics { heading() },
-        )
-        SearchField(query, onQuery, foco)
+        val titulo = @Composable {
+            Text(
+                stringResource(R.string.nav_buscar),
+                style = MaterialTheme.typography.headlineMedium,
+                color = MaterialTheme.colorScheme.onSurface,
+                modifier = Modifier.padding(horizontal = RolaSpacing.lg, vertical = RolaSpacing.lg).semantics { heading() },
+            )
+        }
+        // Acostado falta alto: título y campo en una fila (DEC-38).
+        if (enHorizontal()) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                titulo()
+                SearchField(query, onQuery, foco, Modifier.weight(1f))
+            }
+        } else {
+            titulo()
+            SearchField(query, onQuery, foco)
+        }
         when {
             query.isBlank() && recents.isNotEmpty() -> Recents(recents, abajo, onPlay, onRemoveRecent, onClearRecents, currentId)
             visibles == null -> {}
@@ -252,13 +264,13 @@ private fun highlighted(text: String, match: IntRange): AnnotatedString {
 
 /** Campo hundido (Figma 35:1307) con lupa y «Borrar búsqueda». */
 @Composable
-private fun SearchField(query: String, onQuery: (String) -> Unit, foco: FocusRequester) {
+private fun SearchField(query: String, onQuery: (String) -> Unit, foco: FocusRequester, modifier: Modifier = Modifier) {
     val c = MaterialTheme.colorScheme
     val focos = LocalFocusManager.current
     val forma = MaterialTheme.shapes.pill
     val ayuda = stringResource(R.string.buscar_ayuda)
     Row(
-        Modifier
+        modifier
             .padding(start = RolaSpacing.lg, end = RolaSpacing.lg, top = RolaSpacing.xxs, bottom = RolaSpacing.xs)
             .fillMaxWidth()
             .heightIn(min = 56.dp)
