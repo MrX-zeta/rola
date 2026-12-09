@@ -1,5 +1,15 @@
 package com.luis.rola
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.ui.Modifier
 import android.graphics.Color
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -42,8 +52,15 @@ class MainActivity : ComponentActivity() {
                 enableEdgeToEdge(statusBarStyle = barras, navigationBarStyle = barras)
             }
             RolaTheme(oscuro) {
-                OnboardingGate(completado.value, onComplete = { lifecycleScope.launch { container.preferences.completeOnboarding() } }) {
-                    MusicPermissionGate { RolaNavHost(container) }
+                // En horizontal, nada bajo el recorte de la cámara ni la barra lateral del sistema (DEC-38). Se consumen
+                // aquí, así los márgenes de las pantallas no los suman otra vez.
+                Box(
+                    Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)
+                        .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal)),
+                ) {
+                    OnboardingGate(completado.value, onComplete = { lifecycleScope.launch { container.preferences.completeOnboarding() } }) {
+                        MusicPermissionGate { RolaNavHost(container) }
+                    }
                 }
             }
         }

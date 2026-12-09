@@ -79,7 +79,10 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import com.luis.rola.core.designsystem.enHorizontal
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -668,19 +671,29 @@ fun RolaNavHost(container: AppContainer) {
                 LegalScreen(doc, onBack = { nav.popBackStack() }, contentPadding = PaddingValues(bottom = abajo))
             }
         }
-        Column(
-            Modifier
-                .align(Alignment.BottomCenter)
-                .fillMaxWidth()
-                .onSizeChanged { abajoPx = it.height } // con sus márgenes: lo que de verdad tapa
-                .background(Brush.verticalGradient(0f to Color.Transparent, 0.45f to fondo.copy(alpha = 0.92f), 1f to fondo))
-                .navigationBarsPadding()
-                .padding(start = RolaSpacing.md, end = RolaSpacing.md, top = RolaSpacing.xs, bottom = RolaSpacing.sm),
-            horizontalAlignment = Alignment.CenterHorizontally,
-        ) {
-            MiniPlayer(playerState, player::togglePlayPause, player::next, onPrevious = player::previous, sheet = sheet)
-            // La pestaña activa vuelve a su raíz.
-            RolaNavBar(pestana, onSelect = { d -> if (d.ruta == pestana) nav.popBackStack(d.ruta, inclusive = false) else irA(d) })
+        val barra = Modifier
+            .align(Alignment.BottomCenter)
+            .fillMaxWidth()
+            .onSizeChanged { abajoPx = it.height } // con sus márgenes: lo que de verdad tapa
+            .background(Brush.verticalGradient(0f to Color.Transparent, 0.45f to fondo.copy(alpha = 0.92f), 1f to fondo))
+            .navigationBarsPadding()
+            .padding(start = RolaSpacing.md, end = RolaSpacing.md, top = RolaSpacing.xs, bottom = RolaSpacing.sm)
+        val mini = @Composable { m: Modifier ->
+            MiniPlayer(playerState, player::togglePlayPause, player::next, m, onPrevious = player::previous, sheet = sheet)
+        }
+        // La pestaña activa vuelve a su raíz.
+        val pildora = @Composable { RolaNavBar(pestana, onSelect = { d -> if (d.ruta == pestana) nav.popBackStack(d.ruta, inclusive = false) else irA(d) }) }
+        if (enHorizontal()) {
+            // Acostado sobra ancho y falta alto: tarjeta y píldora en una fila (DEC-38); sin canción, la píldora queda al centro.
+            Row(barra, Arrangement.spacedBy(RolaSpacing.md, Alignment.CenterHorizontally), Alignment.CenterVertically) {
+                mini(Modifier.weight(1f, fill = false))
+                pildora()
+            }
+        } else {
+            Column(barra, horizontalAlignment = Alignment.CenterHorizontally) {
+                mini(Modifier)
+                pildora()
+            }
         }
         val song = playerState.current
         if (sheet.visible && song != null) {
