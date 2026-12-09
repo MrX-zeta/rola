@@ -1,5 +1,10 @@
 package com.luis.rola.feature.onboarding
 
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import com.luis.rola.core.designsystem.enHorizontal
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.tween
@@ -89,12 +94,27 @@ fun OnboardingScreen(onFinish: () -> Unit, modifier: Modifier = Modifier) {
         HorizontalPager(pager, Modifier.weight(1f)) { pagina ->
             Pagina(pagina, pager, reduce, activa = aLaVista && pager.settledPage == pagina)
         }
-        Column(
-            Modifier.padding(start = RolaSpacing.xl, end = RolaSpacing.xl, top = RolaSpacing.xxl, bottom = RolaSpacing.xxl + RolaSpacing.xs),
-            verticalArrangement = Arrangement.spacedBy(28.dp),
-        ) {
-            Indicador(pager)
-            BotonPrincipal(if (ultima) R.string.empezar else R.string.siguiente, { if (ultima) onFinish() else ir(pager.currentPage + 1) })
+        val boton = @Composable { m: Modifier ->
+            BotonPrincipal(if (ultima) R.string.empezar else R.string.siguiente, { if (ultima) onFinish() else ir(pager.currentPage + 1) }, m)
+        }
+        if (enHorizontal()) {
+            // Acostado (DEC-38): puntos y botón en una fila, siempre a la vista.
+            Row(
+                Modifier.fillMaxWidth().padding(horizontal = RolaSpacing.xl, vertical = RolaSpacing.md),
+                Arrangement.SpaceBetween,
+                Alignment.CenterVertically,
+            ) {
+                Indicador(pager)
+                boton(Modifier.width(320.dp))
+            }
+        } else {
+            Column(
+                Modifier.padding(start = RolaSpacing.xl, end = RolaSpacing.xl, top = RolaSpacing.xxl, bottom = RolaSpacing.xxl + RolaSpacing.xs),
+                verticalArrangement = Arrangement.spacedBy(28.dp),
+            ) {
+                Indicador(pager)
+                boton(Modifier)
+            }
         }
     }
 }
@@ -108,18 +128,18 @@ private fun Pagina(pagina: Int, pager: PagerState, reduce: Boolean, activa: Bool
     )[pagina]
     // Cuánto se aleja esta página del centro: 0 = en su lugar, ±1 = una página de lado.
     val desplazamiento = { (pager.currentPage - pagina) + pager.currentPageOffsetFraction }
-    Column(
-        Modifier.fillMaxSize().graphicsLayer {
-            // Reducir movimiento: la página no se desliza; contrarresta al pager y solo se funde (FR-015).
-            if (reduce) {
-                val d = desplazamiento()
-                translationX = d * size.width
-                alpha = 1f - abs(d).coerceAtMost(1f)
-            }
-        },
-    ) {
+    val horizontal = enHorizontal()
+    val marco = Modifier.fillMaxSize().graphicsLayer {
+        // Reducir movimiento: la página no se desliza; contrarresta al pager y solo se funde (FR-015).
+        if (reduce) {
+            val d = desplazamiento()
+            translationX = d * size.width
+            alpha = 1f - abs(d).coerceAtMost(1f)
+        }
+    }
+    val ilustracion = @Composable { m: Modifier ->
         Box(
-            Modifier.weight(1f).fillMaxWidth().testTag("ilustracion-$pagina").graphicsLayer {
+            m.testTag("ilustracion-$pagina").graphicsLayer {
                 if (!reduce) {
                     val d = abs(desplazamiento()).coerceAtMost(1f)
                     scaleX = 1f - .06f * d
@@ -135,9 +155,23 @@ private fun Pagina(pagina: Int, pager: PagerState, reduce: Boolean, activa: Bool
                 else -> AjustarAlto(Modifier.fillMaxSize()) { SinConexion(activa, reduce) }
             }
         }
-        Column(Modifier.padding(horizontal = RolaSpacing.xl), verticalArrangement = Arrangement.spacedBy(RolaSpacing.sm)) {
+    }
+    val texto = @Composable { m: Modifier ->
+        Column(m.padding(horizontal = RolaSpacing.xl), verticalArrangement = Arrangement.spacedBy(RolaSpacing.sm)) {
             Text(stringResource(titulo), style = MaterialTheme.typography.headlineLarge, color = MaterialTheme.colorScheme.onSurface)
             Text(stringResource(cuerpo), style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+    }
+    if (horizontal) {
+        // Acostado (DEC-38): ilustración a un lado y texto al otro; el texto se desplaza si no cabe.
+        Row(marco, verticalAlignment = Alignment.CenterVertically) {
+            ilustracion(Modifier.weight(1f).fillMaxHeight())
+            texto(Modifier.weight(1f).verticalScroll(rememberScrollState()))
+        }
+    } else {
+        Column(marco) {
+            ilustracion(Modifier.weight(1f).fillMaxWidth())
+            texto(Modifier)
         }
     }
 }
