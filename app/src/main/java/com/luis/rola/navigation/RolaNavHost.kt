@@ -53,6 +53,7 @@ import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarResult
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.Saver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.platform.LocalResources
 import com.luis.rola.core.data.Song
@@ -78,7 +79,10 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import com.luis.rola.core.designsystem.enHorizontal
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -146,10 +150,12 @@ fun RolaNavHost(container: AppContainer) {
     val player = container.player
     val playerState by player.state.collectAsStateWithLifecycle()
     // Antes del primer destino la ruta es null: se asume el de arranque para no animar al abrir.
-    val ruta = nav.currentBackStackEntryAsState().value?.destination?.route ?: Destino.Inicio.ruta
+    val rutaReal = nav.currentBackStackEntryAsState().value?.destination?.route
+    val ruta = rutaReal ?: Destino.Inicio.ruta
     val enBiblioteca = ruta == Destino.Biblioteca.ruta
     // Pestaña dueña de la pila: las listas, álbumes y artistas son hijos de la pestaña desde la que se abrieron (DEC-03).
-    val enRaiz = Destino.entries.any { it.ruta == ruta }
+    // Sin ruta todavía (al recrear tras girar) manda la guardada: si no, Inicio la pisaba (DEC-38).
+    val enRaiz = rutaReal != null && Destino.entries.any { it.ruta == ruta }
     var ultima by rememberSaveable { mutableStateOf(ruta) }
     val pestana = if (enRaiz) ruta else ultima
     SideEffect { ultima = pestana }
@@ -235,9 +241,9 @@ fun RolaNavHost(container: AppContainer) {
     }
 
     // Menú de opciones (DEC-07): elegir lista, crear lista y borrar del dispositivo.
-    var eligiendo by remember { mutableStateOf<ParaLista?>(null) }
+    var eligiendo by rememberSaveable(stateSaver = ParaLista.Saver) { mutableStateOf<ParaLista?>(null) }
     var creando by rememberSaveable { mutableStateOf(false) }
-    var paraAgregar by remember { mutableStateOf<ParaLista?>(null) }
+    var paraAgregar by rememberSaveable(stateSaver = ParaLista.Saver) { mutableStateOf<ParaLista?>(null) }
     var borrandoId by rememberSaveable { mutableStateOf<Long?>(null) }
     var borrandoTitulo by rememberSaveable { mutableStateOf("") }
     // ⋮ de una lista (FR-038): la que se renombra o se va a borrar (id y nombre).
@@ -665,19 +671,29 @@ fun RolaNavHost(container: AppContainer) {
                 LegalScreen(doc, onBack = { nav.popBackStack() }, contentPadding = PaddingValues(bottom = abajo))
             }
         }
-        Column(
-            Modifier
-                .align(Alignment.BottomCenter)
-                .fillMaxWidth()
-                .onSizeChanged { abajoPx = it.height } // con sus márgenes: lo que de verdad tapa
-                .background(Brush.verticalGradient(0f to Color.Transparent, 0.45f to fondo.copy(alpha = 0.92f), 1f to fondo))
-                .navigationBarsPadding()
-                .padding(start = RolaSpacing.md, end = RolaSpacing.md, top = RolaSpacing.xs, bottom = RolaSpacing.sm),
-            horizontalAlignment = Alignment.CenterHorizontally,
-        ) {
-            MiniPlayer(playerState, player::togglePlayPause, player::next, onPrevious = player::previous, sheet = sheet)
-            // La pestaña activa vuelve a su raíz.
-            RolaNavBar(pestana, onSelect = { d -> if (d.ruta == pestana) nav.popBackStack(d.ruta, inclusive = false) else irA(d) })
+        val barra = Modifier
+            .align(Alignment.BottomCenter)
+            .fillMaxWidth()
+            .onSizeChanged { abajoPx = it.height } // con sus márgenes: lo que de verdad tapa
+            .background(Brush.verticalGradient(0f to Color.Transparent, 0.45f to fondo.copy(alpha = 0.92f), 1f to fondo))
+            .navigationBarsPadding()
+            .padding(start = RolaSpacing.md, end = RolaSpacing.md, top = RolaSpacing.xs, bottom = RolaSpacing.sm)
+        val mini = @Composable { m: Modifier ->
+            MiniPlayer(playerState, player::togglePlayPause, player::next, m, onPrevious = player::previous, sheet = sheet)
+        }
+        // La pestaña activa vuelve a su raíz.
+        val pildora = @Composable { RolaNavBar(pestana, onSelect = { d -> if (d.ruta == pestana) nav.popBackStack(d.ruta, inclusive = false) else irA(d) }) }
+        if (enHorizontal()) {
+            // Acostado sobra ancho y falta alto: tarjeta y píldora en una fila (DEC-38); sin canción, la píldora queda al centro.
+            Row(barra, Arrangement.spacedBy(RolaSpacing.md, Alignment.CenterHorizontally), Alignment.CenterVertically) {
+                mini(Modifier.weight(1f, fill = false))
+                pildora()
+            }
+        } else {
+            Column(barra, horizontalAlignment = Alignment.CenterHorizontally) {
+                mini(Modifier)
+                pildora()
+            }
         }
         val song = playerState.current
         if (sheet.visible && song != null) {
@@ -957,7 +973,15 @@ private fun salidaCapa(reduce: Boolean) = if (reduce) {
 }
 
 /** Lo que se va a añadir a una lista; [detalle] va debajo del título de SCR-55. [grupo]: álbum o artista (el aviso cuenta). */
-private class ParaLista(val ids: List<Long>, val detalle: String, val grupo: Boolean = false)
+internal data class ParaLista(val ids: List<Long>, val detalle: String, val grupo: Boolean = false) {
+    companion object {
+        /** Sobrevive al giro (DEC-38); sin hoja (`null`) no se guarda nada. */
+        val Saver = Saver<ParaLista?, List<Any>>(
+            save = { p -> p?.let { listOf(it.ids.toLongArray(), it.detalle, it.grupo) } },
+            restore = { ParaLista((it[0] as LongArray).toList(), it[1] as String, it[2] as Boolean) },
+        )
+    }
+}
 
 private const val RUTA_LISTA = "lista"
 private const val RUTA_AJUSTES = "ajustes"

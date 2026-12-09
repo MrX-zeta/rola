@@ -54,7 +54,3 @@ secrets.properties
 Thumbs.db
 desktop.ini
 ehthumbs.db
-
-# --- Herramientas de IA (solo lo local de cada máquina) ---
-.claude/settings.local.json
-.claude/worktrees/

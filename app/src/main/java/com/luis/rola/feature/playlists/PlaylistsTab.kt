@@ -28,7 +28,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -112,7 +112,7 @@ enum class PlaylistAction { Rename, Delete }
 /** ⋮ de una lista del usuario (Figma 32:1128 y 34:1345): renombrar y borrar (FR-038). Favoritas no lo lleva. */
 @Composable
 fun PlaylistMenuButton(name: String, onAction: (PlaylistAction) -> Unit, tint: Color = MaterialTheme.colorScheme.onSurfaceVariant) {
-    var abierto by remember { mutableStateOf(false) }
+    var abierto by rememberSaveable { mutableStateOf(false) }
     Box {
         IconButton({ abierto = true }) {
             Icon(painterResource(R.drawable.ic_more_vert), stringResource(R.string.opciones_de, name), tint = tint)

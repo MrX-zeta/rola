@@ -53,6 +53,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
 import androidx.compose.foundation.horizontalScroll
@@ -78,6 +79,7 @@ import com.luis.rola.core.data.Song
 import com.luis.rola.core.designsystem.LocalReduceMotion
 import com.luis.rola.core.designsystem.filaAnimada
 import com.luis.rola.core.designsystem.RolaMotion
+import com.luis.rola.core.designsystem.enHorizontal
 import com.luis.rola.core.designsystem.RolaSpacing
 import com.luis.rola.core.designsystem.RolaTheme
 import com.luis.rola.core.designsystem.esqueleto
@@ -166,19 +168,33 @@ fun LibraryScreen(
     val scope = rememberCoroutineScope()
     var ordenando by rememberSaveable { mutableStateOf(false) }
     Column(Modifier.fillMaxSize().statusBarsPadding()) {
-        Text(
-            stringResource(R.string.nav_biblioteca),
-            style = MaterialTheme.typography.headlineMedium,
-            color = c.onSurface,
-            modifier = Modifier.padding(horizontal = RolaSpacing.lg, vertical = RolaSpacing.lg),
-        )
-        Row(
-            Modifier
-                .horizontalScroll(rememberScrollState())
-                .padding(start = RolaSpacing.lg, end = RolaSpacing.lg, top = RolaSpacing.xxs, bottom = RolaSpacing.xs),
-            horizontalArrangement = Arrangement.spacedBy(RolaSpacing.xs),
-        ) {
-            LibraryTab.entries.forEach { t -> Chip(t.label, pestana == t, t.tag) { pestana = t } }
+        val titulo = @Composable {
+            Text(
+                stringResource(R.string.nav_biblioteca),
+                style = MaterialTheme.typography.headlineMedium,
+                color = c.onSurface,
+                modifier = Modifier.padding(horizontal = RolaSpacing.lg, vertical = RolaSpacing.lg),
+            )
+        }
+        val chips = @Composable {
+            Row(
+                Modifier
+                    .horizontalScroll(rememberScrollState())
+                    .padding(start = RolaSpacing.lg, end = RolaSpacing.lg, top = RolaSpacing.xxs, bottom = RolaSpacing.xs),
+                horizontalArrangement = Arrangement.spacedBy(RolaSpacing.xs),
+            ) {
+                LibraryTab.entries.forEach { t -> Chip(t.label, pestana == t, t.tag) { pestana = t } }
+            }
+        }
+        // Acostado falta alto: título y chips en una fila (DEC-38).
+        if (enHorizontal()) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                titulo()
+                chips()
+            }
+        } else {
+            titulo()
+            chips()
         }
         val desplaza = with(LocalDensity.current) { RolaMotion.CHIPS_DESPLAZA_DP.dp.roundToPx() }
         AnimatedContent(
@@ -211,6 +227,7 @@ fun LibraryScreen(
                     remember(albums) { firstIndexBySection(albums) { TitleOrder.sectionOf(it.name.orEmpty()) } },
                     { albums.getOrNull(cuadricula.firstVisibleItemIndex)?.let { TitleOrder.sectionOf(it.name.orEmpty()) } },
                     { i -> scope.launch { cuadricula.scrollToItem(i) } },
+                    abajo = contentPadding.calculateBottomPadding(),
                 ) { AlbumsTab(albums, cuadricula, onOpenAlbum, { primera }, reloj, contentPadding) }
             }
             pestanaVista == LibraryTab.Artistas -> if (artists == null) {
@@ -220,6 +237,7 @@ fun LibraryScreen(
                     remember(artists) { firstIndexBySection(artists) { TitleOrder.sectionOf(it.name.orEmpty()) } },
                     { artists.getOrNull(listaArtistas.firstVisibleItemIndex)?.let { TitleOrder.sectionOf(it.name.orEmpty()) } },
                     { i -> scope.launch { listaArtistas.scrollToItem(i) } },
+                    abajo = contentPadding.calculateBottomPadding(),
                 ) { ArtistsTab(artists, listaArtistas, onOpenArtist, { primera }, reloj, contentPadding) }
             }
             else -> Column { // AnimatedContent apila en un Box: el encabezado va arriba de la lista
@@ -242,6 +260,7 @@ fun LibraryScreen(
                     { songs.getOrNull(listaCanciones.firstVisibleItemIndex)?.let(sort::sectionOf) },
                     { i -> scope.launch { listaCanciones.scrollToItem(i) } },
                     reversed = !sort.ascending,
+                    abajo = contentPadding.calculateBottomPadding(),
                 ) {
                     LazyColumn(state = listaCanciones, contentPadding = contentPadding) {
                         itemsIndexed(songs, key = { _, s -> s.id }) { i, song ->
@@ -274,12 +293,13 @@ private fun ConAbecedario(
     activa: () -> String?,
     onJump: (Int) -> Unit,
     reversed: Boolean = false,
+    abajo: Dp = 0.dp, // lo que tapa la barra inferior: el abecedario termina encima
     content: @Composable () -> Unit,
 ) {
     val letra by remember(primeras) { derivedStateOf(activa) }
     Box(Modifier.fillMaxSize()) {
         content()
-        AlphabetBar(primeras, letra, onJump, Modifier.align(Alignment.TopEnd).padding(top = RolaSpacing.xl), reversed)
+        AlphabetBar(primeras, letra, onJump, Modifier.align(Alignment.TopEnd).padding(top = RolaSpacing.xl, bottom = abajo), reversed)
     }
 }
 

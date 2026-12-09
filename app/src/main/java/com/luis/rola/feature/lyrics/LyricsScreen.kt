@@ -22,6 +22,8 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
@@ -45,6 +47,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -67,6 +70,7 @@ import com.luis.rola.core.designsystem.RolaMotion
 import com.luis.rola.core.designsystem.RolaSpacing
 import com.luis.rola.core.designsystem.RolaTheme
 import com.luis.rola.core.designsystem.acento
+import com.luis.rola.core.designsystem.enHorizontal
 import com.luis.rola.core.designsystem.elevado
 import com.luis.rola.core.designsystem.pill
 import com.luis.rola.core.designsystem.lyricLine
@@ -139,7 +143,7 @@ fun LyricsScreen(
                 }
                 Spacer(Modifier.size(48.dp)) // lugar del ⋮ (FR-016)
             }
-            Box(Modifier.weight(1f).fillMaxWidth()) {
+            val lineas = @Composable { m: Modifier -> Box(m) {
                 if (ui is LyricsUiState.Searching) {
                     Column(Modifier.align(Alignment.Center), horizontalAlignment = Alignment.CenterHorizontally) {
                         CircularProgressIndicator(color = c.accent)
@@ -165,7 +169,8 @@ fun LyricsScreen(
                         Lines(ui.lyrics, position, c)
                     }
                 }
-            }
+            } }
+            val controles = @Composable {
             if (ui is LyricsUiState.Showing && !ui.lyrics.instrumental) {
                 val chip = c.contentVariant
                 Row(
@@ -190,6 +195,17 @@ fun LyricsScreen(
             Box(Modifier.fillMaxWidth().offset(y = (-20).dp), contentAlignment = Alignment.Center) {
                 PlayButton(state.isPlaying, c, onToggle, size = 56.dp)
             }
+            }
+            if (enHorizontal()) {
+                // Acostado (DEC-38): las líneas llenan el ancho que sobra y los controles van en una columna a la derecha.
+                Row(Modifier.weight(1f)) {
+                    lineas(Modifier.weight(1f).fillMaxHeight())
+                    Column(Modifier.width(360.dp).fillMaxHeight(), verticalArrangement = Arrangement.Bottom) { controles() }
+                }
+            } else {
+                lineas(Modifier.weight(1f).fillMaxWidth())
+                controles()
+            }
         }
     }
 }
@@ -204,8 +220,9 @@ private fun Lines(lyrics: SavedLyrics, position: State<Long>, c: CoverColors) {
         derivedStateOf { if (lyrics.lyrics.synced) activeLine(lines, position.value, lyrics.offsetMs) else -1 }
     }
     // Arrastrar a mano pausa el seguimiento; vuelve tras 4 s sin tocar (FR-011).
-    var siguiendo by remember { mutableStateOf(true) }
-    var ultimoArrastre by remember { mutableLongStateOf(0L) }
+    // Sobrevive al giro (DEC-38); si vuelve «sin seguir», la cuenta de la pausa empieza de nuevo.
+    var siguiendo by rememberSaveable { mutableStateOf(true) }
+    var ultimoArrastre by remember { mutableLongStateOf(if (siguiendo) 0L else System.nanoTime()) }
     LaunchedEffect(lista) {
         lista.interactionSource.interactions.collect {
             if (it is DragInteraction.Start) siguiendo = false

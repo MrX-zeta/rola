@@ -14,6 +14,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.unit.dp
 import com.luis.rola.core.designsystem.LocalReduceMotion
 import com.luis.rola.core.designsystem.RolaMotion
+import com.luis.rola.core.designsystem.rememberEntradaMostrada
 
 // Despliegue al entrar (DEC-28 pulido_2026_12.cascada): 7 escalones × 40 ms + 300 ms por fila = 580 ms en total.
 internal const val CASCADA_MS = (RolaMotion.CASCADA_FILAS - 1) * RolaMotion.CASCADA_ESCALON + RolaMotion.CASCADA_FILA
@@ -27,21 +28,31 @@ internal fun progresoCascada(k: Int, ms: Float): Float {
 
 /**
  * Reloj de la cascada: corre una vez cuando [listo] pasa a `true` y vuelve a su inicio si deja de estarlo.
- * Con «reducir movimiento» ya está al final.
+ * Con «reducir movimiento», o si ya se desplegó antes de girar (DEC-38), ya está al final.
  */
 @Composable
 fun rememberRelojCascada(listo: Boolean): Animatable<Float, AnimationVector1D> {
     val reduce = LocalReduceMotion.current
     val fin = CASCADA_MS.toFloat()
-    val reloj = remember { Animatable(if (reduce) fin else 0f) }
+    // shortcut: si se gira estando en otra pestaña, al volver a Inicio no hay cascada; distinguirlo pide guardar cuándo se guardó.
+    val entrada = rememberEntradaMostrada()
+    val reloj = remember { Animatable(if (reduce || entrada.alGirar) fin else 0f) }
     LaunchedEffect(listo, reduce) {
         when {
             reduce -> reloj.snapTo(fin)
+            listo && entrada.alGirar -> {
+                reloj.snapTo(fin)
+                entrada.marcar()
+            }
             listo -> {
+                entrada.marcar()
                 withFrameNanos {} // DEC-28 arranque_en_primer_cuadro
                 reloj.animateTo(fin, tween(CASCADA_MS, easing = LinearEasing))
             }
-            else -> reloj.snapTo(0f)
+            else -> {
+                reloj.snapTo(0f)
+                entrada.olvidar()
+            }
         }
     }
     return reloj

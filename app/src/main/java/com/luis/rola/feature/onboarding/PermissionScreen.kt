@@ -1,5 +1,7 @@
 package com.luis.rola.feature.onboarding
 
+import com.luis.rola.core.designsystem.enHorizontal
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
@@ -47,6 +49,48 @@ import com.luis.rola.core.designsystem.pill
 fun PermissionScreen(onAllow: () -> Unit) {
     val c = MaterialTheme.colorScheme
     val tarjeta = MaterialTheme.shapes.large
+    val textos = @Composable {
+        Column(verticalArrangement = Arrangement.spacedBy(RolaSpacing.sm)) {
+            Text(stringResource(R.string.permisos_titulo), style = MaterialTheme.typography.headlineLarge, color = c.onSurface)
+            Text(stringResource(R.string.permisos_cuerpo), style = MaterialTheme.typography.bodyLarge, color = c.onSurfaceVariant)
+        }
+    }
+    val detalle = @Composable {
+        Row(
+            Modifier.fillMaxWidth().elevado(tarjeta).background(c.surfaceContainer, tarjeta).padding(RolaSpacing.md),
+            horizontalArrangement = Arrangement.spacedBy(RolaSpacing.md),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Box(Modifier.size(44.dp).clip(CircleShape).background(c.primaryContainer), Alignment.Center) {
+                Icon(painterResource(R.drawable.ic_music_note), null, tint = c.onPrimaryContainer)
+            }
+            Column(Modifier.weight(1f)) {
+                Text(stringResource(R.string.permiso_musica), style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold), color = c.onSurface)
+                Text(stringResource(R.string.permiso_musica_detalle), style = MaterialTheme.typography.bodyMedium, color = c.onSurfaceVariant)
+            }
+        }
+        Row(horizontalArrangement = Arrangement.spacedBy(RolaSpacing.sm)) {
+            Icon(painterResource(R.drawable.ic_check), null, tint = c.onSurfaceVariant, modifier = Modifier.size(20.dp))
+            Text(stringResource(R.string.nota_privacidad), style = MaterialTheme.typography.bodyMedium, color = c.onSurfaceVariant)
+        }
+    }
+    if (enHorizontal()) {
+        // Acostado (DEC-38): logo y texto a la izquierda; tarjeta, nota y botón a la derecha, el botón siempre a la vista.
+        Row(Modifier.fillMaxSize().background(c.background).systemBarsPadding()) {
+            Column(Modifier.weight(1f).fillMaxHeight().verticalScroll(rememberScrollState())) {
+                RolaLogo()
+                Column(Modifier.padding(start = RolaSpacing.xl, end = RolaSpacing.xl, top = RolaSpacing.md)) { textos() }
+            }
+            Column(Modifier.weight(1f).fillMaxHeight().padding(end = RolaSpacing.xl, top = RolaSpacing.md, bottom = RolaSpacing.md)) {
+                Column(
+                    Modifier.weight(1f).verticalScroll(rememberScrollState()),
+                    verticalArrangement = Arrangement.spacedBy(RolaSpacing.xl, Alignment.CenterVertically),
+                ) { detalle() }
+                BotonPrincipal(R.string.permitir_acceso, onAllow, Modifier.padding(top = RolaSpacing.md))
+            }
+        }
+        return
+    }
     Column(Modifier.fillMaxSize().background(c.background).systemBarsPadding()) {
         RolaLogo()
         Column(
@@ -54,27 +98,8 @@ fun PermissionScreen(onAllow: () -> Unit) {
                 .padding(start = RolaSpacing.xl, end = RolaSpacing.xl, top = RolaSpacing.xxl + RolaSpacing.xs),
             verticalArrangement = Arrangement.spacedBy(RolaSpacing.xl),
         ) {
-            Column(verticalArrangement = Arrangement.spacedBy(RolaSpacing.sm)) {
-                Text(stringResource(R.string.permisos_titulo), style = MaterialTheme.typography.headlineLarge, color = c.onSurface)
-                Text(stringResource(R.string.permisos_cuerpo), style = MaterialTheme.typography.bodyLarge, color = c.onSurfaceVariant)
-            }
-            Row(
-                Modifier.fillMaxWidth().elevado(tarjeta).background(c.surfaceContainer, tarjeta).padding(RolaSpacing.md),
-                horizontalArrangement = Arrangement.spacedBy(RolaSpacing.md),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Box(Modifier.size(44.dp).clip(CircleShape).background(c.primaryContainer), Alignment.Center) {
-                    Icon(painterResource(R.drawable.ic_music_note), null, tint = c.onPrimaryContainer)
-                }
-                Column(Modifier.weight(1f)) {
-                    Text(stringResource(R.string.permiso_musica), style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold), color = c.onSurface)
-                    Text(stringResource(R.string.permiso_musica_detalle), style = MaterialTheme.typography.bodyMedium, color = c.onSurfaceVariant)
-                }
-            }
-            Row(horizontalArrangement = Arrangement.spacedBy(RolaSpacing.sm)) {
-                Icon(painterResource(R.drawable.ic_check), null, tint = c.onSurfaceVariant, modifier = Modifier.size(20.dp))
-                Text(stringResource(R.string.nota_privacidad), style = MaterialTheme.typography.bodyMedium, color = c.onSurfaceVariant)
-            }
+            textos()
+            detalle()
         }
         BotonPrincipal(R.string.permitir_acceso, onAllow, Modifier.padding(start = RolaSpacing.xl, end = RolaSpacing.xl, top = RolaSpacing.xl, bottom = RolaSpacing.xxl + RolaSpacing.xs))
     }

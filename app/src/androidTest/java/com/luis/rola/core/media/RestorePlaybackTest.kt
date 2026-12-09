@@ -3,7 +3,6 @@ package com.luis.rola.core.media
 import android.Manifest
 import android.app.ActivityManager
 import android.content.ContentUris
-import android.content.ContentValues
 import android.content.Intent
 import android.os.Build
 import android.os.SystemClock
@@ -34,8 +33,6 @@ import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
-import java.nio.ByteBuffer
-import java.nio.ByteOrder
 
 /** DEC-31 de punta a punta: servicio, Room, DataStore y MediaStore reales, con audios propios. */
 class RestorePlaybackTest {
@@ -68,7 +65,7 @@ class RestorePlaybackTest {
         val permiso = if (Build.VERSION.SDK_INT >= 33) Manifest.permission.READ_MEDIA_AUDIO else Manifest.permission.READ_EXTERNAL_STORAGE
         instr.uiAutomation.grantRuntimePermission(app.packageName, permiso)
         container.preferences.completeOnboarding()
-        ids = List(4) { insertar(titulo(it + 1)) }
+        ids = List(4) { app.contentResolver.insertarWav(titulo(it + 1), segundos = 8) }
         val canciones = withTimeout(10_000) { container.songs.first { l -> l.map(Song::id).containsAll(ids) } }.associateBy { it.id }
         val p = container.player
         // Cola reordenada: 1 · 3 · 2 · 4, a la mitad de la primera, con repetir y en pausa.
@@ -187,31 +184,5 @@ class RestorePlaybackTest {
         espera("la siguiente") { p.state.value.current?.id == ids[2] }
         SystemClock.sleep(1_000)
         assertFalse(p.state.value.isPlaying)
-    }
-
-    /** WAV de 8 s en silencio, en Music/RolaPrueba. */
-    private fun insertar(titulo: String): Long {
-        val uri = app.contentResolver.insert(
-            Media.EXTERNAL_CONTENT_URI,
-            ContentValues().apply {
-                put(Media.DISPLAY_NAME, "$titulo.wav")
-                put(Media.MIME_TYPE, "audio/x-wav")
-                put(Media.RELATIVE_PATH, "Music/RolaPrueba")
-                put(Media.IS_PENDING, 1)
-            },
-        )!!
-        app.contentResolver.openOutputStream(uri)!!.use { it.write(wav()) }
-        app.contentResolver.update(uri, ContentValues().apply { put(Media.IS_PENDING, 0) }, null, null)
-        return ContentUris.parseId(uri)
-    }
-
-    private fun wav(): ByteArray {
-        val datos = 8_000 * 8
-        return ByteBuffer.allocate(44 + datos).order(ByteOrder.LITTLE_ENDIAN).apply {
-            put("RIFF".toByteArray()).putInt(36 + datos).put("WAVEfmt ".toByteArray())
-            putInt(16).putShort(1).putShort(1).putInt(8_000).putInt(8_000).putShort(1).putShort(8)
-            put("data".toByteArray()).putInt(datos)
-            put(ByteArray(datos) { 128.toByte() })
-        }.array()
     }
 }

@@ -134,6 +134,8 @@ Diagrama y claves de DataStore: [docs/bd/modelo-datos.md](docs/bd/modelo-datos.m
 
 <p align="center"><img src="docs/readme/widget.png" alt="Widget de Rola en 4×1" width="45%"></p>
 
+Decisiones de diseño: `docs/knowledge-graph.json`. Identidad (símbolo, ícono, paleta): [docs/marca](docs/marca/README.md).
+
 ---
 
 ## Privacidad y límites
@@ -156,17 +158,17 @@ Diagrama y claves de DataStore: [docs/bd/modelo-datos.md](docs/bd/modelo-datos.m
 
 ## Instalar (Android)
 
-Versión **1.0.1**. Descarga `Rola-1.0.1.apk` del release [`v1.0.1`](https://github.com/MrX-zeta/rola/releases/tag/v1.0.1) y verifícala antes de instalar:
+Versión **1.0.2**. Descarga `Rola-1.0.2.apk` del release [`v1.0.2`](https://github.com/MrX-zeta/rola/releases/tag/v1.0.2) y verifícala antes de instalar:
 
-- SHA-256 del APK: `31dd7d3739cac818304ab340611bdbbb4f513e08ab44f57fedc687dc65a9da91`
+- SHA-256 del APK: `d16ba950f7d147c65c865d5895517569f076c73b9bca84c54998cacb96b864bb`
 - Huella SHA-256 del certificado de firma: `c90439e5fc8e22039d5e27d39edf5c7f354e13392729fb41e3bf3a8730a305b1`
 
 ```powershell
-Get-FileHash Rola-1.0.1.apk -Algorithm SHA256
-apksigner verify --print-certs Rola-1.0.1.apk
+Get-FileHash Rola-1.0.2.apk -Algorithm SHA256
+apksigner verify --print-certs Rola-1.0.2.apk
 ```
 
-Requiere **Android 11 o superior** y pesa unos 11 MB. Si tienes una versión de prueba instalada con otra firma, desinstálala primero (se perderán sus datos). Más detalles en [`docs/release/v1.0.1.md`](docs/release/v1.0.1.md).
+Requiere **Android 11 o superior** y pesa unos 11 MB. Si tienes una versión de prueba instalada con otra firma, desinstálala primero (se perderán sus datos). Más detalles en [`docs/release/v1.0.2.md`](docs/release/v1.0.2.md).
 
 ---
 
@@ -193,8 +195,8 @@ git checkout development
 
 ## Pruebas
 
-- **Unitarias: 154** (JUnit: lógica de reproducción, búsqueda, letras y datos).
-- **Instrumentadas (Compose, Room y dispositivo): 150**, en un emulador.
+- **Unitarias: 163** (JUnit: lógica de reproducción, búsqueda, letras y datos).
+- **Instrumentadas (Compose, Room y dispositivo): 162**, en un emulador.
 - **Maestro:** 3 flujos de interfaz en [`.maestro/`](.maestro) (`recorrido`, `reproducir` y `biblioteca-oculta`), sobre la versión `debug`.
 
 ```bash
@@ -208,22 +210,11 @@ maestro test .maestro/recorrido.yaml
 
 ---
 
-## Cómo se construyó
-
-- **Diseño en Figma.**
-- **Una sesión de diseño (Claude)** mantiene el grafo de decisiones (`ai/context`) y escribe cada tarea (`ai/handoff`).
-- **Claude Code** implementa cada tarea con especificaciones de [Spec Kit](https://github.com/github/spec-kit) (`specs/`) y pruebas.
-- **Revisión humana** de lo marcado en [ai/handoff/revisiones-pendientes.md](ai/handoff/revisiones-pendientes.md).
-- La identidad (símbolo, ícono, paleta) está en [docs/marca](docs/marca/README.md).
-
-La IA asistió en el diseño y en el código. Las decisiones, la revisión y las pruebas en el teléfono son del autor.
-
----
-
 ## Estado
 
 - **Versión 1.0.0:** biblioteca, reproducción, letras, widget, persistencia, búsqueda y movimiento terminados.
 - **Versión 1.0.1:** bienvenida animada (abanico de carátulas, letra que avanza y wifi que se tacha).
+- **Versión 1.0.2:** girar el teléfono no pierde nada y hay diseño en horizontal.
 - **Fuera de alcance, a propósito:** streaming y servicios en línea, cuentas y sincronización en la nube, ecualizador y crossfade, edición de etiquetas, Android Auto / Chromecast / Wear OS y descargar música.
 
 ---
