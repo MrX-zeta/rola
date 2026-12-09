@@ -134,6 +134,8 @@ Diagrama y claves de DataStore: [docs/bd/modelo-datos.md](docs/bd/modelo-datos.m
 
 <p align="center"><img src="docs/readme/widget.png" alt="Widget de Rola en 4×1" width="45%"></p>
 
+Decisiones de diseño: `docs/knowledge-graph.json`. Identidad (símbolo, ícono, paleta): [docs/marca](docs/marca/README.md).
+
 ---
 
 ## Privacidad y límites
@@ -205,18 +207,6 @@ maestro test .maestro/recorrido.yaml
 ```
 
 - **Límites conocidos:** las animaciones se juzgan a mano en un teléfono real, porque el emulador dibuja por software; el cierre deslizando no se probó con TalkBack (se cierra con el botón de la barra).
-
----
-
-## Cómo se construyó
-
-- **Diseño en Figma.**
-- **Una sesión de diseño (Claude)** mantiene el grafo de decisiones (`ai/context`) y escribe cada tarea (`ai/handoff`).
-- **Claude Code** implementa cada tarea con especificaciones de [Spec Kit](https://github.com/github/spec-kit) (`specs/`) y pruebas.
-- **Revisión humana** de lo marcado en [ai/handoff/revisiones-pendientes.md](ai/handoff/revisiones-pendientes.md).
-- La identidad (símbolo, ícono, paleta) está en [docs/marca](docs/marca/README.md).
-
-La IA asistió en el diseño y en el código. Las decisiones, la revisión y las pruebas en el teléfono son del autor.
 
 ---
 
