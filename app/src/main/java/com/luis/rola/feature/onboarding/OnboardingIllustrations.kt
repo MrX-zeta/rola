@@ -61,6 +61,7 @@ import com.luis.rola.core.designsystem.RolaTheme
 import com.luis.rola.core.designsystem.acento
 import com.luis.rola.core.designsystem.elevado
 import com.luis.rola.core.designsystem.pill
+import com.luis.rola.core.designsystem.rememberEntradaMostrada
 import com.luis.rola.core.designsystem.timeSmall
 
 // Ilustraciones decorativas de la bienvenida (FR-019): formas del tema con las medidas de Figma, sin semántica.
@@ -72,15 +73,24 @@ import com.luis.rola.core.designsystem.timeSmall
  */
 @Composable
 internal fun PortadasEnAbanico(activa: Boolean, reduce: Boolean, desplazamiento: () -> Float, modifier: Modifier = Modifier) {
-    val abanico = remember { Animatable(if (reduce) 1f else 0f) }
-    val play = remember { Animatable(if (reduce) 1f else 0f) }
+    val entrada = rememberEntradaMostrada() // tras girar no se repite (DEC-38)
+    val abanico = remember { Animatable(if (reduce || entrada.alGirar) 1f else 0f) }
+    val play = remember { Animatable(if (reduce || entrada.alGirar) 1f else 0f) }
     LaunchedEffect(activa, reduce) {
         if (reduce) return@LaunchedEffect
         if (!activa) { // fuera de pantalla: vuelve a apilarse para repetir la entrada al volver
             abanico.snapTo(0f)
             play.snapTo(0f)
+            entrada.olvidar()
             return@LaunchedEffect
         }
+        if (entrada.alGirar) {
+            abanico.snapTo(1f)
+            play.snapTo(1f)
+            entrada.marcar()
+            return@LaunchedEffect
+        }
+        entrada.marcar()
         withFrameNanos { } // al primer cuadro ya dibujado (DEC-28 `arranque_en_primer_cuadro`)
         launch {
             delay(RolaMotion.PLAY_RETRASO)
@@ -254,14 +264,24 @@ private fun Letra(linea: Int, reduce: Boolean, ventana: () -> Float) {
 @Composable
 internal fun SinConexion(activa: Boolean, reduce: Boolean, modifier: Modifier = Modifier) {
     val c = MaterialTheme.colorScheme
-    val inicio = if (reduce) 1f else 0f
+    val entrada = rememberEntradaMostrada() // tras girar no se repite (DEC-38)
+    val inicio = if (reduce || entrada.alGirar) 1f else 0f
     val circulo = remember { Animatable(inicio) }
     val raya = remember { Animatable(inicio) }
     val tarjeta = remember { Animatable(inicio) }
     LaunchedEffect(activa, reduce) {
         if (reduce) return@LaunchedEffect
+        if (activa && entrada.alGirar) {
+            listOf(circulo, raya, tarjeta).forEach { it.snapTo(1f) }
+            entrada.marcar()
+            return@LaunchedEffect
+        }
         listOf(circulo, raya, tarjeta).forEach { it.snapTo(0f) }
-        if (!activa) return@LaunchedEffect
+        if (!activa) {
+            entrada.olvidar()
+            return@LaunchedEffect
+        }
+        entrada.marcar()
         circulo.animateTo(1f, tween(RolaMotion.WIFI_CIRCULO, easing = RolaMotion.EaseOut))
         delay(RolaMotion.WIFI_RAYA_RETRASO)
         raya.animateTo(1f, tween(RolaMotion.WIFI_RAYA, easing = RolaMotion.EaseInOut))
