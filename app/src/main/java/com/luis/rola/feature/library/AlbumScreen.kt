@@ -28,7 +28,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -95,7 +95,7 @@ internal fun DetailList(
     val c = MaterialTheme.colorScheme
     LazyColumn(Modifier.fillMaxSize().statusBarsPadding(), contentPadding = contentPadding) {
         item {
-            var abierto by remember { mutableStateOf(false) }
+            var abierto by rememberSaveable { mutableStateOf(false) }
             Row(Modifier.fillMaxWidth().height(64.dp).padding(horizontal = RolaSpacing.xs), verticalAlignment = Alignment.CenterVertically) {
                 IconButton(onBack) { Icon(painterResource(R.drawable.ic_arrow_back), stringResource(R.string.volver), tint = c.onSurface) }
                 Spacer(Modifier.weight(1f))
@@ -175,7 +175,7 @@ private fun TrackItem(
     onClick: () -> Unit,
 ) {
     val c = MaterialTheme.colorScheme
-    var abierto by remember { mutableStateOf(false) }
+    var abierto by rememberSaveable { mutableStateOf(false) }
     Row(
         modifier
             .fillMaxWidth()
