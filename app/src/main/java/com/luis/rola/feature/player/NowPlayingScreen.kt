@@ -24,6 +24,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -67,6 +68,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.semantics.Role
 import com.luis.rola.core.designsystem.RolaTheme
+import com.luis.rola.core.designsystem.enHorizontal
 import com.luis.rola.R
 import com.luis.rola.core.designsystem.LocalReduceMotion
 import com.luis.rola.core.designsystem.RolaMotion
@@ -117,7 +119,7 @@ fun NowPlayingScreen(
                 .height(560.dp)
                 .background(Brush.verticalGradient(listOf(c.container, c.container.copy(alpha = 0f)))),
         )
-        Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding()) {
+        val encabezado = @Composable {
             Row(Modifier.fillMaxWidth().height(64.dp).padding(horizontal = RolaSpacing.xs), verticalAlignment = Alignment.CenterVertically) {
                 IconButton(onClose) {
                     Icon(painterResource(R.drawable.ic_cerrar), stringResource(R.string.cerrar_reproductor), tint = c.content)
@@ -134,14 +136,9 @@ fun NowPlayingScreen(
                 }
                 Spacer(Modifier.size(48.dp)) // lugar del ⋮ sin menú todavía (FR-016): mantiene el origen centrado
             }
-            // La portada toma el alto que sobra (cuadrada, lo más grande que quepa): los controles quedan abajo (FR-007).
-            Box(
-                Modifier
-                    .weight(1f)
-                    .fillMaxWidth()
-                    .padding(start = RolaSpacing.xxl, end = RolaSpacing.xxl, top = RolaSpacing.sm, bottom = RolaSpacing.xl),
-                contentAlignment = Alignment.Center,
-            ) {
+        }
+        val portada = @Composable { m: Modifier ->
+            Box(m, contentAlignment = Alignment.Center) {
                 Box(Modifier.aspectRatio(1f)) {
                     SwipeableCover(
                         song,
@@ -154,6 +151,8 @@ fun NowPlayingScreen(
                     LyricsChip(onOpenLyrics, Modifier.align(Alignment.BottomEnd).padding(14.dp))
                 }
             }
+        }
+        val controles = @Composable {
             // Título y «Añadir a una lista» a la derecha (36:1465, FR-041).
             Row(Modifier.padding(start = RolaSpacing.xxl, end = RolaSpacing.md), verticalAlignment = Alignment.CenterVertically) {
                 // Al cambiar de canción, título y artista se funden (DEC-28 `reproduciendo`).
@@ -244,6 +243,28 @@ fun NowPlayingScreen(
                 IconButton(onOpenQueue) {
                     Icon(painterResource(R.drawable.ic_queue), stringResource(R.string.abrir_cola), tint = c.contentVariant)
                 }
+            }
+        }
+        if (enHorizontal()) {
+            // Acostado (DEC-38): portada cuadrada con todo el alto a la izquierda; a la derecha, lo demás.
+            Row(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding()) {
+                portada(Modifier.fillMaxHeight().padding(start = RolaSpacing.xl, top = RolaSpacing.md, bottom = RolaSpacing.md))
+                Column(Modifier.weight(1f).fillMaxHeight(), verticalArrangement = Arrangement.SpaceBetween) {
+                    encabezado()
+                    Column { controles() }
+                }
+            }
+        } else {
+            Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding()) {
+                encabezado()
+                // La portada toma el alto que sobra (cuadrada, lo más grande que quepa): los controles quedan abajo (FR-007).
+                portada(
+                    Modifier
+                        .weight(1f)
+                        .fillMaxWidth()
+                        .padding(start = RolaSpacing.xxl, end = RolaSpacing.xxl, top = RolaSpacing.sm, bottom = RolaSpacing.xl),
+                )
+                controles()
             }
         }
     }
