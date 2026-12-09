@@ -1,6 +1,6 @@
 # Tarea 16 · Rotación del teléfono y versión 1.0.2
 
-**Estado:** lista para Claude Code
+**Estado:** esperando revisión
 **Escrita:** 2026-12-09 · sesión de diseño
 **Rama:** `development`. En worktree: actualízalo con `origin/development` antes de empezar y al final sube tu rama a `origin development`.
 **Grafo:** 1.23.0 (DEC-38; está en `ai/context/` hasta la Parte F, que lo mueve a `docs/`) · **Spec Kit:** `specs/015-rotacion/`

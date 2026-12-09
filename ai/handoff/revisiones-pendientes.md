@@ -148,3 +148,13 @@ Lo que necesita una decisión del dueño o revisión humana. Cuando se resuelva,
 - **Pendiente de Brian:** publicar la 1.0.1 (o esperar a la 1.0.2 de la tarea 16 y publicar solo esa); `/review-animations` sobre el onboarding.
 - **Figma:** bajar la línea activa de la vista 2 a 24 sp (la app es la correcta). Los otros dos detalles claros son menores.
 - Los conteos de pruebas del README se actualizan en la tarea 16.
+
+
+### Tarea 16 (2026-12-09)
+- **REQUIERE REVISIÓN HUMANA · release 1.0.2:**
+  - Revisar el PR `development → main` y publicar con los comandos del reporte.
+  - **No recompilar `release` antes**: la suma del README es la del APK actual.
+- **REQUIERE REVISIÓN HUMANA · diseño horizontal:** es una propuesta sin Figma. Revisar las capturas `t16-*` y decidir:
+  - si Biblioteca, Buscar y Ajustes necesitan más filas en horizontal;
+  - si álbum y artista ponen la carátula al lado.
+- **Pendiente de Brian:** probar la 1.0.2 en el Redmi, que no estaba conectado. Incluye girar, letra grande en horizontal y «Cambiar letra» al girar.

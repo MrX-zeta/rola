@@ -1,82 +1,106 @@
-# Reporte · Tarea 15 · Onboarding animado y versión 1.0.1
+# Reporte · Tarea 16 · Rotación del teléfono y versión 1.0.2
 
 **Estado:** esperando revisión · **Rama:** `development`
 
 ## Paso 0
-- Hice el commit `docs: sesión de diseño tarea 15` (`8977d4d`), con permiso de Brian. La etiqueta `v1.0.0` ya existía.
+- `docs: sesión de diseño tarea 16` (`2b7866d`) estaba en el log y la etiqueta `v1.0.1` existía.
 
-## Parte A
-- **Prueba de la mini tarjeta** (`1d2fb57`): hay 4 pruebas en `MiniPlayerTest`: a la izquierda y a la derecha, con y sin «reducir movimiento». Revisan cuadro a cuadro el píxel del centro: si la carátula que sale ya se fue, no puede volver al centro antes de que cambie la canción. Hice una prueba de mutación: con el arreglo de la tarea 14 deshecho, las 4 fallan.
-- **Mensaje de Gradle cuando falta un dato de firma** (`d48b148`): ahora dice `keystore.properties: falta keyAlias, keyPassword`. El mensaje nombra solo las claves que faltan, nunca un valor. Agregué la opción `-Prola.firma=<ruta>` para probar el mensaje con un archivo de ejemplo fuera del repositorio. No estaba pedida: si no conviene, se quita (son 2 líneas).
+## Parte A · Auditoría (emulador Pixel 7 Pro, girando en cada estado)
+| Pantalla / estado | Qué pasó al girar |
+|---|---|
+| Onboarding (3 vistas) | Se conserva la página. La entrada de la vista 1 (abanico y play) y de la 3 (círculo, raya, tarjeta) se repite: `Animatable` con `remember` (por código). La letra de la vista 2 vuelve a la línea del diseño (es un bucle, no una entrada). En horizontal la ilustración se encoge mucho. |
+| Permiso | Se conserva; el diálogo del sistema sobrevive. En horizontal la tarjeta queda cortada y la línea de privacidad no se ve (no hay scroll). |
+| Inicio | Se conserva. La cascada se repite (`rememberRelojCascada` con `remember`). En horizontal la barra tapa los botones de la tarjeta. |
+| Biblioteca (4 pestañas, scroll, abecedario) | Pestaña y scroll se conservan; la cascada no se repite (`desplegada` ya guardada). En horizontal el abecedario queda cortado abajo. |
+| Álbum, artista, lista (abiertos desde Biblioteca) | La pantalla se conserva, pero **la barra marca «Inicio»** y luego tocar Biblioteca no vuelve a su raíz (restaura la hija). |
+| Buscar (con texto) | Texto y resultados se conservan; la cascada de resultados se repite. Recientes: vienen de Room (sin probar con datos). |
+| Reproduciendo | Sigue abierta; la música no se corta (mismo ítem, posición avanza). En horizontal la portada desborda y tapa el título. |
+| Cola (scroll) | Se conserva con su scroll. Arrastrando: se cancela (permitido). |
+| Letras siguiendo / no siguiendo | Se conservan abiertas. Si no se estaba siguiendo, al girar vuelve a seguir (`siguiendo` con `remember`). En horizontal solo caben dos líneas. |
+| Hoja «Buscar letra» (opciones) | Se conserva. |
+| «Cambiar letra» | Sin probar (necesita LRCLIB con resultados); su estado vive en el ViewModel. |
+| Menú ⋮ de canción | **Se cierra** (`abierto` con `remember`). Igual en ⋮ de álbum/artista y de lista (por código). |
+| Hoja «Añadir a una lista» | **Se cierra** (`eligiendo` con `remember`); si se giraba en «Nueva lista» desde esa hoja, se perdía a qué canción agregar (`paraAgregar`). |
+| Hoja ordenar, temporizador, tema, agregar canciones | Se conservan (lo marcado en agregar también); en agregar canciones el scroll vuelve arriba. |
+| Diálogos (crear lista, borrar letras) | Se conservan con el texto. |
+| Ajustes, Licencias/Privacidad, Letras guardadas | Se conservan con su scroll. |
+| Widget (app abierta) | La hoja de pasos usa `rememberSaveable`; «tiene widget» se recalcula al volver. Sin cambios. |
+| Reproducción en todos los giros | Nunca se pausó, reinició ni cambió de canción. |
 
-## Parte B · Onboarding animado
-- **Spec Kit:** `specs/014-onboarding-animado` (spec, clarify, plan, tasks y analyze; U1 y C1 aplicadas con permiso de Brian).
-- **Commits:** uno por vista: `ff7216c`, `96904f3` y `2e6848f`. Después vino `5b87b83` con las tareas y las capturas.
-- **Cómo se reproduce:** cada vista se anima solo si es la página asentada del pager y la app está a la vista (≥ STARTED). Al salir, vuelve a su inicio y empieza de nuevo cuando regresas. Las lecturas van en `graphicsLayer` o en la colocación, nunca en la composición.
-- **Valores finales** (todos en `RolaMotion`, `core/designsystem/Motion.kt`):
+## Parte B · Qué se arregló
+Spec Kit: `specs/015-rotacion/` (spec, clarify, plan, tasks y analyze; las 24 tareas están marcadas). La rotación sigue recreando la actividad (DEC-38, sin `configChanges`).
+- **Pestaña en las pantallas hijas** (`da2a56a`): la barra toma la pestaña de la ruta real. Si no hay ruta, usa la última pestaña guardada con `rememberSaveable`. Tras girar en un álbum, la barra sigue marcando Biblioteca, y al tocarla vuelves a su raíz.
+- **Hoja «Añadir a una lista»** (`da2a56a`): `eligiendo` y `paraAgregar` se guardan con un `Saver` de `ParaLista` (ids, detalle y grupo). Se cubre con 2 pruebas JUnit (`b036448`).
+- **Menús ⋮** de canción, álbum, artista y lista (`b7b970d`): `abierto` usa `rememberSaveable`.
+- **Letras sin seguir** (`9499541`): `siguiendo` se guarda. Al girar no vuelve a seguir sola.
+- **Entradas animadas** (`a16c8e4`): `EntradaMostrada` guarda en qué actividad ya se mostró la entrada. Al recrearse por un giro no se repite la cascada de Inicio y Buscar, ni la entrada de la vista 1 y la 3 del onboarding. Con «Quitar animaciones» sigue sin haber ninguna. Tiene 3 pruebas JUnit.
+  - Límite anotado en el código: si giras estando en otra pestaña, al volver a Inicio no hay cascada.
+- **Scroll de «Agregar canciones»** (T009): en la auditoría parecía volver arriba. Verificado de nuevo: se conserva, sin cambio de código. La hoja sigue en «Girasoles» después de dos giros.
+- La cola arrastrando se cancela al girar, como permite la tarea.
 
-| Vista | Qué | Valor |
-|---|---|---|
-| 1 · Abanico | carátulas laterales | resorte con rebote 0.6 y rigidez 200; giran ±10° y salen de detrás de la del frente (−71 dp hacia el centro) |
-| 1 | carátula del frente | escala de 0.94 a 1 con el mismo resorte |
-| 1 | botón de play | entra 250 ms después; escala de 0.5 a 1 con rebote 0.5 y rigidez 400 |
-| 1 | paralaje al deslizar | 0.10 / 0.20 / 0.30 del desplazamiento, según la capa |
-| 2 · Letra | avance | una línea cada 2.2 s, con resorte de rebote 0.85 y rigidez 200; al llegar al final, fundido de 250 ms y vuelve a la línea 1 |
-| 2 | opacidad de las líneas | activa: 1; anterior: 0.6; las demás: 0.4 |
-| 2 | cronómetro | empieza en 1:24 y suma 1 s cada segundo |
-| 3 · Sin conexión | círculo | 200 ms, escala de 0.9 a 1 con fundido |
-| 3 | raya del wifi | empieza 150 ms después y se dibuja en 450 ms |
-| 3 | tarjeta | 250 ms: sube 12 dp con fundido. El interruptor queda apagado |
+## Parte C · Diseño horizontal (no hay Figma horizontal: es mi propuesta)
+- **Márgenes** (`c262a8b`): la raíz aplica los márgenes laterales de `safeDrawing`, así nada queda bajo el recorte de la cámara ni bajo la barra de gestos.
+- **Barra inferior** (`c262a8b`): la mini tarjeta y la píldora van en una sola fila, y la tarjeta crece hasta donde empieza la píldora. Así se ahorra una fila entera de alto, que es lo que más falta en horizontal. La barra sigue abajo (sin `NavigationRail`, que está fuera de alcance).
+- **Reproduciendo** (`38b221b`): carátula cuadrada a la izquierda, con el alto disponible. A la derecha van el encabezado arriba y los controles abajo (`SpaceBetween`). El corazón, el chip «Letra», el deslizar y el cerrar deslizando se reutilizan sin cambios.
+- **Letras** (`38b221b`): las líneas ocupan el ancho y los controles (desfase, seguir) van en una columna de 360 dp a la derecha. En vertical apenas cabían dos líneas.
+- **Biblioteca** (`f874879`): el título y los chips van en una fila, y los álbumes en 4 columnas en vez de 2. El abecedario se ajusta al alto: si no caben las 27 letras, escribe una de cada *n* y pone puntos en las demás. Arrastrar sigue recorriendo todas las letras.
+- **Buscar** (`3ac027b`): el título y el campo van en una fila.
+- **Onboarding y permiso** (`1a046cb`): la ilustración va a la izquierda y el texto a la derecha, con scroll si no cabe. Los puntos y «Empezar»/«Permitir» quedan siempre a la vista.
+- **Álbum, artista, lista, Ajustes y sus hijas** (T022): reutilizan su diseño. Nada queda tapado ni deformado. En álbum y artista, la carátula grande llena la primera pantalla y el título aparece al desplazar. En una lista vacía, el botón «Agregar canciones» está bajo el pliegue y se alcanza desplazando.
+- **Crítica de diseño** (skill `design-critique` sobre las capturas):
+  - El hallazgo principal: en Biblioteca, Buscar y Ajustes, en horizontal solo se ven 2–3 filas, porque la barra inferior ocupa cerca de ¼ del alto.
+  - El abecedario apretado se acepta.
+  - El contraste y los 48 dp siguen como en vertical.
+- Capturas: `ai/handoff/capturas/t16-*.png`. Son 12: las 3 vistas del onboarding, permiso, Reproduciendo, cola, letras, Biblioteca, Buscar y Ajustes en oscuro, más Reproduciendo y Biblioteca en claro.
 
-- **Reducir movimiento:** las tres vistas muestran su estado final desde el primer cuadro (hay una prueba para eso).
-- **Accesibilidad:** las ilustraciones son decorativas (`clearAndSetSemantics`), así que TalkBack no anuncia la letra ni el cronómetro.
-- **Pruebas:** 4 JUnit (`OnboardingAnimacionTest`) y 8 de Compose (`OnboardingTest`). Comprueban que la letra avanza, vuelve al inicio y se detiene al salir; que la raya llega al final en menos de 1.2 s; y que con reducir movimiento todo está en su estado final.
-- **Capturas:** `ai/handoff/capturas/t15-onboarding-1.png`, `t15-onboarding-2.png` y `t15-onboarding-3.png`, en oscuro y en su estado final.
-- **Comparación con Figma** (`design-critique`): la vista 1 es igual. En la 2 y la 3 hay diferencias que ya estaban antes de esta tarea y que no toqué:
-  - La línea activa mide 24 sp en la app y 26 en Figma; con 26 se parte en dos renglones.
-  - Figma claro 51:1895 no atenúa «una vez más», mientras que el oscuro sí.
-  - En claro, el borde del interruptor es distinto.
-- **`review-animations`:** no se puede invocar desde la herramienta. Brian decidió revisar las tres vistas al final con `/review-animations` (T009, T016 y T021 quedan sin marcar en `tasks.md`).
+## Parte D · Pruebas
+| Suite | Resultado |
+|---|---|
+| `testDebugUnitTest` | **163**, 0 fallas (nuevas: 2 `ParaListaSaverTest` y 3 `EntradaMostradaTest`; el README decía 154, ya estaba atrasado) |
+| `connectedDebugAndroidTest` (emulador Pixel 7 Pro, API 37) | **162**, 0 fallas; ver la nota |
+| `lintDebug` | 0 errores, 11 avisos (todos previos: versiones de dependencias y AGP, `VectorRaster`, `ExportedService`, `UnusedResources ic_repeat_one`, `ModifierFactoryExtensionFunction`) |
 
-## Parte C · Versión 1.0.1
-- `versionName` 1.0.1 y `versionCode` 2 (`2ce5967`). Las notas y el README van en `87dcc1f`.
-- **APK:** `app/build/outputs/apk/release/Rola-1.0.1.apk`, de 11 374 118 bytes.
-- **SHA-256:** `31dd7d3739cac818304ab340611bdbbb4f513e08ab44f57fedc687dc65a9da91`. La compilación del paso final dio un APK idéntico byte por byte.
-- **Huella del certificado:** `c90439e5fc8e22039d5e27d39edf5c7f354e13392729fb41e3bf3a8730a305b1`, la misma de la 1.0.0.
-- Firma v2, **no depurable**, `targetSdk` 37.
-- **Notas:** `docs/release/v1.0.1.md`, solo con lo nuevo. En el README actualicé la sección «Instalar» (versión, suma y enlace a `v1.0.1`) y agregué una línea en «Estado».
-- **`ai/handoff/release/`:** sin cambios. Las notas de la 1.0.1 salen de `docs/release/v1.0.1.md`.
-- **Pasada en el emulador con la versión firmada**, solo del onboarding, como pidió Brian:
-  - Instalación limpia.
-  - El abanico abre y el botón de play aparece.
-  - La letra avanza (el cronómetro pasó de 1:26 a 1:32).
-  - El wifi aparece tachado y el interruptor, apagado.
-  - «Empezar» lleva a «Un permiso y listo.».
+- Pruebas nuevas instrumentadas:
+  - `RotacionTest` (4):
+    - la música sigue sin reiniciarse (mismo índice y posición que avanza);
+    - la pestaña en una hija de Biblioteca, y tocarla vuelve a la raíz;
+    - el texto de Buscar, el menú ⋮ y la hoja de listas;
+    - la cola y la hoja de letra.
+  - `OnboardingRotacionTest` (1): se conserva la página.
+  - Auxiliar compartido `AudioDePrueba.kt`, que también usa `RestorePlaybackTest`.
+- **Nota sobre la corrida:** en la corrida completa falló 1, `SettingsNavigationTest.elEngraneAbreAjustes…`. La causa fue un diálogo «System UI no responde» del emulador recién arrancado en frío: le quitaba el foco a la ventana y Espresso esperaba 10 s. Lo cerré con «Esperar» y la clase pasó 2/2. Antes, en el emulador degradado, `RestorePlaybackTest` falló de forma intermitente; sola pasaba 4/4, y en la corrida limpia pasó.
+- Las pruebas pausan la música antes de girar: las barras «sonando» son una animación infinita y Compose nunca queda en reposo. La continuidad de la música se mide desde el `MediaController`, sin Compose.
 
-## Paso final
-- `assembleDebug`, `assemblePerfil`, `assembleRelease`, `testDebugUnitTest` y `lintDebug`: pasan.
-- `OnboardingTest`: 8 de 8 en el emulador. Las demás pruebas de Compose no se corrieron, por el pedido de Brian.
-- `ponytail-review` sobre las vistas: solo hallazgos menores. El diff de la Parte C solo cambia la versión y la documentación.
-- `git log` sin líneas de autoría de IA. Push a `origin development`.
+## Parte E · Versión 1.0.2
+- `versionCode` 3, `versionName` 1.0.2 (`59e83f7`). Notas en `docs/release/v1.0.2.md` y README actualizado (Instalar, Pruebas, Estado) en `ecff547`.
+- **APK:** `app/build/outputs/apk/release/Rola-1.0.2.apk` (copia de `app-release.apk`). No se volvió a compilar `release` después.
+  - Tamaño: 11 423 270 bytes (10.9 MB)
+  - SHA-256: `d16ba950f7d147c65c865d5895517569f076c73b9bca84c54998cacb96b864bb`
+  - Huella del certificado (apksigner): `c90439e5fc8e22039d5e27d39edf5c7f354e13392729fb41e3bf3a8730a305b1`, la misma de la 1.0.0 y la 1.0.1. `aapt2` confirma `versionCode='3' versionName='1.0.2'`.
 
-## Comandos para Brian (no ejecutados)
-**No recompiles `release` antes de publicar:** la suma de arriba es la de este APK.
+## Lo que no pude probar
+- **El Redmi:** no le instalé `perfil`. Apareció un momento en adb y luego se desconectó. Además, `perfil` va firmada con la llave de depuración y no se instala encima de la 1.0.x de release sin desinstalar, lo que borraría los datos. Brian puede instalarle directamente `Rola-1.0.2.apk`, que tiene la misma firma.
+- **Letra del sistema grande en horizontal.**
+- **«Cambiar letra»** al girar: necesita LRCLIB con resultados. Su estado vive en el ViewModel.
+- **Recientes de Buscar** con datos al girar: vienen de Room, sin cambio de código.
+- **El widget con la app abierta:** sin cambios. Su hoja de pasos ya usaba `rememberSaveable`.
+- **`review-animations`:** no lo corrí. No cambié ninguna animación, solo cuándo se omite una entrada al recrear.
+- El emulador tuvo dos ANR del sistema (`HardwareRenderer.setStopped`, sin código de la app) después de las pruebas instrumentadas; tras reiniciarlo no volvieron.
 
-```bash
+## Para la sesión de diseño (propuestas, no edito el grafo)
+- **Figma horizontal:** dibujar lo que se implementó. Decidir si en horizontal Biblioteca, Buscar y Ajustes necesitan más filas: una mini tarjeta más baja, o el resumen «N canciones · orden» en la fila del título.
+- **Álbum y artista en horizontal:** se podría limitar la carátula grande, o ponerla al lado como en Reproduciendo, para que el título se vea sin desplazar.
+- **DEC-38:** anotar `EntradaMostrada`, que guarda la actividad, como la regla para que una entrada no se repita al girar.
+
+## Parte F
+(se completa abajo al terminar)
+
+## Comandos de publicación (Brian)
+```powershell
+gh pr merge --merge
 git switch main
-git merge --ff-only development
-git push origin main
-git tag -a v1.0.1 -m "Rola 1.0.1"
-git push origin v1.0.1
-gh release create v1.0.1 app/build/outputs/apk/release/Rola-1.0.1.apk --title "Rola 1.0.1" --notes-file docs/release/v1.0.1.md
+git pull
+git tag v1.0.2
+git push origin v1.0.2
+gh release create v1.0.2 app/build/outputs/apk/release/Rola-1.0.2.apk --title "Rola 1.0.2" --notes-file docs/release/v1.0.2.md
 ```
-
-## Dudas y propuestas
-- **REQUIERE REVISIÓN HUMANA:** revisar y publicar con los comandos de arriba. Correr `/review-animations` sobre las tres vistas y sentirlas en el Redmi con `perfil`: el rebote del abanico y del play, el ritmo de la letra y la raya.
-- **Propuesta al grafo (DEC-28 `onboarding_animado`):** usar los valores de Figma, que son los implementados: un ángulo de ±10° (en lugar de ±8°) y una opacidad de 0.4 para las líneas lejanas (en lugar de 0.35).
-- **Diferencias con Figma** (anteriores a esta tarea): el tamaño de la línea activa (24 sp contra 26), «una vez más» en claro y el borde del interruptor en claro. La sesión de diseño decide si se corrige Figma o la app.
-- **README, «Pruebas»:** los conteos (154 unitarias y 150 instrumentadas) no incluyen las pruebas nuevas de esta tarea, y no los cambié porque la tarea no lo pedía.
-- **Emulador:**
-  - Me quedé sin espacio para instalar. Brian amplió el almacenamiento e hizo Wipe Data.
-  - Respaldé las 66 canciones de prueba y las restauré.
-  - Al final la app quedó desinstalada, porque las pruebas la quitan.
