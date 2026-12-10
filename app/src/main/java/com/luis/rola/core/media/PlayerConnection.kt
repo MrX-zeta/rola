@@ -292,17 +292,17 @@ internal fun Song.toMediaItem() = MediaItem.Builder()
     .setMediaId(id.toString())
     .setUri(uri)
     .setMediaMetadata(
-        MediaMetadata.Builder().setTitle(title).setArtist(artist).setAlbumTitle(album).build(),
+        MediaMetadata.Builder().setTitle(title).setArtist(artist).setAlbumTitle(album).setDurationMs(durationMs).build(),
     )
     .build()
 
-private fun MediaItem.toSong(): Song? {
+internal fun MediaItem.toSong(): Song? {
     val id = mediaId.toLongOrNull() ?: return null
     return Song(
         id = id,
         title = mediaMetadata.title?.toString().orEmpty(),
         artist = mediaMetadata.artist?.toString(),
         album = mediaMetadata.albumTitle?.toString(),
-        durationMs = 0, // la duración real sale de PlayerState.durationMs
+        durationMs = mediaMetadata.durationMs ?: 0, // la del MediaStore: las letras la usan antes de que el reproductor prepare (DEC-39)
     )
 }

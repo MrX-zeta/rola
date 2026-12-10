@@ -137,6 +137,8 @@ class RestorePlaybackTest {
             assertEquals("Ventanas", source)
         }
         assertEquals(listOf(ids[2], ids[1], ids[3]), siguen(p))
+        // Con su duración aunque solo la actual esté preparada: las letras se buscan con ella (DEC-39).
+        assertEquals(List(4) { 8_000L }, (listOfNotNull(p.state.value.current) + p.queue.value.upNext.map { it.song }).map { it.durationMs })
 
         ActivityScenario.launch(MainActivity::class.java).use {
             miniEnPausaCon(titulo(1))

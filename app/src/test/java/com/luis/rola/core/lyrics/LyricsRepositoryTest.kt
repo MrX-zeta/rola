@@ -123,6 +123,7 @@ class LyricsRepositoryTest {
     fun `sin exacta busca y guarda la mas parecida`() = runBlocking {
         cliente.busqueda = LrclibOutcome.Found(listOf(resultado(1, 260.0), resultado(2, 221.0, sinc = null)))
         repo().online(cancion)
+        assertEquals(listOf("get:Madrugada|Ana Vela|222", "search:Madrugada|Ana Vela"), cliente.pedidos)
         assertEquals(2L, dao.filas.value[1]!!.lrclibId)
         assertEquals(false, dao.filas.value[1]!!.synced)
     }
