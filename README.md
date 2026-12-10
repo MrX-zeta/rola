@@ -61,9 +61,12 @@ flowchart TD
     C -- "sí" --> D["3 · LRCLIB"]
     C -- "no" --> J["Te lleva a Ajustes para encenderlo"]
     D -- "no hay" --> E["Sin letra"]
+    N["Cambia la canción<br/>con Letras abierta"] --> G["Guardada o archivo .lrc"]
+    G -- "no hay, encendido" --> D
+    G -- "no hay, apagado" --> E
 ```
 
-**Rola envía a LRCLIB, solo si lo activas y tú pides la búsqueda:**
+**Rola envía a LRCLIB, solo si lo activas, cuando pides la búsqueda o cuando cambia la canción con Letras abierta y la nueva no tiene letra:**
 
 - el título, el artista, el álbum y la duración de la canción;
 - un `User-Agent` con el nombre y la versión de Rola.
@@ -80,7 +83,7 @@ flowchart TD
 
 - **Primer arranque:** tres pantallas de bienvenida y permiso de audio; luego lee la música del teléfono (MediaStore).
 - **Escuchar:** al tocar una canción se arma la cola desde ahí; el servicio multimedia mantiene la reproducción con la app cerrada.
-- **Letras:** primero lo guardado, luego el `.lrc` de tu carpeta y, si lo pides y lo activaste, LRCLIB.
+- **Letras:** primero lo guardado, luego el `.lrc` de tu carpeta y, si lo activaste, LRCLIB: cuando lo pides o al cambiar de canción con Letras abierta.
 - **Volver:** se restaura la cola donde la dejaste, en pausa. Desde audífonos, el play la reanuda.
 - **Borrar una canción:** siempre pasa por el aviso del sistema de Android.
 - **Cerrar o desinstalar:** los datos son locales; la copia de seguridad de Android está apagada.
@@ -117,7 +120,7 @@ Diagrama y claves de DataStore: [docs/bd/modelo-datos.md](docs/bd/modelo-datos.m
 ## Comunicación con otros servicios
 
 - **MediaStore de Android:** de ahí salen los audios, y por ahí se borran, siempre con el aviso del sistema.
-- **LRCLIB** ([lrclib.net](https://lrclib.net)): letras de la comunidad. Solo con «Buscar letras en internet» encendido (viene apagado) y cuando tú pides la búsqueda. Las respuestas se validan (tamaño, formato LRC y tiempos) y nunca bloquean la reproducción.
+- **LRCLIB** ([lrclib.net](https://lrclib.net)): letras de la comunidad. Solo con «Buscar letras en internet» encendido (viene apagado), cuando pides la búsqueda o al cambiar de canción con Letras abierta. Las respuestas se validan (tamaño, formato LRC y tiempos) y nunca bloquean la reproducción.
 - **Nada más.** Sin analítica, sin publicidad y sin cuentas.
 
 ---
