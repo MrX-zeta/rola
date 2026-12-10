@@ -85,7 +85,7 @@ import com.luis.rola.core.lyrics.activeLine
 import com.luis.rola.core.lyrics.needsChange
 import com.luis.rola.core.media.PlayerState
 import com.luis.rola.feature.player.CoverColors
-import com.luis.rola.feature.player.PlayButton
+import com.luis.rola.feature.player.PlaybackControls
 import com.luis.rola.feature.player.SeekBar
 import kotlinx.coroutines.delay
 import kotlin.math.abs
@@ -115,6 +115,10 @@ fun LyricsScreen(
     onChange: () -> Unit = {},
     onOffset: (Int) -> Unit = {},
     lrclibEnabled: Boolean = false,
+    onShuffle: () -> Unit = {},
+    onPrevious: () -> Unit = {},
+    onNext: () -> Unit = {},
+    onRepeat: () -> Unit = {},
 ) {
     val song = state.current ?: return
     val c = colors
@@ -185,10 +189,12 @@ fun LyricsScreen(
                 if (ui.lyrics.lyrics.synced) Offset(ui.lyrics.offsetMs, c, onOffset)
             }
             SeekBar(position, state.durationMs, c, onSeek, Modifier.padding(horizontal = RolaSpacing.xl))
-            // El botón queda entre los dos tiempos, como en Figma.
-            Box(Modifier.fillMaxWidth().offset(y = (-20).dp), contentAlignment = Alignment.Center) {
-                PlayButton(state.isPlaying, c, onToggle, size = 56.dp)
-            }
+            // El botón asoma entre los dos tiempos, como en Figma; los modos quedan justo debajo de ellos.
+            PlaybackControls(
+                state, c, onShuffle, onPrevious, onToggle, onNext, onRepeat,
+                Modifier.padding(horizontal = RolaSpacing.xl).offset(y = -RolaSpacing.xs),
+                playSize = 56.dp,
+            )
             }
             if (enHorizontal()) {
                 // Acostado (DEC-38): las líneas llenan el ancho que sobra y los controles van en una columna a la derecha.

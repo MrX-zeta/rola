@@ -901,6 +901,10 @@ private fun PlayerOverlay(
                 modifier = Modifier.cerrarDeslizando { sheet.lyricsOpen = false },
                 onOffset = lyrics::adjustOffset,
                 lrclibEnabled = lrclib,
+                onShuffle = player::toggleShuffle,
+                onPrevious = player::previous,
+                onNext = player::next,
+                onRepeat = player::cycleRepeat,
             )
         }
         val cambio by lyrics.change.collectAsStateWithLifecycle()
