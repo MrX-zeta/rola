@@ -158,17 +158,17 @@ Decisiones de diseño: `docs/knowledge-graph.json`. Identidad (símbolo, ícono,
 
 ## Instalar (Android)
 
-Versión **1.0.2**. Descarga `Rola-1.0.2.apk` del release [`v1.0.2`](https://github.com/MrX-zeta/rola/releases/tag/v1.0.2) y verifícala antes de instalar:
+Versión **1.0.3**. Descarga `Rola-1.0.3.apk` del release [`v1.0.3`](https://github.com/MrX-zeta/rola/releases/tag/v1.0.3) y verifícala antes de instalar:
 
-- SHA-256 del APK: `d16ba950f7d147c65c865d5895517569f076c73b9bca84c54998cacb96b864bb`
+- SHA-256 del APK: `573197aaecb472c53be132461cb42a1602bca4a39b7207a13c1df3da094389fb`
 - Huella SHA-256 del certificado de firma: `c90439e5fc8e22039d5e27d39edf5c7f354e13392729fb41e3bf3a8730a305b1`
 
 ```powershell
-Get-FileHash Rola-1.0.2.apk -Algorithm SHA256
-apksigner verify --print-certs Rola-1.0.2.apk
+Get-FileHash Rola-1.0.3.apk -Algorithm SHA256
+apksigner verify --print-certs Rola-1.0.3.apk
 ```
 
-Requiere **Android 11 o superior** y pesa unos 11 MB. Si tienes una versión de prueba instalada con otra firma, desinstálala primero (se perderán sus datos). Más detalles en [`docs/release/v1.0.2.md`](docs/release/v1.0.2.md).
+Requiere **Android 11 o superior** y pesa unos 11 MB. Si tienes una versión de prueba instalada con otra firma, desinstálala primero (se perderán sus datos). Más detalles en [`docs/release/v1.0.3.md`](docs/release/v1.0.3.md).
 
 ---
 
@@ -195,8 +195,8 @@ git checkout development
 
 ## Pruebas
 
-- **Unitarias: 163** (JUnit: lógica de reproducción, búsqueda, letras y datos).
-- **Instrumentadas (Compose, Room y dispositivo): 162**, en un emulador.
+- **Unitarias: 165** (JUnit: lógica de reproducción, búsqueda, letras y datos).
+- **Instrumentadas (Compose, Room y dispositivo): 168**, en un emulador.
 - **Maestro:** 3 flujos de interfaz en [`.maestro/`](.maestro) (`recorrido`, `reproducir` y `biblioteca-oculta`), sobre la versión `debug`.
 
 ```bash
@@ -215,6 +215,7 @@ maestro test .maestro/recorrido.yaml
 - **Versión 1.0.0:** biblioteca, reproducción, letras, widget, persistencia, búsqueda y movimiento terminados.
 - **Versión 1.0.1:** bienvenida animada (abanico de carátulas, letra que avanza y wifi que se tacha).
 - **Versión 1.0.2:** girar el teléfono no pierde nada y hay diseño en horizontal.
+- **Versión 1.0.3:** las letras se buscan con la duración real de la canción y Letras tiene todos los controles de reproducción.
 - **Fuera de alcance, a propósito:** streaming y servicios en línea, cuentas y sincronización en la nube, ecualizador y crossfade, edición de etiquetas, Android Auto / Chromecast / Wear OS y descargar música.
 
 ---
