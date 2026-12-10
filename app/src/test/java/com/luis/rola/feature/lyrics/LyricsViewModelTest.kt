@@ -4,12 +4,16 @@ import com.luis.rola.core.data.Song
 import com.luis.rola.core.database.LyricsEntity
 import com.luis.rola.core.lyrics.LrclibOutcome
 import com.luis.rola.core.lyrics.LrclibResult
+import com.luis.rola.core.lyrics.LyricsClient
 import com.luis.rola.core.lyrics.LyricsRepository
 import com.luis.rola.core.lyrics.LyricsRepositoryTest
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.toList
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runTest
@@ -92,6 +96,58 @@ class LyricsViewModelTest {
         assertEquals(LyricsEvent.LrclibOff, vm.events.first())
         assertTrue(vm.state.value is LyricsUiState.Options)
         assertTrue(cliente.pedidos.isEmpty())
+    }
+
+    @Test
+    fun `con Letras abierta y LRCLIB apagado queda en Sin letra y al abrirla de nuevo ofrece las opciones`() = runTest {
+        prefs.lrclibEnabled.value = false
+        vm.load(cancion, abierta = true)
+        assertEquals(LyricsUiState.NotFound(1), resuelto())
+        vm.load(cancion, abierta = true) // girar no la cambia
+        assertEquals(LyricsUiState.NotFound(1), vm.state.value)
+        assertTrue(cliente.pedidos.isEmpty())
+        vm.load(cancion)
+        assertTrue(resuelto() is LyricsUiState.Options)
+    }
+
+    @Test
+    fun `con Letras abierta y LRCLIB encendido busca sola y sin conexion queda en Sin letra`() = runTest {
+        val estados = mutableListOf<LyricsUiState>()
+        backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { vm.state.toList(estados) }
+        cliente.exacta = LrclibOutcome.Offline
+        vm.load(cancion, abierta = true)
+        assertEquals(LyricsUiState.NotFound(1), vm.state.first { it is LyricsUiState.NotFound })
+        assertTrue(LyricsUiState.Searching(1) in estados)
+        assertEquals(LyricsEvent.Offline, vm.events.first())
+
+        cliente.exacta = LrclibOutcome.Found(listOf(resultado()))
+        vm.reset()
+        vm.load(cancion, abierta = true)
+        assertTrue(resuelto() is LyricsUiState.Showing)
+    }
+
+    @Test
+    fun `saltando rapido solo se busca la primera y la ultima`() = runTest {
+        val puerta = CompletableDeferred<Unit>()
+        val titulos = mutableListOf<String>()
+        val lento = object : LyricsClient by cliente {
+            override suspend fun get(title: String, artist: String, album: String?, durationS: Int): LrclibOutcome {
+                titulos += title
+                puerta.await()
+                return LrclibOutcome.Found(listOf(resultado()))
+            }
+        }
+        val repo = LyricsRepository(dao, lento, LyricsRepositoryTest.Carpeta(emptyMap()), prefs, MutableStateFlow(emptyList()), { null }) { 1L }
+        vm = LyricsViewModel(repo, prefs)
+        listOf("Uno", "Dos", "Tres").forEachIndexed { i, t ->
+            val id = i + 1L
+            vm.load(cancion.copy(id = id, title = t), abierta = true)
+            vm.state.first { it == LyricsUiState.Searching(id) }
+        }
+        puerta.complete(Unit)
+        assertEquals(3L, vm.state.first { it is LyricsUiState.Showing }.mediaId)
+        assertEquals(listOf("Uno", "Tres"), titulos)
+        assertEquals(setOf(1L, 3L), dao.filas.value.keys) // la primera se guarda aunque ya no suene
     }
 
     @Test

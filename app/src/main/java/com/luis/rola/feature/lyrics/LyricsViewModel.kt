@@ -20,6 +20,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
@@ -33,7 +34,7 @@ sealed interface LyricsUiState {
     data class Options(override val mediaId: Long) : LyricsUiState
     data class Searching(override val mediaId: Long) : LyricsUiState
     data class Showing(override val mediaId: Long, val lyrics: SavedLyrics) : LyricsUiState
-    /** SCR-63: se intentó y no hubo. */
+    /** SCR-63: se intentó y no hubo, o se llegó a ella con Letras ya abierta. */
     data class NotFound(override val mediaId: Long) : LyricsUiState
 }
 
@@ -65,19 +66,25 @@ class LyricsViewModel(private val repository: LyricsRepository, private val pref
     private var job: Job? = null
     private var searchJob: Job? = null
 
-    /** Resuelve la letra de [song] sin red; al cambiar de canción se vuelve a llamar (FR-006). */
-    fun load(song: Song) {
-        if (_state.value.mediaId == song.id && _state.value !is LyricsUiState.Loading) return
+    /**
+     * Resuelve la letra de [song]; al cambiar de canción se vuelve a llamar (FR-006). Sin letra: al abrir, las opciones
+     * (SCR-61); con Letras ya [abierta], se busca sola si LRCLIB está encendido y, si no, queda en «Sin letra».
+     */
+    fun load(song: Song, abierta: Boolean = false) {
+        val actual = _state.value
+        // «Sin letra» sin haberla buscado: al abrir de nuevo se ofrecen las opciones.
+        val ofrecer = !abierta && actual is LyricsUiState.NotFound && song.id !in tried
+        if (actual.mediaId == song.id && actual !is LyricsUiState.Loading && !ofrecer) return
         job?.cancel()
         _state.value = LyricsUiState.Loading(song.id)
         job = viewModelScope.launch {
             val guardada = repository.local(song)
-            set(song.id) {
-                when {
-                    guardada != null -> LyricsUiState.Showing(song.id, guardada)
-                    song.id in tried -> LyricsUiState.NotFound(song.id)
-                    else -> LyricsUiState.Options(song.id)
-                }
+            when {
+                guardada != null -> set(song.id) { LyricsUiState.Showing(song.id, guardada) }
+                song.id in tried -> set(song.id) { LyricsUiState.NotFound(song.id) }
+                !abierta -> set(song.id) { LyricsUiState.Options(song.id) }
+                preferences.lrclibEnabled.first() -> search(song, LyricsUiState.NotFound(song.id), sola = true)
+                else -> set(song.id) { LyricsUiState.NotFound(song.id) }
             }
         }
     }
@@ -99,28 +106,40 @@ class LyricsViewModel(private val repository: LyricsRepository, private val pref
         }
     }
 
-    /** LRCLIB (FR-040): una búsqueda a la vez; el resultado se guarda para la canción que la pidió aunque ya no suene. */
+    /** LRCLIB (FR-040), pedida por el usuario. Si la canción ya muestra su letra («Reintentar» tardío), no la reemplaza. */
     fun searchOnline(song: Song) {
-        if (searchJob?.isActive == true) return
+        val antes = _state.value
+        if (antes.mediaId == song.id && (antes is LyricsUiState.Searching || antes is LyricsUiState.Showing)) return
         if (!lrclibEnabled.value) {
             _events.trySend(LyricsEvent.LrclibOff)
             return
         }
-        val antes = _state.value
-        _state.value = LyricsUiState.Searching(song.id)
+        search(song, antes, sola = false)
+    }
+
+    /**
+     * Una búsqueda a la vez: la nueva espera a la que esté en curso y, si ya se saltó a otra canción, no sale a la red.
+     * El resultado se guarda para la canción que la pidió aunque ya no suene. [sola]: no la pidió el usuario.
+     */
+    private fun search(song: Song, antes: LyricsUiState, sola: Boolean) {
+        val buscando = LyricsUiState.Searching(song.id)
+        _state.value = buscando
+        val anterior = searchJob
         searchJob = viewModelScope.launch {
+            anterior?.join()
+            if (_state.value != buscando) return@launch
             when (val r = repository.online(song)) {
                 is OnlineOutcome.Found -> set(song.id) { found(song.id, r.lyrics) }
                 OnlineOutcome.NotFound -> set(song.id) { found(song.id, null) }
                 OnlineOutcome.Offline -> {
                     // Desde SCR-61 no se vuelve a la hoja: taparía el aviso; se queda en SCR-63 sin marcarla como intentada.
-                    set(song.id) { if (antes is LyricsUiState.Options) LyricsUiState.NotFound(song.id) else antes }
+                    set(song.id) { LyricsUiState.NotFound(song.id) }
                     _events.send(LyricsEvent.Offline)
                 }
                 // Se apagó mientras tanto.
                 OnlineOutcome.Disabled -> {
                     set(song.id) { antes }
-                    _events.send(LyricsEvent.LrclibOff)
+                    if (!sola) _events.send(LyricsEvent.LrclibOff)
                 }
             }
         }
