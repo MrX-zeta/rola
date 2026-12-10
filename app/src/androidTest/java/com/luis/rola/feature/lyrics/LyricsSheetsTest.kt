@@ -150,16 +150,22 @@ class LyricsSheetsTest {
     }
 
     @Test
-    fun sinCambiarLetraSiLaDuracionCoincide() {
+    fun cambiarLetraAunqueLaDuracionCoincidaPeroNoConLetraDelTelefono() {
         val cancion = Song(1, "Madrugada", "Ana Vela", null, 200_000)
-        val letra = SavedLyrics(Lyrics(listOf(LrcLine(1_000, "uno")), true), FUENTE_LRCLIB, 0, 200.5, 7)
+        val deLrclib = SavedLyrics(Lyrics(listOf(LrcLine(1_000, "uno")), true), FUENTE_LRCLIB, 0, 200.5, 7)
+        var letra by mutableStateOf(deLrclib)
         compose.setContent {
             RolaTheme {
-                LyricsScreen(PlayerState(current = cancion, durationMs = 200_000), coloresDePrueba(), posicion, LyricsUiState.Showing(1, letra), {}, {}, {})
+                LyricsScreen(
+                    PlayerState(current = cancion, durationMs = 200_000), coloresDePrueba(), posicion,
+                    LyricsUiState.Showing(1, letra), onClose = {}, onToggle = {}, onSeek = {}, lrclibEnabled = true,
+                )
             }
         }
-        compose.onNodeWithTag("cambiar_letra").assertDoesNotExist()
+        compose.onNodeWithTag("cambiar_letra").assertIsDisplayed() // la duración ya no cuenta
         compose.onNodeWithTag("desfase").assertIsDisplayed()
+        letra = deLrclib.copy(source = "local", durationS = null, lrclibId = null)
+        compose.onNodeWithTag("cambiar_letra").assertDoesNotExist()
     }
 
     @Test

@@ -24,7 +24,7 @@ fun cleanTitle(title: String, artist: String?): Pair<String, String?> {
     return t.ifEmpty { title.trim() } to a
 }
 
-/** «Cambiar letra» aparece si difieren más de 2 s (DEC-11). */
+/** Más de 2 s de diferencia (DEC-11): sin la marca «Igual» en «Cambiar letra». */
 fun needsChange(songMs: Long, lyricsS: Double?): Boolean = lyricsS != null && abs(lyricsS - songMs / 1000.0) > 2
 
 /** Más parecida primero; sin duración al final; ante empate, sincronizada antes que solo texto. */

@@ -82,7 +82,6 @@ import com.luis.rola.core.lyrics.DESFASE_MAX_MS
 import com.luis.rola.core.lyrics.LrcLine
 import com.luis.rola.core.lyrics.SavedLyrics
 import com.luis.rola.core.lyrics.activeLine
-import com.luis.rola.core.lyrics.needsChange
 import com.luis.rola.core.media.PlayerState
 import com.luis.rola.feature.player.CoverColors
 import com.luis.rola.feature.player.PlaybackControls
@@ -179,8 +178,8 @@ fun LyricsScreen(
                     OutlineChip(stringResource(if (ui.lyrics.source == FUENTE_LRCLIB) R.string.fuente_lrclib else R.string.fuente_telefono), chip, chip.copy(alpha = 0.5f))
                     OutlineChip(stringResource(if (ui.lyrics.lyrics.synced) R.string.letra_sincronizada else R.string.letra_solo_texto), chip, chip.copy(alpha = 0.5f))
                     Spacer(Modifier.weight(1f))
-                    // Solo si la duración de la letra no coincide con la canción (DEC-10) y LRCLIB está encendido (DEC-11).
-                    if (lrclibEnabled && ui.lyrics.source == FUENTE_LRCLIB && needsChange(song.durationMs, ui.lyrics.durationS)) {
+                    // Siempre que la letra venga de LRCLIB y esté encendido (DEC-11): la hoja ordena y marca «Igual».
+                    if (lrclibEnabled && ui.lyrics.source == FUENTE_LRCLIB) {
                         TextButton(onChange, Modifier.heightIn(min = 48.dp).testTag("cambiar_letra")) {
                             Text(stringResource(R.string.cambiar_letra), color = c.accent, style = MaterialTheme.typography.labelLarge)
                         }
