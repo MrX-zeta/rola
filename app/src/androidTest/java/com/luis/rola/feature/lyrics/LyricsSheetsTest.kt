@@ -1,5 +1,8 @@
 package com.luis.rola.feature.lyrics
 
+import androidx.compose.ui.semantics.ProgressBarRangeInfo
+import androidx.compose.ui.test.getBoundsInRoot
+import androidx.compose.ui.test.hasProgressBarRangeInfo
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -88,6 +91,23 @@ class LyricsSheetsTest {
         compose.onNodeWithText("+14 s").performClick()
         compose.onNodeWithText("Usar esta letra").performClick()
         assertEquals(2L, usada?.id)
+    }
+
+    @Test
+    fun cambiarLetraCargaConEsqueletoYNoCambiaDeAlto() {
+        var ui by mutableStateOf<ChangeUi>(ChangeUi.Loading)
+        compose.setContent { RolaTheme { ChangeLyricsSheet(ui, 200_000, {}, {}) } }
+        val alto = { compose.onNodeWithTag("hoja_cambiar_letra").getBoundsInRoot().let { it.bottom - it.top } }
+        compose.onNodeWithTag("esqueleto_versiones").assertIsDisplayed()
+        compose.onNode(hasProgressBarRangeInfo(ProgressBarRangeInfo.Indeterminate)).assertDoesNotExist()
+        compose.onNodeWithText("Usar esta letra").assertIsDisplayed().assertIsNotEnabled()
+        val cargando = alto()
+        for (n in listOf(1, 12, 0)) {
+            ui = ChangeUi.Ready(List(n) { version(it + 1L, 200.0 + 10 * it) }, null)
+            compose.onNodeWithTag("esqueleto_versiones").assertDoesNotExist()
+            compose.onNodeWithText("Usar esta letra").assertIsDisplayed()
+            assertEquals("con $n versiones", cargando, alto())
+        }
     }
 
     @Test

@@ -1,5 +1,11 @@
 package com.luis.rola.feature.lyrics
 
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.semantics.ProgressBarRangeInfo
+import androidx.compose.ui.test.assertContentDescriptionEquals
+import androidx.compose.ui.test.hasProgressBarRangeInfo
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
@@ -71,6 +77,18 @@ class LyricsScreenTest {
         compose.onAllNodesWithTag("lineaActiva").assertCountEquals(0)
         compose.onNodeWithText("Teléfono").assertIsDisplayed()
         compose.onNodeWithText("Solo texto").assertIsDisplayed()
+    }
+
+    @Test
+    fun buscandoMuestraElEsqueletoYLeyendoNada() {
+        var ui by mutableStateOf<LyricsUiState>(LyricsUiState.Searching(1))
+        compose.setContent {
+            RolaTheme { LyricsScreen(estado, coloresDePrueba(), posicion60, ui, onClose = {}, onToggle = {}, onSeek = {}) }
+        }
+        compose.onNodeWithTag("esqueleto_letra").assertIsDisplayed().assertContentDescriptionEquals("Buscando la letra")
+        compose.onNode(hasProgressBarRangeInfo(ProgressBarRangeInfo.Indeterminate)).assertDoesNotExist()
+        ui = LyricsUiState.Loading(1) // lectura rápida de la base: sin parpadeo
+        compose.onNodeWithTag("esqueleto_letra").assertDoesNotExist()
     }
 
     @Test

@@ -5,16 +5,20 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
@@ -24,22 +28,26 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.luis.rola.R
 import com.luis.rola.core.designsystem.RolaSpacing
 import com.luis.rola.core.designsystem.RolaTheme
+import com.luis.rola.core.designsystem.esqueleto
 import com.luis.rola.core.designsystem.pill
 import com.luis.rola.core.designsystem.time
 import com.luis.rola.core.designsystem.timeSmall
@@ -57,6 +65,10 @@ import kotlin.math.abs
 @Composable
 fun ChangeLyricsSheet(ui: ChangeUi, songDurationMs: Long, onUse: (LrclibResult) -> Unit, onDismiss: () -> Unit) {
     val c = MaterialTheme.colorScheme
+    val lista = ui as? ChangeUi.Ready // sin ella, todavía se busca
+    var tocada by rememberSaveable { mutableStateOf<Long?>(null) }
+    // La actual, si sigue en la lista; si no, la más parecida.
+    val elegida = lista?.run { results.find { it.id == tocada } ?: results.find { it.id == currentId } ?: results.firstOrNull() }
     ModalBottomSheet(
         onDismiss,
         Modifier.testTag("hoja_cambiar_letra"),
@@ -76,39 +88,63 @@ fun ChangeLyricsSheet(ui: ChangeUi, songDurationMs: Long, onUse: (LrclibResult) 
                 style = MaterialTheme.typography.bodyMedium,
                 color = c.onSurfaceVariant,
             )
-            when (ui) {
-                ChangeUi.Hidden, ChangeUi.Loading -> Box(Modifier.fillMaxWidth().padding(RolaSpacing.xxl), Alignment.Center) {
-                    CircularProgressIndicator(color = RolaTheme.colors.accent)
-                }
-                is ChangeUi.Ready -> if (ui.results.isEmpty()) {
-                    Text(
+            // El esqueleto siempre se mide: la hoja no cambia de alto al llegar las versiones (DEC-39). Cede alto antes que el botón.
+            Box(Modifier.weight(1f, fill = false)) {
+                VersionsSkeleton(visible = lista == null)
+                when {
+                    lista == null -> Unit
+                    lista.results.isEmpty() -> Text(
                         stringResource(R.string.sin_otras_versiones),
                         Modifier.padding(horizontal = RolaSpacing.xl, vertical = RolaSpacing.md),
                         style = MaterialTheme.typography.bodyLarge,
                         color = c.onSurfaceVariant,
                     )
-                } else {
-                    Versions(ui, songDurationMs, onUse)
+                    else -> LazyColumn(Modifier.matchParentSize().selectableGroup()) {
+                        items(lista.results, key = { it.id }) { r -> Version(r, songDurationMs, r.id == elegida?.id) { tocada = r.id } }
+                    }
                 }
+            }
+            Button(
+                { elegida?.let(onUse) },
+                Modifier.padding(horizontal = RolaSpacing.xl).padding(top = RolaSpacing.xs).fillMaxWidth().heightIn(min = 52.dp),
+                enabled = elegida != null,
+                shape = MaterialTheme.shapes.pill,
+                colors = ButtonDefaults.buttonColors(RolaTheme.colors.accent, RolaTheme.colors.onAccent),
+            ) {
+                Text(stringResource(R.string.usar_esta_letra), style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold))
             }
         }
     }
 }
 
+/** Cuatro filas con la forma de [Version]; con [visible] en falso solo guardan el alto. */
 @Composable
-private fun Versions(ui: ChangeUi.Ready, songDurationMs: Long, onUse: (LrclibResult) -> Unit) {
-    // La actual, si sigue en la lista; si no, la más parecida.
-    var elegida by rememberSaveable { mutableLongStateOf(ui.results.firstOrNull { it.id == ui.currentId }?.id ?: ui.results.first().id) }
-    LazyColumn(Modifier.selectableGroup().heightIn(max = 420.dp)) {
-        items(ui.results, key = { it.id }) { r -> Version(r, songDurationMs, r.id == elegida) { elegida = r.id } }
-    }
-    Button(
-        { onUse(ui.results.first { it.id == elegida }) },
-        Modifier.padding(horizontal = RolaSpacing.xl).padding(top = RolaSpacing.xs).fillMaxWidth().heightIn(min = 52.dp),
-        shape = MaterialTheme.shapes.pill,
-        colors = ButtonDefaults.buttonColors(RolaTheme.colors.accent, RolaTheme.colors.onAccent),
+private fun VersionsSkeleton(visible: Boolean) {
+    val s = MaterialTheme.shapes
+    val descripcion = stringResource(R.string.buscando_versiones)
+    val barra = @Composable { ancho: Dp, alto: Dp, forma: Shape -> Box(Modifier.size(ancho, alto).then(if (visible) Modifier.esqueleto(forma) else Modifier)) }
+    Column(
+        Modifier
+            .verticalScroll(rememberScrollState(), enabled = false) // si no caben las cuatro, se recortan sin encogerse
+            .then(if (visible) Modifier.testTag("esqueleto_versiones").semantics { contentDescription = descripcion } else Modifier),
     ) {
-        Text(stringResource(R.string.usar_esta_letra), style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold))
+        repeat(4) {
+            Row(
+                Modifier.fillMaxWidth().height(72.dp).padding(start = RolaSpacing.xl, end = RolaSpacing.lg),
+                horizontalArrangement = Arrangement.spacedBy(RolaSpacing.md),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                barra(20.dp, 20.dp, CircleShape)
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(RolaSpacing.xs)) {
+                    barra(140.dp, 14.dp, s.extraSmall)
+                    Row(horizontalArrangement = Arrangement.spacedBy(RolaSpacing.xs), verticalAlignment = Alignment.CenterVertically) {
+                        barra(72.dp, 12.dp, s.extraSmall)
+                        barra(96.dp, 24.dp, s.small)
+                    }
+                }
+                barra(32.dp, 14.dp, s.extraSmall)
+            }
+        }
     }
 }
 

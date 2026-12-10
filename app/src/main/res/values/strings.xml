@@ -82,6 +82,7 @@
     <string name="cambiar_letra">Cambiar letra</string>
     <string name="cambiar_letra_texto">La canción dura %1$s. Elige la versión que mejor coincide.</string>
     <string name="usar_esta_letra">Usar esta letra</string>
+    <string name="buscando_versiones">Buscando versiones</string>
     <string name="sin_otras_versiones">No hay otras versiones de esta letra.</string>
     <string name="version_igual">Igual</string>
     <string name="desfase">DESFASE</string>
@@ -103,7 +104,7 @@
     <string name="sin_letra_texto">No hay un archivo .lrc con el nombre de esta canción. Puedes elegir otra carpeta o buscarla en internet.</string>
     <string name="elegir_carpeta">Elegir carpeta</string>
     <string name="buscar_en_internet">Buscar en internet</string>
-    <string name="buscando_letra">Buscando la letra…</string>
+    <string name="buscando_letra">Buscando la letra</string>
     <string name="letra_guardada">Letra guardada</string>
     <string name="letra_sin_conexion">Sin conexión. No pudimos buscar la letra.</string>
     <string name="reproduciendo_desde">REPRODUCIENDO DESDE</string>
