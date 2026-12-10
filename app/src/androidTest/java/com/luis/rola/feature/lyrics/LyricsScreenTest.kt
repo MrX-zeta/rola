@@ -1,5 +1,16 @@
 package com.luis.rola.feature.lyrics
 
+import androidx.compose.foundation.layout.width
+import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.onNodeWithContentDescription
+import com.luis.rola.core.lyrics.Lyrics
+import com.luis.rola.core.media.Repeat
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.semantics.ProgressBarRangeInfo
+import androidx.compose.ui.test.assertContentDescriptionEquals
+import androidx.compose.ui.test.hasProgressBarRangeInfo
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
@@ -71,6 +82,60 @@ class LyricsScreenTest {
         compose.onAllNodesWithTag("lineaActiva").assertCountEquals(0)
         compose.onNodeWithText("Teléfono").assertIsDisplayed()
         compose.onNodeWithText("Solo texto").assertIsDisplayed()
+    }
+
+    @Test
+    fun laFilaDeControlesLlamaACadaAccionYRepetirRecorreSusModos() {
+        var s by mutableStateOf(estado.copy(hasNext = true))
+        var toques = ""
+        compose.setContent {
+            RolaTheme {
+                LyricsScreen(
+                    s, coloresDePrueba(), posicion60, LyricsUiState.Loading(1), onClose = {}, onToggle = { toques += "p" }, onSeek = {},
+                    onShuffle = { toques += "m"; s = s.copy(shuffle = !s.shuffle) }, onPrevious = { toques += "a" }, onNext = { toques += "s" },
+                    onRepeat = { toques += "r"; s = s.copy(repeat = Repeat.entries[(s.repeat.ordinal + 1) % 3]) },
+                )
+            }
+        }
+        for (d in listOf("Aleatorio apagado", "Anterior", "Reproducir", "Siguiente", "Repetir apagado", "Repetir toda la cola", "Repetir una canción")) {
+            compose.onNodeWithContentDescription(d).performClick()
+        }
+        assertEquals("mapsrrr", toques)
+        compose.onNodeWithContentDescription("Aleatorio encendido").assertIsDisplayed()
+        compose.onNodeWithContentDescription("Repetir apagado").assertIsDisplayed()
+        s = s.copy(hasNext = false) // última de la cola, como en Reproduciendo
+        compose.onNodeWithContentDescription("Siguiente").assertIsNotEnabled()
+    }
+
+    @Test
+    fun losControlesEstanEnTodosLosEstadosYCabenEnLaColumnaHorizontal() {
+        val instrumental = SavedLyrics(Lyrics(emptyList(), false), FUENTE_LRCLIB, 0, null)
+        var ui by mutableStateOf<LyricsUiState>(LyricsUiState.Searching(1))
+        compose.setContent {
+            RolaTheme {
+                LyricsScreen(estado, coloresDePrueba(), posicion60, ui, onClose = {}, onToggle = {}, onSeek = {}, modifier = Modifier.width(360.dp))
+            }
+        }
+        val botones = listOf("Aleatorio apagado", "Anterior", "Reproducir", "Siguiente", "Repetir apagado")
+        for (e in listOf(LyricsUiState.Searching(1), LyricsUiState.NotFound(1), LyricsUiState.Showing(1, instrumental))) {
+            ui = e
+            val b = botones.map { compose.onNodeWithContentDescription(it).assertIsDisplayed().fetchSemanticsNode().touchBoundsInRoot }
+            val minimo = with(compose.density) { 48.dp.toPx() } - 1 // INV-06, con un pixel de redondeo
+            b.forEach { assertTrue("$it", it.width >= minimo && it.height >= minimo) }
+            b.zipWithNext { x, y -> assertTrue("$x $y", x.right <= y.left) } // en orden y sin encimarse
+        }
+    }
+
+    @Test
+    fun buscandoMuestraElEsqueletoYLeyendoNada() {
+        var ui by mutableStateOf<LyricsUiState>(LyricsUiState.Searching(1))
+        compose.setContent {
+            RolaTheme { LyricsScreen(estado, coloresDePrueba(), posicion60, ui, onClose = {}, onToggle = {}, onSeek = {}) }
+        }
+        compose.onNodeWithTag("esqueleto_letra").assertIsDisplayed().assertContentDescriptionEquals("Buscando la letra")
+        compose.onNode(hasProgressBarRangeInfo(ProgressBarRangeInfo.Indeterminate)).assertDoesNotExist()
+        ui = LyricsUiState.Loading(1) // lectura rápida de la base: sin parpadeo
+        compose.onNodeWithTag("esqueleto_letra").assertDoesNotExist()
     }
 
     @Test

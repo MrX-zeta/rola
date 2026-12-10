@@ -12,17 +12,17 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.drawOutline
 
 /**
  * Esqueleto de carga (DEC-09): forma del contenido en `surfaceContainer` con un brillo que cruza en línea recta.
- * Con «reducir movimiento» queda quieto (INV-06).
+ * Con «reducir movimiento» queda quieto (INV-06). [base]: otro color donde el fondo sale de la carátula.
  */
 @Composable
-fun Modifier.esqueleto(shape: Shape): Modifier {
-    val base = MaterialTheme.colorScheme.surfaceContainer
+fun Modifier.esqueleto(shape: Shape, base: Color = MaterialTheme.colorScheme.surfaceContainer): Modifier {
     val brillo = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.06f).compositeOver(base)
     val avance = if (LocalReduceMotion.current) {
         null

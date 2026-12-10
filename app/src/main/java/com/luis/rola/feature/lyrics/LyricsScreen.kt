@@ -15,7 +15,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -57,6 +56,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
@@ -72,6 +72,7 @@ import com.luis.rola.core.designsystem.RolaTheme
 import com.luis.rola.core.designsystem.acento
 import com.luis.rola.core.designsystem.enHorizontal
 import com.luis.rola.core.designsystem.elevado
+import com.luis.rola.core.designsystem.esqueleto
 import com.luis.rola.core.designsystem.pill
 import com.luis.rola.core.designsystem.lyricLine
 import com.luis.rola.core.designsystem.time
@@ -84,13 +85,16 @@ import com.luis.rola.core.lyrics.activeLine
 import com.luis.rola.core.lyrics.needsChange
 import com.luis.rola.core.media.PlayerState
 import com.luis.rola.feature.player.CoverColors
-import com.luis.rola.feature.player.PlayButton
+import com.luis.rola.feature.player.PlaybackControls
 import com.luis.rola.feature.player.SeekBar
 import kotlinx.coroutines.delay
 import kotlin.math.abs
 
 /** Tiempo sin tocar tras el que la letra vuelve a seguir la canción (FR-011). */
 private const val PAUSA_SEGUIMIENTO_MS = 4_000L
+
+/** Ancho (fracción) y opacidad de cada barra del esqueleto; la del centro hace de línea activa. */
+private val BARRAS = listOf(0.85f to 0.10f, 0.55f to 0.16f, 0.95f to 0.30f, 0.70f to 0.16f, 0.45f to 0.10f)
 
 /**
  * Letras (SCR-60, 38:1574 / 51:4780): color de la carátula como Reproduciendo (FR-015), sin ⋮ (FR-016).
@@ -111,6 +115,10 @@ fun LyricsScreen(
     onChange: () -> Unit = {},
     onOffset: (Int) -> Unit = {},
     lrclibEnabled: Boolean = false,
+    onShuffle: () -> Unit = {},
+    onPrevious: () -> Unit = {},
+    onNext: () -> Unit = {},
+    onRepeat: () -> Unit = {},
 ) {
     val song = state.current ?: return
     val c = colors
@@ -144,17 +152,7 @@ fun LyricsScreen(
                 Spacer(Modifier.size(48.dp)) // lugar del ⋮ (FR-016)
             }
             val lineas = @Composable { m: Modifier -> Box(m) {
-                if (ui is LyricsUiState.Searching) {
-                    Column(Modifier.align(Alignment.Center), horizontalAlignment = Alignment.CenterHorizontally) {
-                        CircularProgressIndicator(color = c.accent)
-                        Text(
-                            stringResource(R.string.buscando_letra),
-                            Modifier.padding(top = RolaSpacing.md),
-                            style = MaterialTheme.typography.bodyLarge,
-                            color = c.contentVariant,
-                        )
-                    }
-                }
+                if (ui is LyricsUiState.Searching) LinesSkeleton(c)
                 if (ui is LyricsUiState.NotFound) NotFound(c, onPickFolder, onSearchOnline)
                 if (ui is LyricsUiState.Showing) {
                     if (ui.lyrics.instrumental) {
@@ -191,10 +189,12 @@ fun LyricsScreen(
                 if (ui.lyrics.lyrics.synced) Offset(ui.lyrics.offsetMs, c, onOffset)
             }
             SeekBar(position, state.durationMs, c, onSeek, Modifier.padding(horizontal = RolaSpacing.xl))
-            // El botón queda entre los dos tiempos, como en Figma.
-            Box(Modifier.fillMaxWidth().offset(y = (-20).dp), contentAlignment = Alignment.Center) {
-                PlayButton(state.isPlaying, c, onToggle, size = 56.dp)
-            }
+            // El botón asoma entre los dos tiempos, como en Figma; los modos quedan justo debajo de ellos.
+            PlaybackControls(
+                state, c, onShuffle, onPrevious, onToggle, onNext, onRepeat,
+                Modifier.padding(horizontal = RolaSpacing.xl).offset(y = -RolaSpacing.xs),
+                playSize = 56.dp,
+            )
             }
             if (enHorizontal()) {
                 // Acostado (DEC-38): las líneas llenan el ancho que sobra y los controles van en una columna a la derecha.
@@ -206,6 +206,32 @@ fun LyricsScreen(
                 lineas(Modifier.weight(1f).fillMaxWidth())
                 controles()
             }
+        }
+    }
+}
+
+/** Mientras se busca (DEC-39): barras en el lugar de las líneas y con su mismo paso (30 + 18 dp; la activa, 36 + 18). */
+@Composable
+private fun LinesSkeleton(c: CoverColors) {
+    val descripcion = stringResource(R.string.buscando_letra)
+    Column(
+        Modifier
+            .fillMaxWidth()
+            .padding(start = 28.dp, end = 28.dp, top = RolaSpacing.xl + RolaSpacing.xxs)
+            .testTag("esqueleto_letra")
+            .semantics {
+                contentDescription = descripcion
+                liveRegion = LiveRegionMode.Polite
+            },
+        verticalArrangement = Arrangement.spacedBy(26.dp),
+    ) {
+        BARRAS.forEachIndexed { i, (ancho, alfa) ->
+            Box(
+                Modifier
+                    .fillMaxWidth(ancho)
+                    .height(if (i == BARRAS.size / 2) 28.dp else 22.dp)
+                    .esqueleto(MaterialTheme.shapes.extraSmall, c.content.copy(alpha = alfa)),
+            )
         }
     }
 }

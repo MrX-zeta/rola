@@ -826,8 +826,6 @@ private fun PlayerOverlay(
     val estadoLetra by lyrics.state.collectAsStateWithLifecycle()
     // Sin restos de la canción anterior mientras se resuelve la nueva.
     val letra = estadoLetra.takeIf { it.mediaId == song.id } ?: LyricsUiState.Loading(song.id)
-    // Se resuelve al abrir y con cada canción mientras está abierta (FR-006).
-    LaunchedEffect(song.id, sheet.lyricsOpen) { if (sheet.lyricsOpen) lyrics.load(song) }
     fun aviso(texto: String, accion: String? = null, alAccion: () -> Unit = {}) {
         avisos.launch {
             snackbar.currentSnackbarData?.dismiss() // el aviso nuevo reemplaza al anterior
@@ -836,14 +834,17 @@ private fun PlayerOverlay(
     }
     val lrclib by lyrics.lrclibEnabled.collectAsStateWithLifecycle()
     val elegirCarpeta = rememberLyricsFolderPicker { uri -> lyrics.useFolder(uri, song) }
-    // La pantalla no se asoma mientras se resuelve: si no hay nada, sale directo la hoja SCR-61.
-    var letraEnPantalla by remember { mutableStateOf(false) }
+    // Al abrir, la pantalla no se asoma mientras se resuelve: si no hay nada, sale directo la hoja SCR-61.
+    // Ya abierta, se queda al cambiar de canción aunque la nueva no tenga letra; también al girar (DEC-38).
+    var letraEnPantalla by rememberSaveable { mutableStateOf(false) }
     val verLetra = sheet.lyricsOpen && when (letra) {
         is LyricsUiState.Options -> false
         is LyricsUiState.Loading -> letraEnPantalla
         else -> true
     }
     SideEffect { letraEnPantalla = verLetra }
+    // Se resuelve al abrir y con cada canción mientras está abierta (FR-006).
+    LaunchedEffect(song.id, sheet.lyricsOpen) { if (sheet.lyricsOpen) lyrics.load(song, letraEnPantalla) }
     // Atrás siempre cierra Letras, aunque todavía se esté resolviendo y no se vea nada (la capa ya no responde sola).
     BackHandler(sheet.lyricsOpen) { sheet.lyricsOpen = false }
     val cancionActual by rememberUpdatedState(song)
@@ -880,7 +881,10 @@ private fun PlayerOverlay(
             favorite = favorite,
             onToggleFavorite = onToggleFavorite,
             onAddToPlaylist = onAddToPlaylist,
-            onOpenLyrics = { sheet.lyricsOpen = true },
+            onOpenLyrics = {
+                lyrics.load(song) // antes de abrir: si quedó en «Sin letra» sin buscarla, sale la hoja y no Letras
+                sheet.lyricsOpen = true
+            },
         )
         AnimatedVisibility(
             verLetra,
@@ -901,6 +905,10 @@ private fun PlayerOverlay(
                 modifier = Modifier.cerrarDeslizando { sheet.lyricsOpen = false },
                 onOffset = lyrics::adjustOffset,
                 lrclibEnabled = lrclib,
+                onShuffle = player::toggleShuffle,
+                onPrevious = player::previous,
+                onNext = player::next,
+                onRepeat = player::cycleRepeat,
             )
         }
         val cambio by lyrics.change.collectAsStateWithLifecycle()

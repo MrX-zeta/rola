@@ -1,9 +1,9 @@
 {
   "meta": {
     "nombre": "Grafo de conocimiento — Rola",
-    "version": "1.23.0",
-    "actualizado": "2026-12-09",
-    "fase": "Tarea 15 hecha (onboarding animado, APK 1.0.1 listo para publicar). Siguiente: tarea 16 (rotación del teléfono) y versión 1.0.2.",
+    "version": "1.24.0",
+    "actualizado": "2026-12-10",
+    "fase": "Versión 1.0.2 publicada (rotación). Siguiente: tarea 17 (letras: duración real, esqueletos, controles) y versión 1.0.3.",
     "historial": [
       {
         "version": "1.0.0",
@@ -164,6 +164,11 @@
         "version": "1.23.0",
         "fecha": "2026-12-09",
         "cambio": "El grafo pasa a docs/knowledge-graph.json y queda en el repositorio sin referencias a las herramientas de trabajo; se quitan RES-02, DEC-21, PEND-06 y las tecnologías de flujo de trabajo; INV-03 e INV-07 reescritos."
+      },
+      {
+        "version": "1.24.0",
+        "fecha": "2026-12-10",
+        "cambio": "Revisión tarea 16: DEC-38 implementada (rotación sin perder estado, diseño horizontal). DEC-39 Letras: duración real de la canción, esqueletos de carga, controles de reproducción y «Cambiar letra» sin segundos sueltos (tarea 17, versión 1.0.3)."
       }
     ],
     "proposito": "Fuente de verdad del contexto, las decisiones y las restricciones de Rola.",
@@ -217,15 +222,15 @@
       "invoca": "pantalla → operación"
     },
     "estadisticas": {
-      "nodos": 170,
-      "aristas": 298,
+      "nodos": 171,
+      "aristas": 301,
       "por_tipo": {
         "proyecto": 1,
         "objetivo": 4,
         "restriccion": 4,
         "actor": 3,
         "tecnologia": 17,
-        "decision": 37,
+        "decision": 38,
         "invariante": 11,
         "pregunta_abierta": 10,
         "fuera_de_alcance": 7,
@@ -247,8 +252,9 @@
       "12": "Experiencia y cierre (hecha, revisada 2026-12-06)",
       "13": "Movimiento (hecha, revisada 2026-12-06; Brian debe juzgar las animaciones en el Redmi con perfil)",
       "14": "Arreglo del deslizar y primera release 1.0.0 (hecha, revisada 2026-12-06; falta que Brian la publique)",
-      "15": "Onboarding animado, pendientes menores y versión 1.0.1 (hecha, revisada 2026-12-09; falta que Brian la publique y juzgue las animaciones en el Redmi)",
-      "16": "Rotación del teléfono (DEC-38) y versión 1.0.2: la UI conserva su estado al girar y tiene diseño horizontal"
+      "15": "Onboarding animado, pendientes menores y versión 1.0.1 (hecha, revisada 2026-12-09; publicada)",
+      "16": "Rotación del teléfono (DEC-38) y versión 1.0.2 (hecha, revisada 2026-12-10; publicada)",
+      "17": "Letras: duración real, esqueletos de carga, botones de reproducción y «Cambiar letra» sin segundos (DEC-39) y versión 1.0.3"
     },
     "como_usar_para_lectores": [
       "Leer primero los nodos tipo 'invariante': son reglas que no se pueden romper.",
@@ -2064,7 +2070,20 @@
       "tipo": "decision",
       "nombre": "Rotación del teléfono",
       "descripcion": "La app se puede girar. No se bloquea la orientación ni se usa configChanges: la actividad se recrea y la UI debe volver idéntica (pestaña, hojas abiertas, cola y letras, texto de Buscar, diálogos, posición de listas, página del onboarding). La reproducción no se interrumpe ni se reinicia (vive en PlaybackService). Las animaciones de entrada (cascada, onboarding, barras) no se repiten al girar. En horizontal: Reproduciendo con la carátula a la izquierda y los controles a la derecha; el resto de pantallas reutiliza su diseño con márgenes de las barras del sistema y la barra de navegación inferior compacta. Tabletas y plegables quedan fuera. Versión 1.0.2.",
-      "estado": "decidido"
+      "estado": "decidido",
+      "detalles": {
+        "implementado": "La actividad se recrea al girar (sin configChanges). Se conservan con rememberSaveable: pestaña de la barra en pantallas hijas (la barra toma la pestaña de la ruta real), hoja «Añadir a una lista» (Saver de ParaLista), menús ⋮ y letras sin seguir. EntradaMostrada guarda qué entradas animadas ya se mostraron, para que cascada de Inicio y Buscar y entradas del onboarding no se repitan al girar. Horizontal: márgenes de safeDrawing; mini tarjeta y píldora en una fila; Reproduciendo con carátula a la izquierda y controles a la derecha; Letras con las líneas a la izquierda y una columna de 360 dp de controles; Biblioteca con título y chips en una fila, 4 columnas de álbumes y abecedario ajustado al alto; Buscar con título y campo en una fila; onboarding y permiso en dos columnas. La cola arrastrando se cancela al girar. Límite: en horizontal, Biblioteca, Buscar y Ajustes muestran 2–3 filas porque la barra ocupa cerca de ¼ del alto. Pendiente de dibujar en Figma (no hay frames horizontales)."
+      }
+    },
+    {
+      "id": "DEC-39",
+      "tipo": "decision",
+      "nombre": "Letras: duración real, esqueletos y controles",
+      "descripcion": "La canción que llega a la interfaz desde el reproductor debe llevar su duración real (hoy llega en 0 y LRCLIB se consulta y se ordena con 0). La búsqueda de letra y la hoja «Cambiar letra» muestran esqueletos, no un indicador circular; la hoja no muestra «+N s» (solo la marca «Igual» si la versión difiere 2 s o menos), colapsa versiones repetidas (mismo título, artista, duración ±1 s y tipo) y usa la duración real. Letras lleva debajo de la barra la fila aleatorio · anterior · reproducir/pausa · siguiente · repetir, la misma de Reproduciendo (componente compartido). Versión 1.0.3.",
+      "estado": "decidido",
+      "detalles": {
+        "figma_nodo": "38:1574 / 51:4780 (Letras) y 38:1771 / 51:5014 (Cambiar letra); la fila de controles y los esqueletos aún no están dibujados"
+      }
     }
   ],
   "aristas": [
@@ -3586,6 +3605,21 @@
     {
       "de": "DEC-38",
       "a": "DEC-31",
+      "relacion": "depende_de"
+    },
+    {
+      "de": "DEC-39",
+      "a": "DEC-10",
+      "relacion": "depende_de"
+    },
+    {
+      "de": "DEC-39",
+      "a": "DEC-11",
+      "relacion": "depende_de"
+    },
+    {
+      "de": "DEC-39",
+      "a": "DEC-28",
       "relacion": "depende_de"
     }
   ]

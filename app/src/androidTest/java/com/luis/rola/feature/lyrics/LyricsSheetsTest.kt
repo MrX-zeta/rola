@@ -1,5 +1,8 @@
 package com.luis.rola.feature.lyrics
 
+import androidx.compose.ui.semantics.ProgressBarRangeInfo
+import androidx.compose.ui.test.getBoundsInRoot
+import androidx.compose.ui.test.hasProgressBarRangeInfo
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -84,10 +87,37 @@ class LyricsSheetsTest {
             RolaTheme { ChangeLyricsSheet(ChangeUi.Ready(listOf(a, b), currentId = 1), 200_000, { usada = it }, {}) }
         }
         compose.onNodeWithText("Cambiar letra").assertIsDisplayed()
-        compose.onNodeWithText("Igual").assertIsDisplayed()
-        compose.onNodeWithText("+14 s").performClick()
+        compose.onNodeWithText("La canción dura 3:20.", substring = true).assertIsDisplayed()
+        compose.onNodeWithText("Igual").assertIsDisplayed() // solo la de 3:20
+        compose.onNodeWithText("+14 s").assertDoesNotExist() // sin segundos sueltos (DEC-39)
+        compose.onNodeWithText("3:34").performClick()
         compose.onNodeWithText("Usar esta letra").performClick()
         assertEquals(2L, usada?.id)
+    }
+
+    @Test
+    fun cambiarLetraSinDuracionNoDiceCeroNiIgual() {
+        compose.setContent { RolaTheme { ChangeLyricsSheet(ChangeUi.Ready(listOf(version(1, 2.0)), null), 0, {}, {}) } }
+        compose.onNodeWithText("Elige la versión que mejor coincide.").assertIsDisplayed()
+        compose.onNodeWithText("0:00", substring = true).assertDoesNotExist()
+        compose.onNodeWithText("Igual").assertDoesNotExist()
+    }
+
+    @Test
+    fun cambiarLetraCargaConEsqueletoYNoCambiaDeAlto() {
+        var ui by mutableStateOf<ChangeUi>(ChangeUi.Loading)
+        compose.setContent { RolaTheme { ChangeLyricsSheet(ui, 200_000, {}, {}) } }
+        val alto = { compose.onNodeWithTag("hoja_cambiar_letra").getBoundsInRoot().let { it.bottom - it.top } }
+        compose.onNodeWithTag("esqueleto_versiones").assertIsDisplayed()
+        compose.onNode(hasProgressBarRangeInfo(ProgressBarRangeInfo.Indeterminate)).assertDoesNotExist()
+        compose.onNodeWithText("Usar esta letra").assertIsDisplayed().assertIsNotEnabled()
+        val cargando = alto()
+        for (n in listOf(1, 12, 0)) {
+            ui = ChangeUi.Ready(List(n) { version(it + 1L, 200.0 + 10 * it) }, null)
+            compose.onNodeWithTag("esqueleto_versiones").assertDoesNotExist()
+            compose.onNodeWithText("Usar esta letra").assertIsDisplayed()
+            assertEquals("con $n versiones", cargando, alto())
+        }
     }
 
     @Test

@@ -188,45 +188,10 @@ fun NowPlayingScreen(
                 onSeek,
                 Modifier.padding(start = RolaSpacing.xxl, end = RolaSpacing.xxl, top = RolaSpacing.xxs),
             )
-            Row(
-                Modifier.fillMaxWidth().padding(start = RolaSpacing.xl, end = RolaSpacing.xl, top = RolaSpacing.md),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                ModeButton(
-                    R.drawable.ic_shuffle,
-                    stringResource(if (state.shuffle) R.string.aleatorio_encendido else R.string.aleatorio_apagado),
-                    state.shuffle,
-                    c,
-                    onShuffle,
-                )
-                IconButton(onPrevious, Modifier.size(56.dp)) {
-                    Icon(painterResource(R.drawable.ic_skip_previous), stringResource(R.string.anterior), Modifier.size(36.dp), tint = c.content)
-                }
-                PlayButton(state.isPlaying, c, onToggle)
-                IconButton(onNext, Modifier.size(56.dp), enabled = state.hasNext) {
-                    Icon(
-                        painterResource(R.drawable.ic_skip_next),
-                        stringResource(R.string.siguiente),
-                        Modifier.size(36.dp),
-                        tint = if (state.hasNext) c.content else c.content.copy(alpha = 0.38f),
-                    )
-                }
-                ModeButton(
-                    R.drawable.ic_repeat,
-                    stringResource(
-                        when (state.repeat) {
-                            Repeat.OFF -> R.string.repetir_apagado
-                            Repeat.ALL -> R.string.repetir_todo
-                            Repeat.ONE -> R.string.repetir_una
-                        },
-                    ),
-                    state.repeat != Repeat.OFF,
-                    c,
-                    onRepeat,
-                    uno = state.repeat == Repeat.ONE,
-                )
-            }
+            PlaybackControls(
+                state, c, onShuffle, onPrevious, onToggle, onNext, onRepeat,
+                Modifier.padding(start = RolaSpacing.xl, end = RolaSpacing.xl, top = RolaSpacing.md),
+            )
             Row(
                 Modifier.fillMaxWidth().padding(start = 40.dp, end = 40.dp, top = RolaSpacing.lg, bottom = RolaSpacing.md),
                 horizontalArrangement = Arrangement.SpaceBetween,
@@ -323,6 +288,60 @@ private fun SwipeableCover(song: Song, hasNext: Boolean, onNext: () -> Unit, onP
         } else {
             Crossfade(song, capa, tween(if (reduce) RolaMotion.REDUCIDA else RolaMotion.CARATULA), label = "caratula") { caratula(it) }
         }
+    }
+}
+
+/** Aleatorio, anterior, reproducir/pausa, siguiente y repetir: la misma fila en Reproduciendo y en Letras (DEC-39). */
+@Composable
+internal fun PlaybackControls(
+    state: PlayerState,
+    c: CoverColors,
+    onShuffle: () -> Unit,
+    onPrevious: () -> Unit,
+    onToggle: () -> Unit,
+    onNext: () -> Unit,
+    onRepeat: () -> Unit,
+    modifier: Modifier = Modifier,
+    playSize: Dp = 80.dp,
+) {
+    Row(
+        modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        ModeButton(
+            R.drawable.ic_shuffle,
+            stringResource(if (state.shuffle) R.string.aleatorio_encendido else R.string.aleatorio_apagado),
+            state.shuffle,
+            c,
+            onShuffle,
+        )
+        IconButton(onPrevious, Modifier.size(56.dp)) {
+            Icon(painterResource(R.drawable.ic_skip_previous), stringResource(R.string.anterior), Modifier.size(36.dp), tint = c.content)
+        }
+        PlayButton(state.isPlaying, c, onToggle, playSize)
+        IconButton(onNext, Modifier.size(56.dp), enabled = state.hasNext) {
+            Icon(
+                painterResource(R.drawable.ic_skip_next),
+                stringResource(R.string.siguiente),
+                Modifier.size(36.dp),
+                tint = if (state.hasNext) c.content else c.content.copy(alpha = 0.38f),
+            )
+        }
+        ModeButton(
+            R.drawable.ic_repeat,
+            stringResource(
+                when (state.repeat) {
+                    Repeat.OFF -> R.string.repetir_apagado
+                    Repeat.ALL -> R.string.repetir_todo
+                    Repeat.ONE -> R.string.repetir_una
+                },
+            ),
+            state.repeat != Repeat.OFF,
+            c,
+            onRepeat,
+            uno = state.repeat == Repeat.ONE,
+        )
     }
 }
 

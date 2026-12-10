@@ -10,6 +10,7 @@ import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasTestTag
@@ -26,6 +27,7 @@ import androidx.test.platform.app.InstrumentationRegistry
 import com.luis.rola.MainActivity
 import com.luis.rola.RolaApp
 import com.luis.rola.core.data.Song
+import com.luis.rola.core.lyrics.LrclibResult
 import com.luis.rola.core.media.PlayerState
 import com.luis.rola.core.media.insertarWav
 import kotlinx.coroutines.flow.first
@@ -150,6 +152,42 @@ class RotacionTest {
             actividad.recreate()
             aparece(hasText("Nueva lista")) // la hoja sigue, con la misma canción
             compose.onNodeWithText("${titulo(2)} ·", substring = true).assertExists()
+        }
+    }
+
+    /** DEC-39: la hoja «Buscar letra» solo sale al abrir Letras desde Reproduciendo. */
+    @Test
+    fun cambiarAUnaCancionSinLetraConLetrasAbiertaNoLaCierra() {
+        val antes = runBlocking { container.preferences.lrclibEnabled.first() }
+        val cancion = container.player.state.value.current!!
+        runBlocking {
+            container.preferences.setLrclibEnabled(false) // sin red en la prueba
+            container.lyrics.choose(cancion, LrclibResult(1, cancion.title, "", null, 60.0, false, "[00:00.00]la la", null))
+        }
+        try {
+            conApp { actividad ->
+                compose.onNodeWithTag("mini").performClick()
+                compose.onNodeWithText("Letra").performClick()
+                aparece(hasText("la la"))
+                compose.onNode(hasContentDescription("Siguiente") and hasAnyAncestor(hasTestTag("letras"))).performClick()
+                aparece(hasTestTag("sin_letra"))
+                compose.onNodeWithTag("letras").assertIsDisplayed()
+                compose.onNodeWithTag("hoja_buscar_letra").assertDoesNotExist()
+                actividad.recreate()
+                aparece(hasTestTag("sin_letra"))
+                compose.onNodeWithTag("hoja_buscar_letra").assertDoesNotExist()
+
+                compose.onNodeWithContentDescription("Cerrar letra").performClick()
+                compose.onNodeWithTag("letras").assertDoesNotExist()
+                compose.onNodeWithText("Letra").performClick()
+                aparece(hasTestTag("hoja_buscar_letra"))
+                compose.onNodeWithTag("letras").assertDoesNotExist()
+            }
+        } finally {
+            runBlocking {
+                container.lyrics.remove(cancion.id)
+                container.preferences.setLrclibEnabled(antes)
+            }
         }
     }
 
