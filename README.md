@@ -163,7 +163,7 @@ Decisiones de diseño: `docs/knowledge-graph.json`. Identidad (símbolo, ícono,
 
 Versión **1.0.3**. Descarga `Rola-1.0.3.apk` del release [`v1.0.3`](https://github.com/MrX-zeta/rola/releases/tag/v1.0.3) y verifícala antes de instalar:
 
-- SHA-256 del APK: `5cb832d0f64dfb188605baa4767fa23e9698d669c4a54febe6205eeb16f3a3a4`
+- SHA-256 del APK: `211023547b96e9b1d2f573da91970a4daf5030cf0caf96c7dab5ae8c818aeafc`
 - Huella SHA-256 del certificado de firma: `c90439e5fc8e22039d5e27d39edf5c7f354e13392729fb41e3bf3a8730a305b1`
 
 ```powershell
