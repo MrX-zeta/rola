@@ -87,10 +87,20 @@ class LyricsSheetsTest {
             RolaTheme { ChangeLyricsSheet(ChangeUi.Ready(listOf(a, b), currentId = 1), 200_000, { usada = it }, {}) }
         }
         compose.onNodeWithText("Cambiar letra").assertIsDisplayed()
-        compose.onNodeWithText("Igual").assertIsDisplayed()
-        compose.onNodeWithText("+14 s").performClick()
+        compose.onNodeWithText("La canción dura 3:20.", substring = true).assertIsDisplayed()
+        compose.onNodeWithText("Igual").assertIsDisplayed() // solo la de 3:20
+        compose.onNodeWithText("+14 s").assertDoesNotExist() // sin segundos sueltos (DEC-39)
+        compose.onNodeWithText("3:34").performClick()
         compose.onNodeWithText("Usar esta letra").performClick()
         assertEquals(2L, usada?.id)
+    }
+
+    @Test
+    fun cambiarLetraSinDuracionNoDiceCeroNiIgual() {
+        compose.setContent { RolaTheme { ChangeLyricsSheet(ChangeUi.Ready(listOf(version(1, 2.0)), null), 0, {}, {}) } }
+        compose.onNodeWithText("Elige la versión que mejor coincide.").assertIsDisplayed()
+        compose.onNodeWithText("0:00", substring = true).assertDoesNotExist()
+        compose.onNodeWithText("Igual").assertDoesNotExist()
     }
 
     @Test

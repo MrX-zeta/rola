@@ -81,6 +81,7 @@
     <!-- Cambiar letra (SCR-62) y desfase -->
     <string name="cambiar_letra">Cambiar letra</string>
     <string name="cambiar_letra_texto">La canción dura %1$s. Elige la versión que mejor coincide.</string>
+    <string name="cambiar_letra_texto_sin_duracion">Elige la versión que mejor coincide.</string>
     <string name="usar_esta_letra">Usar esta letra</string>
     <string name="buscando_versiones">Buscando versiones</string>
     <string name="sin_otras_versiones">No hay otras versiones de esta letra.</string>

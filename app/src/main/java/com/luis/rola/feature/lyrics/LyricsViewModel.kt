@@ -12,6 +12,8 @@ import com.luis.rola.core.lyrics.LrclibResult
 import com.luis.rola.core.lyrics.LyricsRepository
 import com.luis.rola.core.lyrics.OnlineOutcome
 import com.luis.rola.core.lyrics.SavedLyrics
+import com.luis.rola.core.lyrics.collapseRepeated
+import com.luis.rola.core.lyrics.sameVersion
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -39,7 +41,7 @@ sealed interface LyricsUiState {
 sealed interface ChangeUi {
     data object Hidden : ChangeUi
     data object Loading : ChangeUi
-    /** [results] de la más parecida a la menos; [currentId] la que ya se muestra. */
+    /** [results] sin repetidas, de la más parecida a la menos; [currentId] la fila de la letra que ya se muestra. */
     data class Ready(val results: List<LrclibResult>, val currentId: Long?) : ChangeUi
 }
 
@@ -142,8 +144,13 @@ class LyricsViewModel(private val repository: LyricsRepository, private val pref
             // Si la cerraron mientras buscaba, no se vuelve a abrir.
             if (_change.value !is ChangeUi.Loading) return@launch
             when (r) {
-                is LrclibOutcome.Found -> _change.value = ChangeUi.Ready(r.results, actual.lyrics.lrclibId)
-                LrclibOutcome.NotFound -> _change.value = ChangeUi.Ready(emptyList(), actual.lyrics.lrclibId)
+                is LrclibOutcome.Found -> {
+                    val filas = collapseRepeated(r.results)
+                    // Si la actual quedó colapsada, se marca la fila que la representa.
+                    val enUso = r.results.find { it.id == actual.lyrics.lrclibId }
+                    _change.value = ChangeUi.Ready(filas, enUso?.let { filas.first(it::sameVersion).id })
+                }
+                LrclibOutcome.NotFound -> _change.value = ChangeUi.Ready(emptyList(), null)
                 LrclibOutcome.Offline -> {
                     _change.value = ChangeUi.Hidden
                     _events.send(LyricsEvent.ChangeOffline)

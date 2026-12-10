@@ -95,6 +95,19 @@ class LyricsViewModelTest {
     }
 
     @Test
+    fun `cambiar letra llega sin repetidas y marca la fila de la letra en uso`() = runTest {
+        val enUso = resultado().copy(id = 9, durationS = 260.0)
+        dao.upsert(LyricsEntity(1, "lrclib", true, "[00:01.00]hola", lrclibId = 9, durationS = 260.0, savedAt = 1))
+        cliente.busqueda = LrclibOutcome.Found(listOf(resultado(), resultado().copy(id = 6), enUso.copy(id = 8), enUso))
+        vm.load(cancion)
+        resuelto()
+        vm.openChange(cancion)
+        val hoja = vm.change.first { it is ChangeUi.Ready } as ChangeUi.Ready
+        assertEquals(listOf(5L, 8), hoja.results.map { it.id })
+        assertEquals(8L, hoja.currentId)
+    }
+
+    @Test
     fun `el desfase tiene tope de 10 s`() = runTest {
         dao.upsert(LyricsEntity(1, "local", true, "[00:01.00]hola", savedAt = 1))
         vm.load(cancion)

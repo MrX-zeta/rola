@@ -52,14 +52,12 @@ import com.luis.rola.core.designsystem.pill
 import com.luis.rola.core.designsystem.time
 import com.luis.rola.core.designsystem.timeSmall
 import com.luis.rola.core.lyrics.LrclibResult
-import com.luis.rola.core.lyrics.durationDiff
 import com.luis.rola.core.lyrics.needsChange
 import com.luis.rola.core.media.formatDuration
-import kotlin.math.abs
 
 /**
  * «Cambiar letra» (SCR-62, 38:1771 / 51:5014): las versiones de LRCLIB de la más parecida a la menos, con su duración
- * y la diferencia con la canción. «Usar esta letra» la guarda con el desfase en cero.
+ * y «Igual» si coincide con la canción (DEC-39). «Usar esta letra» la guarda con el desfase en cero.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -83,7 +81,11 @@ fun ChangeLyricsSheet(ui: ChangeUi, songDurationMs: Long, onUse: (LrclibResult) 
                 color = c.onSurface,
             )
             Text(
-                stringResource(R.string.cambiar_letra_texto, formatDuration(songDurationMs)),
+                if (songDurationMs > 0) {
+                    stringResource(R.string.cambiar_letra_texto, formatDuration(songDurationMs))
+                } else {
+                    stringResource(R.string.cambiar_letra_texto_sin_duracion)
+                },
                 Modifier.padding(start = RolaSpacing.xl, end = RolaSpacing.xl, bottom = RolaSpacing.xs),
                 style = MaterialTheme.typography.bodyMedium,
                 color = c.onSurfaceVariant,
@@ -151,8 +153,7 @@ private fun VersionsSkeleton(visible: Boolean) {
 @Composable
 private fun Version(r: LrclibResult, songDurationMs: Long, elegida: Boolean, onClick: () -> Unit) {
     val c = MaterialTheme.colorScheme
-    val igual = !needsChange(songDurationMs, r.durationS)
-    val diff = durationDiff(songDurationMs, r.durationS)
+    val igual = songDurationMs > 0 && r.durationS != null && !needsChange(songDurationMs, r.durationS)
     Row(
         Modifier
             .fillMaxWidth()
@@ -184,11 +185,7 @@ private fun Version(r: LrclibResult, songDurationMs: Long, elegida: Boolean, onC
         }
         Column(horizontalAlignment = Alignment.End) {
             Text(r.durationS?.let { formatDuration((it * 1000).toLong()) } ?: "—", style = MaterialTheme.typography.time.copy(fontSize = 13.sp, lineHeight = 18.sp), color = c.onSurface)
-            when {
-                diff == null -> Unit
-                igual -> Text(stringResource(R.string.version_igual), style = MaterialTheme.typography.timeSmall, color = c.primary)
-                else -> Text("${if (diff > 0) "+" else "−"}${abs(diff)} s", style = MaterialTheme.typography.timeSmall, color = c.onSurfaceVariant)
-            }
+            if (igual) Text(stringResource(R.string.version_igual), style = MaterialTheme.typography.timeSmall, color = c.primary)
         }
     }
 }
