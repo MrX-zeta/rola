@@ -1,9 +1,9 @@
 {
   "meta": {
     "nombre": "Grafo de conocimiento — Rola",
-    "version": "1.24.0",
+    "version": "1.25.0",
     "actualizado": "2026-12-10",
-    "fase": "Versión 1.0.2 publicada (rotación). Siguiente: tarea 17 (letras: duración real, esqueletos, controles) y versión 1.0.3.",
+    "fase": "Tarea 17 hecha (letras: duración real, esqueletos, controles; APK 1.0.3 listo, PR abierto). Pendiente: pruebas de Brian en el Redmi y publicar.",
     "historial": [
       {
         "version": "1.0.0",
@@ -169,6 +169,11 @@
         "version": "1.24.0",
         "fecha": "2026-12-10",
         "cambio": "Revisión tarea 16: DEC-38 implementada (rotación sin perder estado, diseño horizontal). DEC-39 Letras: duración real de la canción, esqueletos de carga, controles de reproducción y «Cambiar letra» sin segundos sueltos (tarea 17, versión 1.0.3)."
+      },
+      {
+        "version": "1.25.0",
+        "fecha": "2026-12-10",
+        "cambio": "Revisión tarea 17: DEC-39 implementada. «Cambiar letra» aparece siempre que LRCLIB esté encendido y la letra venga de LRCLIB (los 2 s solo deciden la marca «Igual»); Letras sigue abierta al cambiar a una canción sin letra; duración real en MediaMetadata.durationMs."
       }
     ],
     "proposito": "Fuente de verdad del contexto, las decisiones y las restricciones de Rola.",
@@ -254,7 +259,7 @@
       "14": "Arreglo del deslizar y primera release 1.0.0 (hecha, revisada 2026-12-06; falta que Brian la publique)",
       "15": "Onboarding animado, pendientes menores y versión 1.0.1 (hecha, revisada 2026-12-09; publicada)",
       "16": "Rotación del teléfono (DEC-38) y versión 1.0.2 (hecha, revisada 2026-12-10; publicada)",
-      "17": "Letras: duración real, esqueletos de carga, botones de reproducción y «Cambiar letra» sin segundos (DEC-39) y versión 1.0.3"
+      "17": "Letras: duración real, esqueletos, botones de reproducción y «Cambiar letra» siempre visible con letra de LRCLIB (DEC-39), versión 1.0.3 (hecha, revisada 2026-12-10; falta publicarla)"
     },
     "como_usar_para_lectores": [
       "Leer primero los nodos tipo 'invariante': son reglas que no se pueden romper.",
@@ -569,7 +574,7 @@
       "id": "DEC-11",
       "tipo": "decision",
       "nombre": "Coincidencia y desfase con LRCLIB",
-      "descripcion": "Antes de buscar se limpia el título (quita «(Official Video)», «[Lyrics]», «Artista - » al inicio, etc.). Se intenta /api/get con duración; si falla, /api/search. Si la duración de la letra difiere más de 2 s de la canción, aparece el botón «Cambiar letra» (hoja con otras opciones de /api/search). El usuario puede ajustar el desfase en pasos de 0.5 s; se guarda por canción. IMPLEMENTADO: «Cambiar letra» solo si la letra viene de LRCLIB y la duración difiere más de 2 s. Desfase con botones de ícono − y + de 48 dp (INV-06); Figma dibuja píldoras con texto (diferencia aceptada). Las líneas se atenúan según su distancia a la activa (aceptado). CAMBIO (2026-12-06, Brian): con el interruptor de LRCLIB apagado, «Cambiar letra» desaparece de SCR-61 (no queda atenuado ni con aviso); reaparece al encenderlo. El botón vive en Letras (SCR-60), no en SCR-61 (confirmado en la tarea 12).",
+      "descripcion": "Antes de buscar se limpia el título (quita «(Official Video)», «[Lyrics]», «Artista - » al inicio, etc.). Se intenta /api/get con duración; si falla, /api/search. Si la letra viene de LRCLIB aparece el botón «Cambiar letra» (hoja con otras opciones de /api/search). El usuario puede ajustar el desfase en pasos de 0.5 s; se guarda por canción. IMPLEMENTADO: «Cambiar letra» siempre que la letra venga de LRCLIB y el interruptor esté encendido (cambio 2026-12-10: antes dependía de que la duración difiriera más de 2 s; los 2 s solo deciden la marca «Igual» en la hoja). Desfase con botones de ícono − y + de 48 dp (INV-06); Figma dibuja píldoras con texto (diferencia aceptada). Las líneas se atenúan según su distancia a la activa (aceptado). CAMBIO (2026-12-06, Brian): con el interruptor de LRCLIB apagado, «Cambiar letra» desaparece de SCR-61 (no queda atenuado ni con aviso); reaparece al encenderlo. El botón vive en Letras (SCR-60), no en SCR-61 (confirmado en la tarea 12).",
       "estado": "decidido"
     },
     {
@@ -2079,7 +2084,7 @@
       "id": "DEC-39",
       "tipo": "decision",
       "nombre": "Letras: duración real, esqueletos y controles",
-      "descripcion": "La canción que llega a la interfaz desde el reproductor debe llevar su duración real (hoy llega en 0 y LRCLIB se consulta y se ordena con 0). La búsqueda de letra y la hoja «Cambiar letra» muestran esqueletos, no un indicador circular; la hoja no muestra «+N s» (solo la marca «Igual» si la versión difiere 2 s o menos), colapsa versiones repetidas (mismo título, artista, duración ±1 s y tipo) y usa la duración real. Letras lleva debajo de la barra la fila aleatorio · anterior · reproducir/pausa · siguiente · repetir, la misma de Reproduciendo (componente compartido). Versión 1.0.3.",
+      "descripcion": "La canción que llega a la interfaz desde el reproductor debe llevar su duración real (hoy llega en 0 y LRCLIB se consulta y se ordena con 0). La búsqueda de letra y la hoja «Cambiar letra» muestran esqueletos, no un indicador circular; la hoja no muestra «+N s» (solo la marca «Igual» si la versión difiere 2 s o menos), colapsa versiones repetidas (mismo título, artista, duración ±1 s y tipo) y usa la duración real. Letras lleva debajo de la barra la fila aleatorio · anterior · reproducir/pausa · siguiente · repetir, la misma de Reproduciendo (componente compartido). Versión 1.0.3. Implementado (tarea 17): la duración viaja en MediaMetadata.durationMs. Letras muestra cinco barras de esqueleto al buscar y la hoja cuatro filas con el mismo alto antes y después. «Cambiar letra» aparece con toda letra de LRCLIB. Al cambiar de canción con Letras abierta a una sin letra, Letras se queda abierta: con LRCLIB encendido busca sola (esqueleto) y si no halla, muestra «Sin letra» (SCR-63); la hoja «Buscar letra» solo sale al abrir Letras desde Reproduciendo. Una búsqueda a la vez. La fila de controles (PlaybackControls) es compartida con Reproduciendo; reproducir mide 56 dp en Letras. Pendiente en Figma: fila de controles, esqueletos, hoja sin segundos y «Sin letra» horizontal (el botón «Buscar en internet» queda abajo).",
       "estado": "decidido",
       "detalles": {
         "figma_nodo": "38:1574 / 51:4780 (Letras) y 38:1771 / 51:5014 (Cambiar letra); la fila de controles y los esqueletos aún no están dibujados"
